@@ -74,6 +74,29 @@ class TestMembership:
         assert not PermissionContext.anonymous().is_member("team", "t1")
 
 
+class TestApprovedMemberships:
+    def test_only_approved_in_order(self):
+        approved_org, approved_team = _org("o1"), _team("t2")
+        ctx = PermissionContext.from_memberships(
+            "u1", [approved_org, _team("t1", status="pending"), approved_team]
+        )
+        assert ctx.approved_memberships == (approved_org, approved_team)
+
+    def test_none_and_other_statuses_are_excluded(self):
+        ctx = PermissionContext.from_memberships(
+            "u1",
+            [
+                _team(status=status)
+                for status in (None, "pending", "rejected", "Approved", "")
+            ],
+        )
+        assert ctx.approved_memberships == ()
+
+    def test_empty_without_groups(self):
+        assert PermissionContext.anonymous().approved_memberships == ()
+        assert PermissionContext.login_unavailable("u1").approved_memberships == ()
+
+
 class TestIsOrgManager:
     def test_owner_and_manager(self):
         for role in ("owner", "manager"):

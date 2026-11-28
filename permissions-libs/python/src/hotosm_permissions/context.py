@@ -75,15 +75,22 @@ class PermissionContext:
             ),
         )
 
+    @property
+    def approved_memberships(self) -> tuple[Membership, ...]:
+        """The memberships in approved groups, in the same order.
+
+        Only groups with `status == "approved"` count; a missing status counts
+        as not approved. Tools that build their own queries over memberships
+        (e.g. listing the items shared with the user's groups) must use this,
+        not `memberships`.
+        """
+        return tuple(m for m in self.memberships if m.status == "approved")
+
     def _approved(
         self, group_type: str | None, group_id: str | None
     ) -> Membership | None:
-        for m in self.memberships:
-            if (
-                m.group_type == group_type
-                and m.group_id == group_id
-                and m.status == "approved"
-            ):
+        for m in self.approved_memberships:
+            if m.group_type == group_type and m.group_id == group_id:
                 return m
         return None
 
