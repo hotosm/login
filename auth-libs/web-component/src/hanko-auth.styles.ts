@@ -436,12 +436,50 @@ export const styles = css`
     color: var(--hot-color-gray-900);
   }
 
+  .dropdown-content .osm-connected {
+    justify-content: flex-start;
+  }
+
   .dropdown-content button:hover {
     background-color: var(--hot-color-gray-50);
   }
 
   .dropdown-content button:focus {
     background-color: var(--hot-color-gray-50);
+    outline: 2px solid var(--hot-color-gray-500);
+    outline-offset: -2px;
+  }
+
+  /* Items the app puts in the menu-items slot look like the rows above */
+  ::slotted(a),
+  ::slotted(button) {
+    display: flex;
+    align-items: center;
+    gap: var(--hot-spacing-small);
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--hot-spacing-small) var(--hot-spacing-medium);
+    background: none;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: none;
+    font-family: var(--font-family, var(--hot-font-sans, inherit));
+    font-size: var(--hot-font-size-small);
+    font-weight: var(--font-weight, 500);
+    color: var(--hot-color-gray-900);
+    transition: background-color 0.2s ease;
+  }
+
+  ::slotted(a:hover),
+  ::slotted(button:hover) {
+    background-color: var(--hot-color-gray-50);
+  }
+
+  ::slotted(a:focus-visible),
+  ::slotted(button:focus-visible) {
     outline: 2px solid var(--hot-color-gray-500);
     outline-offset: -2px;
   }

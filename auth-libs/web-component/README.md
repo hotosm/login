@@ -98,6 +98,52 @@ export function AuthButton({ hankoUrl, onLogin }) {
 | `app-id` | string | `""` | App identifier for onboarding |
 | `onboarding-url` | string | `""` | App's onboarding callback URL; login derives it from `return_to` when unset |
 
+### External user
+
+Shows the user menu for a user logged in with the app's own session instead of
+Hanko (e.g. a legacy OSM login). When `user-name` is set the component doesn't
+check the Hanko session and doesn't call Hanko on log out: it fires `logout`
+for the app to end its session. Remove `user-name` to go back to the Hanko
+session.
+
+| Attribute | Type | Default | Description |
+| - | - | - | - |
+| `user-name` | string | `""` | Name shown in the menu; turns on this mode |
+| `user-avatar` | string | `""` | Avatar image URL (the initial is shown without it) |
+| `osm-username` | string | `""` | Shows "Connected to OSM (@name)" and the green badge |
+
+```html
+<hotosm-auth user-name="mapper" user-avatar="https://..." osm-username="mapper">
+  <a slot="menu-items" href="/settings">Settings</a>
+</hotosm-auth>
+
+<script>
+  document.querySelector("hotosm-auth").addEventListener("logout", (e) => {
+    if (e.detail?.external) myApp.logout();
+  });
+</script>
+```
+
+## Slots
+
+| Slot | Description |
+| - | - |
+| `menu-items` | App rows in the user menu (default and `bar` display), above Log Out |
+
+Slotted `<a>` and `<button>` elements get the same look as the built-in rows
+(the icon is up to the app, 20px matches the others). Other elements are shown
+as they are. Following a slotted link closes the menu. Page styles win over
+the component's ones for slotted elements, so a CSS reset like
+`button { font-size: 100% }` may need a fix on the app side.
+
+```html
+<hotosm-auth hanko-url="https://login.hotosm.org">
+  <a slot="menu-items" href="/settings">
+    <img src="/settings.svg" width="20" height="20" alt="" /> Settings
+  </a>
+</hotosm-auth>
+```
+
 ## Events
 
 The component dispatches the following custom events:
@@ -109,6 +155,7 @@ The component dispatches the following custom events:
 | `osm-skipped` | `{}` | User skipped OSM connection |
 | `auth-complete` | `{}` | Auth flow complete |
 | `logout` | `{}` | User logged out |
+| `logout` | `{ external: true }` | Log Out clicked for an external user (`user-name`); the app logs out |
 
 ### Event Handling Example
 
