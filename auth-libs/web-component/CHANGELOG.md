@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.6.0] - Unreleased
+
+### Added
+
+- `menu-items` slot for app rows in the user menu (default and `bar` display),
+  above Log Out. Slotted `<a>` and `<button>` look like the built-in rows.
+- External user mode: `user-name`, `user-avatar` and `osm-username` show the
+  user menu for a user logged in with the app's own session, without Hanko.
+  Log Out fires `logout` with `{ external: true }` and the app logs out.
+
+### Fixed
+
+- "Connected to OSM" menu row was centered when the menu is wide (e.g. `bar`
+  display on mobile); now it's aligned like the other rows.
+
 ## [0.5.5] - 2026-09-04
 
 ### Added
