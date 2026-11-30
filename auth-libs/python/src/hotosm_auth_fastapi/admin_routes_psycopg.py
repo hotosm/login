@@ -1,7 +1,7 @@
-"""FastAPI admin routes for managing user mappings (psycopg version).
+"""FastAPI admin routes for managing user mappings with raw SQL.
 
-This module provides the same functionality as admin_routes.py
-but uses psycopg3 directly instead of SQLAlchemy.
+Same endpoints as admin_routes.py, but without SQLAlchemy. ``get_db`` can
+yield a psycopg AsyncConnection or a ``databases`` Database/Connection.
 
 Usage:
     from fastapi import FastAPI
@@ -23,7 +23,6 @@ Usage:
 from typing import Annotated, Any, Callable
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from psycopg import sql
 
 from hotosm_auth.logger import get_logger
 from hotosm_auth.schemas.admin import (
@@ -33,8 +32,11 @@ from hotosm_auth.schemas.admin import (
     MappingUpdate,
 )
 from hotosm_auth_fastapi.admin import AdminUser
+from hotosm_auth_fastapi.mappings import SqlDb, quote_ident
 
 logger = get_logger(__name__)
+
+_MAPPING_COLUMNS = "hanko_user_id, app_user_id, app_name, created_at, updated_at"
 
 
 def _build_list_mappings_query(
@@ -42,40 +44,34 @@ def _build_list_mappings_query(
     user_name_column: str,
     user_email_column: str,
     user_id_column: str,
-) -> str | sql.Composed:
+) -> str:
     """Build SQL query for listing mappings with optional user enrichment."""
     if user_table:
-        return sql.SQL(
-            """
+        # Identifiers come from the app config and are quoted
+        return f"""
             SELECT
                 m.hanko_user_id,
                 m.app_user_id,
                 m.app_name,
                 m.created_at,
                 m.updated_at,
-                u.{user_name_column} AS app_username,
-                u.{user_email_column} AS app_email
+                u.{quote_ident(user_name_column)} AS app_username,
+                u.{quote_ident(user_email_column)} AS app_email
             FROM hanko_user_mappings m
-            LEFT JOIN {user_table} u
-                ON m.app_user_id = u.{user_id_column}::text
-            WHERE m.app_name = %s
+            LEFT JOIN {quote_ident(user_table)} u
+                ON m.app_user_id = u.{quote_ident(user_id_column)}::text
+            WHERE m.app_name = :app_name
             ORDER BY m.created_at DESC
-            LIMIT %s OFFSET %s
-            """
-        ).format(
-            user_name_column=sql.Identifier(user_name_column),
-            user_email_column=sql.Identifier(user_email_column),
-            user_table=sql.Identifier(user_table),
-            user_id_column=sql.Identifier(user_id_column),
-        )
+            LIMIT :limit OFFSET :offset
+            """  # noqa: S608
 
     return """
         SELECT hanko_user_id, app_user_id, app_name, created_at, updated_at,
                NULL as app_username, NULL as app_email
         FROM hanko_user_mappings
-        WHERE app_name = %s
+        WHERE app_name = :app_name
         ORDER BY created_at DESC
-        LIMIT %s OFFSET %s
+        LIMIT :limit OFFSET :offset
     """
 
 
@@ -87,13 +83,14 @@ def create_admin_mappings_router_psycopg(  # noqa: C901, PLR0915, CCR001
     user_name_column: str = "name",
     user_email_column: str = "email",
 ) -> APIRouter:
-    """Create an admin router for managing user mappings (psycopg version).
+    """Create an admin router for managing user mappings (raw SQL version).
 
     This factory function creates a FastAPI router with endpoints
     for CRUD operations on the hanko_user_mappings table.
 
     Args:
-        get_db: FastAPI dependency that yields a psycopg AsyncConnection.
+        get_db: FastAPI dependency that yields a psycopg AsyncConnection or a
+            ``databases`` Database/Connection.
         app_name: Application name to filter mappings by (default: "default")
         user_table: Optional table name for user enrichment (e.g., "users")
         user_id_column: Column name for user ID in user_table (default: "id")
@@ -114,44 +111,29 @@ def create_admin_mappings_router_psycopg(  # noqa: C901, PLR0915, CCR001
         page_size: int = Query(50, ge=1, le=100, description="Items per page"),
     ) -> MappingListResponse:
         """List all user mappings (paginated)."""
+        sql_db = SqlDb(db)
         offset = (page - 1) * page_size
 
-        async with db.cursor() as cur:
-            # Get total count
-            await cur.execute(
-                "SELECT COUNT(*) FROM hanko_user_mappings WHERE app_name = %s",
-                (app_name,),
-            )
-            row = await cur.fetchone()
-            total = row[0] if row else 0
-
-            query = _build_list_mappings_query(
-                user_table,
-                user_name_column,
-                user_email_column,
-                user_id_column,
-            )
-            await cur.execute(query, (app_name, page_size, offset))
-            rows = await cur.fetchall()
-
-        items = [
-            MappingResponse(
-                hanko_user_id=row[0],
-                app_user_id=row[1],
-                app_name=row[2],
-                created_at=row[3],
-                updated_at=row[4],
-                app_username=row[5],
-                app_email=row[6],
-            )
-            for row in rows
-        ]
+        total = await sql_db.fetch_val(
+            "SELECT COUNT(*) FROM hanko_user_mappings WHERE app_name = :app_name",
+            {"app_name": app_name},
+        )
+        query = _build_list_mappings_query(
+            user_table,
+            user_name_column,
+            user_email_column,
+            user_id_column,
+        )
+        rows = await sql_db.fetch_all(
+            query, {"app_name": app_name, "limit": page_size, "offset": offset}
+        )
+        items = [MappingResponse(**row) for row in rows]
 
         logger.info(f"Admin {admin.email} listed mappings (page={page}, total={total})")
 
         return MappingListResponse(
             items=items,
-            total=total,
+            total=total or 0,
             page=page,
             page_size=page_size,
         )
@@ -163,16 +145,14 @@ def create_admin_mappings_router_psycopg(  # noqa: C901, PLR0915, CCR001
         db: db_dep,
     ) -> MappingResponse:
         """Get a single user mapping by Hanko user ID."""
-        async with db.cursor() as cur:
-            await cur.execute(
-                """
-                SELECT hanko_user_id, app_user_id, app_name, created_at, updated_at
-                FROM hanko_user_mappings
-                WHERE hanko_user_id = %s AND app_name = %s
-                """,
-                (hanko_user_id, app_name),
-            )
-            row = await cur.fetchone()
+        row = await SqlDb(db).fetch_one(
+            f"""
+            SELECT {_MAPPING_COLUMNS}
+            FROM hanko_user_mappings
+            WHERE hanko_user_id = :hanko_user_id AND app_name = :app_name
+            """,  # noqa: S608
+            {"hanko_user_id": hanko_user_id, "app_name": app_name},
+        )
 
         if not row:
             raise HTTPException(
@@ -182,13 +162,7 @@ def create_admin_mappings_router_psycopg(  # noqa: C901, PLR0915, CCR001
 
         logger.info(f"Admin {admin.email} retrieved mapping {hanko_user_id}")
 
-        return MappingResponse(
-            hanko_user_id=row[0],
-            app_user_id=row[1],
-            app_name=row[2],
-            created_at=row[3],
-            updated_at=row[4],
-        )
+        return MappingResponse(**row)
 
     @router.post(
         "/mappings", response_model=MappingResponse, status_code=status.HTTP_201_CREATED
@@ -199,36 +173,34 @@ def create_admin_mappings_router_psycopg(  # noqa: C901, PLR0915, CCR001
         db: db_dep,
     ) -> MappingResponse:
         """Create a new user mapping."""
-        async with db.cursor() as cur:
-            # Check if mapping already exists
-            await cur.execute(
-                """
-                SELECT 1 FROM hanko_user_mappings
-                WHERE hanko_user_id = %s AND app_name = %s
-                """,
-                (data.hanko_user_id, app_name),
-            )
-            if await cur.fetchone():
-                raise HTTPException(
-                    status_code=status.HTTP_409_CONFLICT,
-                    detail=(
-                        "Mapping already exists for "
-                        f"hanko_user_id: {data.hanko_user_id}"
-                    ),
-                )
+        sql_db = SqlDb(db)
+        values = {"hanko_user_id": data.hanko_user_id, "app_name": app_name}
 
-            # Create mapping
-            await cur.execute(
-                """
-                INSERT INTO hanko_user_mappings (
-                    hanko_user_id, app_user_id, app_name, created_at
-                )
-                VALUES (%s, %s, %s, NOW())
-                RETURNING hanko_user_id, app_user_id, app_name, created_at, updated_at
-                """,
-                (data.hanko_user_id, data.app_user_id, app_name),
+        exists = await sql_db.fetch_val(
+            """
+            SELECT 1 FROM hanko_user_mappings
+            WHERE hanko_user_id = :hanko_user_id AND app_name = :app_name
+            """,
+            values,
+        )
+        if exists:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail=(
+                    f"Mapping already exists for hanko_user_id: {data.hanko_user_id}"
+                ),
             )
-            row = await cur.fetchone()
+
+        row = await sql_db.fetch_one(
+            f"""
+            INSERT INTO hanko_user_mappings (
+                hanko_user_id, app_user_id, app_name, created_at
+            )
+            VALUES (:hanko_user_id, :app_user_id, :app_name, NOW())
+            RETURNING {_MAPPING_COLUMNS}
+            """,  # noqa: S608
+            {**values, "app_user_id": data.app_user_id},
+        )
 
         logger.info(
             "Admin %s created mapping: %s -> %s",
@@ -237,13 +209,7 @@ def create_admin_mappings_router_psycopg(  # noqa: C901, PLR0915, CCR001
             data.app_user_id,
         )
 
-        return MappingResponse(
-            hanko_user_id=row[0],
-            app_user_id=row[1],
-            app_name=row[2],
-            created_at=row[3],
-            updated_at=row[4],
-        )
+        return MappingResponse(**row)
 
     @router.put("/mappings/{hanko_user_id}", response_model=MappingResponse)
     async def update_mapping(
@@ -253,17 +219,19 @@ def create_admin_mappings_router_psycopg(  # noqa: C901, PLR0915, CCR001
         db: db_dep,
     ) -> MappingResponse:
         """Update an existing user mapping."""
-        async with db.cursor() as cur:
-            await cur.execute(
-                """
-                UPDATE hanko_user_mappings
-                SET app_user_id = %s, updated_at = NOW()
-                WHERE hanko_user_id = %s AND app_name = %s
-                RETURNING hanko_user_id, app_user_id, app_name, created_at, updated_at
-                """,
-                (data.app_user_id, hanko_user_id, app_name),
-            )
-            row = await cur.fetchone()
+        row = await SqlDb(db).fetch_one(
+            f"""
+            UPDATE hanko_user_mappings
+            SET app_user_id = :app_user_id, updated_at = NOW()
+            WHERE hanko_user_id = :hanko_user_id AND app_name = :app_name
+            RETURNING {_MAPPING_COLUMNS}
+            """,  # noqa: S608
+            {
+                "app_user_id": data.app_user_id,
+                "hanko_user_id": hanko_user_id,
+                "app_name": app_name,
+            },
+        )
 
         if not row:
             raise HTTPException(
@@ -278,13 +246,7 @@ def create_admin_mappings_router_psycopg(  # noqa: C901, PLR0915, CCR001
             data.app_user_id,
         )
 
-        return MappingResponse(
-            hanko_user_id=row[0],
-            app_user_id=row[1],
-            app_name=row[2],
-            created_at=row[3],
-            updated_at=row[4],
-        )
+        return MappingResponse(**row)
 
     @router.delete("/mappings/{hanko_user_id}", status_code=status.HTTP_204_NO_CONTENT)
     async def delete_mapping(
@@ -293,18 +255,16 @@ def create_admin_mappings_router_psycopg(  # noqa: C901, PLR0915, CCR001
         db: db_dep,
     ) -> None:
         """Delete a user mapping."""
-        async with db.cursor() as cur:
-            await cur.execute(
-                """
-                DELETE FROM hanko_user_mappings
-                WHERE hanko_user_id = %s AND app_name = %s
-                RETURNING hanko_user_id
-                """,
-                (hanko_user_id, app_name),
-            )
-            row = await cur.fetchone()
+        deleted = await SqlDb(db).fetch_val(
+            """
+            DELETE FROM hanko_user_mappings
+            WHERE hanko_user_id = :hanko_user_id AND app_name = :app_name
+            RETURNING hanko_user_id
+            """,
+            {"hanko_user_id": hanko_user_id, "app_name": app_name},
+        )
 
-        if not row:
+        if not deleted:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail=f"Mapping not found for hanko_user_id: {hanko_user_id}",
