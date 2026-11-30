@@ -1,6 +1,6 @@
 """Core HOTOSM authentication package shared by framework integrations."""
 
-__version__ = "0.2.12"
+__version__ = "0.2.13"
 
 # Core models and configuration
 from hotosm_auth.config import AuthConfig
