@@ -102,16 +102,15 @@ async def proxy_request(
     base_url = get_app_url(app)
     url = f"{base_url}/api/admin/{path}"
 
-    # Forward the JWT token
+    # Send the JWT as Bearer: apps that check Origin on cookie writes
+    # reject a server-side request that only carries the cookie
     headers = {}
     auth_header = request.headers.get("Authorization")
+    hanko_cookie = request.cookies.get("hanko")
     if auth_header:
         headers["Authorization"] = auth_header
-
-    # Also check for cookie
-    hanko_cookie = request.cookies.get("hanko")
-    if hanko_cookie:
-        headers["Cookie"] = f"hanko={hanko_cookie}"
+    elif hanko_cookie:
+        headers["Authorization"] = f"Bearer {hanko_cookie}"
 
     async with httpx.AsyncClient(timeout=30.0) as client:
         try:
