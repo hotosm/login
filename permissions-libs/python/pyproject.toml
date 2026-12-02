@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "hotosm-permissions"
-version = "0.1.0.dev0"
+version = "0.1.0a1"
 description = "HOTOSM shared permissions: roles and access rules for HOT tools"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -39,7 +39,7 @@ dev = [
 
 [project.urls]
 Homepage = "https://github.com/hotosm/login"
-Repository = "https://github.com/hotosm/login/tree/main/permissions-libs/python"
+Repository = "https://github.com/hotosm/login/tree/HEAD/permissions-libs/python"
 Issues = "https://github.com/hotosm/login/issues"
 
 [tool.hatch.build.targets.wheel]

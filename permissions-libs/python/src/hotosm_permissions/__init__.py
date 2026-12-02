@@ -1,6 +1,6 @@
-"""Shared permissions for HOT tools: catalog, roles and access rules."""
+"""Shared permissions for HOT tools: roles, access rules and the sharing contract."""
 
-__version__ = "0.1.0.dev0"
+__version__ = "0.1.0a1"
 
 from hotosm_permissions.catalog import Permission, ToolCatalog
 from hotosm_permissions.context import (

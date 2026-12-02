@@ -9,8 +9,9 @@ export default defineConfig({
       fileName: () => "hotosm-share-dialog.js",
     },
     rollupOptions: {
-      // Left to the tool's bundler, so it dedupes them with its own copies.
-      external: [/^lit($|\/)/, /^@lit\//, /^@awesome\.me\/webawesome($|\/)/],
+      // lit is bundled in. Web Awesome stays external: the tool resolves it
+      // (its bundler, or an import map for CDN usage).
+      external: [/^@awesome\.me\/webawesome($|\/)/],
     },
   },
 });

@@ -10,7 +10,8 @@ from typing import Literal
 Role = Literal["viewer", "contributor", "editor", "owner"]
 
 # Roles that can be granted to someone else. `owner` is never granted: it
-# belongs to whoever owns the item.
+# belongs to whoever owns the item and only changes hands through an
+# ownership transfer (`PUT /access/owner`).
 GrantableRole = Literal["viewer", "contributor", "editor"]
 
 ROLES: tuple[Role, ...] = ("viewer", "contributor", "editor", "owner")

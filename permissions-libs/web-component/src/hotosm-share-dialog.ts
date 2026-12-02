@@ -8,18 +8,27 @@
  */
 
 import { LitElement, html, nothing } from "lit";
-import { customElement, property, state } from "lit/decorators.js";
+import { customElement, property, query, state } from "lit/decorators.js";
 import { live } from "lit/directives/live.js";
 
-// Web Awesome stays external: the tool's bundler resolves these to its copy.
-import "@awesome.me/webawesome/dist/components/avatar/avatar.js";
-import "@awesome.me/webawesome/dist/components/button/button.js";
-import "@awesome.me/webawesome/dist/components/callout/callout.js";
-import "@awesome.me/webawesome/dist/components/dialog/dialog.js";
-import "@awesome.me/webawesome/dist/components/divider/divider.js";
-import "@awesome.me/webawesome/dist/components/dropdown/dropdown.js";
-import "@awesome.me/webawesome/dist/components/dropdown-item/dropdown-item.js";
-import "@awesome.me/webawesome/dist/components/input/input.js";
+// Dynamic imports: resolved by bundlers, ignored gracefully for CDN usage
+// where an import map or webawesome.loader.js provides the wa-* elements.
+Promise.allSettled([
+  import("@awesome.me/webawesome/dist/components/avatar/avatar.js"),
+  import("@awesome.me/webawesome/dist/components/button/button.js"),
+  import("@awesome.me/webawesome/dist/components/callout/callout.js"),
+  import("@awesome.me/webawesome/dist/components/dialog/dialog.js"),
+  import("@awesome.me/webawesome/dist/components/divider/divider.js"),
+  import("@awesome.me/webawesome/dist/components/dropdown/dropdown.js"),
+  import("@awesome.me/webawesome/dist/components/dropdown-item/dropdown-item.js"),
+  import("@awesome.me/webawesome/dist/components/input/input.js"),
+]).then(() => {
+  if (!customElements.get("wa-dialog")) {
+    console.warn(
+      "<hotosm-share-dialog> requires Web Awesome 3.11.0; it will not be shown.",
+    );
+  }
+});
 
 import {
   AccessError,
@@ -104,6 +113,8 @@ export class HotosmShareDialog extends LitElement {
   /** The `user` grant waiting for "Make owner" confirmation. */
   @state() private pendingOwner: AccessGrant | null = null;
   @state() private transferring = false;
+
+  @query(".search wa-input") private searchInput?: HTMLElement;
 
   private loadToken = 0;
   private searchTimer: ReturnType<typeof setTimeout> | null = null;
@@ -262,6 +273,7 @@ export class HotosmShareDialog extends LitElement {
   private addGroup(group: GroupOption) {
     const role = this.defaultRole;
     this.clearQuery();
+    this.searchInput?.blur();
     if (!role) return;
     this.write(`/access/${group.type}/${encodeURIComponent(group.id)}`, "PUT", {
       role,
@@ -271,6 +283,7 @@ export class HotosmShareDialog extends LitElement {
   private addEmail(email: string) {
     const role = this.defaultRole;
     this.clearQuery();
+    this.searchInput?.blur();
     if (!role) return;
     this.write("/access/user", "POST", { email, role }, (e) => {
       if (e instanceof AccessError && e.status === 404) {
@@ -606,26 +619,28 @@ export class HotosmShareDialog extends LitElement {
       @wa-hide=${this.onDialogHide}
     >
       <div class="body">${this.renderBody()}</div>
-      <div slot="footer" class="footer">
-        ${this.shareUrl && this.status === "ready"
-          ? html`<wa-button
-              size="small"
-              appearance="outlined"
-              variant=${this.copyStatus === "failed" ? "danger" : "neutral"}
-              @click=${this.copyLink}
+      ${this.pendingOwner
+        ? nothing
+        : html`<div slot="footer" class="footer">
+            ${this.shareUrl && this.status === "ready"
+              ? html`<wa-button
+                  size="small"
+                  appearance="outlined"
+                  variant=${this.copyStatus === "failed" ? "danger" : "neutral"}
+                  @click=${this.copyLink}
+                >
+                  <span slot="start">${clipboardIcon}</span>
+                  ${copyLabel}
+                </wa-button>`
+              : html`<span></span>`}
+            <wa-button
+              appearance="accent"
+              variant="neutral"
+              @click=${() => (this.open = false)}
             >
-              <span slot="start">${clipboardIcon}</span>
-              ${copyLabel}
-            </wa-button>`
-          : html`<span></span>`}
-        <wa-button
-          appearance="accent"
-          variant="neutral"
-          @click=${() => (this.open = false)}
-        >
-          ${t.done}
-        </wa-button>
-      </div>
+              ${t.done}
+            </wa-button>
+          </div>`}
     </wa-dialog>`;
   }
 }

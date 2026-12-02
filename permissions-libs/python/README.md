@@ -1,32 +1,34 @@
 # hotosm-permissions
 
-Shared permissions for HOT tools: one way to define permissions, one set of
-roles, one rule to resolve a user's role on an item, and one REST contract for
-sharing. Each tool keeps its own grants table; this library only decides what
-those grants mean.
+Shared permissions for HOT tools: one way to define permissions, one set of roles, one rule to resolve a user's role on an item, and one REST contract for sharing. Each tool keeps its own grants table; this library only decides what those grants mean.
 
 No framework code. Dependencies: `pydantic`, and `httpx` for the Login client.
 
+## Installation
+
+```bash
+pip install hotosm-permissions==0.1.0a1
+# or
+uv add hotosm-permissions==0.1.0a1
+```
+
+Requires Python 3.10+. The package ships type hints (`py.typed`). This is a pre-release, so pip and uv only install it when you pin the version.
+
 ## Roles
 
-Every tool uses the same ordered roles: `viewer < contributor < editor <
-owner`. `owner` belongs to whoever owns the item and is never granted. Roles
-are cumulative: a higher role has every permission of the lower ones.
+Every tool uses the same ordered roles:
+ `viewer < contributor < editor <
+owner`.
+`owner` is whoever owns the item. It is never a grant: the owner can hand it to a person who already has a `user` grant, through `PUT /access/owner` (see [REST contract](#rest-contract)). Roles are cumulative: a higher role has every permission of the lower ones.
 
 ## Permission keys
 
 Permissions are strings `tool:resource.action`, e.g. `portal:plans.edit`.
-Each tool defines its own permissions in its own code; this library holds no
-tool's catalog.
+Each tool defines its own permissions in its own code; this library holds no tool's catalog.
 
 ## Registering a tool's roles
 
-A tool defines its `ToolCatalog` (its permissions, the roles it enables,
-always including `owner`, and the role that first gets each permission) and
-passes it to `ToolRoles`. It may override how roles are shown, only for roles
-it enables. Each text is resolved in this order: the tool's override in the
-requested locale, the tool's override in English, the default from `roles.py`
-(en, es, fr, pt) in the requested locale, and the default in English.
+A tool defines its `ToolCatalog` (its permissions, the roles it enables, always including `owner`, and the role that first gets each permission) and passes it to `ToolRoles`. It may override how roles are shown, only for roles it enables. Each text is resolved in this order: the tool's override in the requested locale, the tool's override in English, the default from `roles.py` (en, es, fr, pt) in the requested locale, and the default in English.
 
 ```python
 from hotosm_permissions import (
@@ -66,27 +68,26 @@ CHATMAP_ROLES = ToolRoles(
     },
 )
 
+# Per request. To get the user's groups from Login, see "Talking to Login".
 ctx = PermissionContext.from_memberships(user_id, memberships)
-if can("chatmap:points.edit", map.owner_id, map.grants, ctx, CHATMAP_ROLES):
+if can("chatmap:points.edit", chat_map.owner_id, chat_map.grants, ctx, CHATMAP_ROLES):
     ...
 ```
 
-`effective_role` returns `owner` when the user owns the item (checked locally,
-so it works when Login is down); otherwise the highest grant that matches the
-user, an approved team/organization they belong to, or the link. Anything
-unknown fails closed.
+`grants` can be any objects with `subject_type`, `subject_id` and `role`
+(`GrantLike`), such as your tool's ORM rows.
 
-Tools return `ToolRoles.permissions_for(role)` (the sorted permission keys of
-the user's role on the item) as `my_permissions`, so their frontend checks
-permission keys, not roles.
+`effective_role` returns `owner` when the user owns the item (checked locally, so it works when Login is down); otherwise the highest grant that matches the user, an approved team/organization they belong to, or the link. Anything unknown fails closed.
+
+Tools return `ToolRoles.permissions_for(role)` (the sorted permission keys of the user's role on the item) as `my_permissions`, so their frontend checks permission keys, not roles.
 
 ## Talking to Login
 
 `LoginClient` wraps the Login endpoints a tool needs:
 
 - `GET /api/groups`: the user's groups (`get_user_groups`), forwarding the
-  `hanko` cookie. Cached per user for `groups_ttl` seconds (60 by default);
-  concurrent misses for the same user share one request. A rejected session
+ `hanko` cookie. Cached per user for `groups_ttl` seconds (60 by default);
+ concurrent misses for the same user share one request. A rejected session
   (401/403) returns `[]` without caching it. Call `invalidate(user_id)` after
   a membership change.
 - `GET /api/users/lookup?email=`: resolve an email to an account
@@ -95,8 +96,7 @@ permission keys, not roles.
   (`list_public_groups`). No cookie, not cached. Pass `ids=` to resolve
   public groups by id (e.g. names for share grants).
 
-Every failure (unreachable Login, an error response, a malformed payload)
-raises `LoginUnavailable` and is never cached, so the tool can fail closed.
+Every failure (unreachable Login, an error response, a malformed payload) raises `LoginUnavailable` and is never cached, so the tool can fail closed.
 
 ```python
 from hotosm_permissions import LoginClient, LoginUnavailable, PermissionContext
@@ -113,11 +113,12 @@ except LoginUnavailable:
 
 ## Adding a permission
 
-In your tool, add a `Permission("tool:resource.action", "Short description")`
-to your `ToolCatalog` and add its key to the `role_permissions` entry of the
-lowest role that should get it. Nothing changes in this library.
+In your tool, add a `Permission("tool:resource.action", "Short description")` to your `ToolCatalog` and add its key to the `role_permissions` entry of the lowest role that should get it. Nothing changes in this library.
 
 ## REST contract
+
+The [`<hotosm-share-dialog>` web component](https://github.com/hotosm/login/blob/HEAD/permissions-libs/web-component/README.md)
+consumes this contract.
 
 Every tool exposes the same routes, relative to the item URL, using the models
 in `schemas.py`. Every write except `PUT /access/owner` returns `ItemAccess`, which includes
@@ -167,15 +168,3 @@ tool-specific config:
 or any public group (public and approved, for organizations), not only the
 owner's groups. The tool resolves the group's name for the grant snapshot:
 the owner's groups from `/api/groups`, others from `/api/public/groups?ids=`.
-
-## Local development
-
-The package isn't published yet. From
-[hot-dev-env](https://github.com/hotosm/hot-dev-env), run:
-
-```bash
-make dev-portal-permissions
-```
-
-It starts Portal and Login with `permissions-libs/python/src` mounted into
-`portal-backend` and added to its `PYTHONPATH`.
