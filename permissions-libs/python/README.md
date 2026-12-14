@@ -98,10 +98,13 @@ Tools return `ToolRoles.permissions_for(role)` (the sorted permission keys of th
 
 Every failure (unreachable Login, an error response, a malformed payload) raises `LoginUnavailable` and is never cached, so the tool can fail closed.
 
+`LoginClient` keeps one connection pool and ignores proxy settings from the environment (`trust_env=False`), so the `hanko` cookie never goes through a proxy.
+
 ```python
 from hotosm_permissions import LoginClient, LoginUnavailable, PermissionContext
 
 login = LoginClient("https://login.hotosm.org")  # once, at startup
+# on shutdown (e.g. FastAPI lifespan): await login.aclose()
 
 # per request
 try:

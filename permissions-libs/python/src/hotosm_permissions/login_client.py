@@ -11,6 +11,9 @@ Endpoints used:
 
 Failures are never cached and raise `LoginUnavailable`, so callers can fail
 closed.
+
+The client ignores proxy settings from the environment (`trust_env=False`)
+because it forwards the `hanko` cookie.
 """
 
 import asyncio
@@ -111,7 +114,11 @@ def _parse_public_groups(payload: Any) -> PublicGroupPage:
 
 
 class LoginClient:
-    """Talks to Login. Build one per process and reuse it.
+    """Talks to Login.
+
+    Build one per process and reuse it: it keeps one connection pool to
+    Login. Call `aclose()` on shutdown. Proxy settings from the environment
+    are ignored.
 
     Args:
         base_url: Login's base URL, e.g. `https://login.hotosm.org`.
@@ -130,6 +137,22 @@ class LoginClient:
         self._groups_cache: dict[str, tuple[float, list[LoginGroup]]] = {}
         # In-flight group lookups, so concurrent misses share one call.
         self._inflight: dict[str, asyncio.Task[list[LoginGroup]]] = {}
+        self._client: httpx.AsyncClient | None = None
+
+    def _http(self) -> httpx.AsyncClient:
+        # trust_env=False: the `hanko` cookie must not go through an env proxy.
+        if self._client is None:
+            self._client = httpx.AsyncClient(timeout=self._timeout, trust_env=False)
+        return self._client
+
+    async def aclose(self) -> None:
+        """Close the HTTP client.
+
+        Call it on app shutdown, e.g. in FastAPI's `lifespan`.
+        """
+        if self._client is not None:
+            await self._client.aclose()
+            self._client = None
 
     async def get_user_groups(
         self,
@@ -179,16 +202,16 @@ class LoginClient:
         self, user_id: str, hanko_cookie: str | None
     ) -> list[LoginGroup]:
         try:
-            async with httpx.AsyncClient(timeout=self._timeout) as client:
-                response = await client.get(
-                    f"{self._base_url}/api/groups",
-                    cookies={"hanko": hanko_cookie} if hanko_cookie else {},
-                    headers={"accept": "application/json"},
-                )
-                if response.status_code in (401, 403):
-                    return []
-                response.raise_for_status()
-                groups = _parse_groups(response.json())
+            client = self._http()
+            response = await client.get(
+                f"{self._base_url}/api/groups",
+                cookies={"hanko": hanko_cookie} if hanko_cookie else {},
+                headers={"accept": "application/json"},
+            )
+            if response.status_code in (401, 403):
+                return []
+            response.raise_for_status()
+            groups = _parse_groups(response.json())
         except (httpx.RequestError, httpx.HTTPStatusError, *_PARSE_ERRORS) as exc:
             raise LoginUnavailable(str(exc)) from exc
 
@@ -223,15 +246,15 @@ class LoginClient:
                 (including a rejected session), or sent a malformed payload.
         """
         try:
-            async with httpx.AsyncClient(timeout=self._timeout) as client:
-                response = await client.get(
-                    f"{self._base_url}/api/users/lookup",
-                    params={"email": email},
-                    cookies={"hanko": hanko_cookie} if hanko_cookie else {},
-                    headers={"accept": "application/json"},
-                )
-                response.raise_for_status()
-                data = response.json()
+            client = self._http()
+            response = await client.get(
+                f"{self._base_url}/api/users/lookup",
+                params={"email": email},
+                cookies={"hanko": hanko_cookie} if hanko_cookie else {},
+                headers={"accept": "application/json"},
+            )
+            response.raise_for_status()
+            data = response.json()
             if not data["exists"] or not data.get("hanko_user_id"):
                 return None
             return LoginUser(id=data["hanko_user_id"], name=data.get("name") or None)
@@ -271,13 +294,13 @@ class LoginClient:
         if ids is not None:
             params["ids"] = list(ids)
         try:
-            async with httpx.AsyncClient(timeout=self._timeout) as client:
-                response = await client.get(
-                    f"{self._base_url}/api/public/groups",
-                    params=params,
-                    headers={"accept": "application/json"},
-                )
-                response.raise_for_status()
-                return _parse_public_groups(response.json())
+            client = self._http()
+            response = await client.get(
+                f"{self._base_url}/api/public/groups",
+                params=params,
+                headers={"accept": "application/json"},
+            )
+            response.raise_for_status()
+            return _parse_public_groups(response.json())
         except (httpx.RequestError, httpx.HTTPStatusError, *_PARSE_ERRORS) as exc:
             raise LoginUnavailable(str(exc)) from exc
