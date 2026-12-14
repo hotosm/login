@@ -113,6 +113,43 @@ class TestGetUserGroups:
         assert "cookie" not in login_mock.requests[0].headers
 
 
+class TestCookiesNotShared:
+    @pytest.fixture
+    def sets_cookie(self, login_mock):
+        def handler(request: httpx.Request) -> httpx.Response:
+            if request.url.path == "/api/users/lookup":
+                payload = {"exists": False}
+            elif request.url.path == "/api/public/groups":
+                payload = {"items": [], "total": 0, "page": 1, "page_size": 20}
+            else:
+                payload = GROUPS_PAYLOAD
+            return httpx.Response(
+                200,
+                json=payload,
+                headers={"set-cookie": "hanko=refreshed-u1; Path=/"},
+            )
+
+        login_mock.handler = handler
+        return login_mock
+
+    async def test_set_cookie_is_not_sent_to_other_users(self, client, sets_cookie):
+        await client.get_user_groups("u1", "tok-u1")
+        await client.get_user_groups("u2", None)
+        await client.lookup_user_by_email("a@b.co", None)
+        await client.list_public_groups()
+        assert [r.headers.get("cookie") for r in sets_cookie.requests] == [
+            "hanko=tok-u1",
+            None,
+            None,
+            None,
+        ]
+
+    async def test_only_the_callers_cookie_is_sent(self, client, sets_cookie):
+        await client.get_user_groups("u1", "tok-u1")
+        await client.get_user_groups("u2", "tok-u2")
+        assert sets_cookie.requests[1].headers["cookie"] == "hanko=tok-u2"
+
+
 class TestGroupsCache:
     async def test_cached_within_ttl(self, client, login_mock, clock):
         login_mock.handler = lambda r: ok(GROUPS_PAYLOAD)

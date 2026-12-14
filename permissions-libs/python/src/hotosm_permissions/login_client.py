@@ -20,6 +20,7 @@ import asyncio
 import time
 from collections.abc import Sequence
 from dataclasses import dataclass
+from http.cookiejar import CookieJar, DefaultCookiePolicy
 from typing import Any
 
 import httpx
@@ -28,6 +29,13 @@ from hotosm_permissions.context import GroupRole, GroupType
 
 # A malformed payload is treated like an unreachable Login.
 _PARSE_ERRORS = (KeyError, TypeError, ValueError)
+
+
+def _headers(hanko_cookie: str | None = None) -> dict[str, str]:
+    headers = {"accept": "application/json"}
+    if hanko_cookie:
+        headers["cookie"] = f"hanko={hanko_cookie}"
+    return headers
 
 
 class LoginUnavailable(Exception):  # noqa: N818
@@ -141,8 +149,14 @@ class LoginClient:
 
     def _http(self) -> httpx.AsyncClient:
         # trust_env=False: the `hanko` cookie must not go through an env proxy.
+        # The client is shared by every user, so its cookie jar never stores
+        # anything: a Set-Cookie from Login must not reach another user's call.
         if self._client is None:
-            self._client = httpx.AsyncClient(timeout=self._timeout, trust_env=False)
+            self._client = httpx.AsyncClient(
+                timeout=self._timeout,
+                trust_env=False,
+                cookies=CookieJar(policy=DefaultCookiePolicy(allowed_domains=[])),
+            )
         return self._client
 
     async def aclose(self) -> None:
@@ -205,8 +219,7 @@ class LoginClient:
             client = self._http()
             response = await client.get(
                 f"{self._base_url}/api/groups",
-                cookies={"hanko": hanko_cookie} if hanko_cookie else {},
-                headers={"accept": "application/json"},
+                headers=_headers(hanko_cookie),
             )
             if response.status_code in (401, 403):
                 return []
@@ -250,8 +263,7 @@ class LoginClient:
             response = await client.get(
                 f"{self._base_url}/api/users/lookup",
                 params={"email": email},
-                cookies={"hanko": hanko_cookie} if hanko_cookie else {},
-                headers={"accept": "application/json"},
+                headers=_headers(hanko_cookie),
             )
             response.raise_for_status()
             data = response.json()
@@ -298,7 +310,7 @@ class LoginClient:
             response = await client.get(
                 f"{self._base_url}/api/public/groups",
                 params=params,
-                headers={"accept": "application/json"},
+                headers=_headers(),
             )
             response.raise_for_status()
             return _parse_public_groups(response.json())
