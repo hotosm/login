@@ -495,6 +495,7 @@ class PublicUserResponse(BaseModel):
     first_name: str | None = None
     last_name: str | None = None
     picture_url: str | None = None
+    is_verified: bool = False
 
 
 class PublicUserGroupsResponse(BaseModel):

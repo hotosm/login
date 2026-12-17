@@ -29,6 +29,7 @@ function AccountLayout() {
   if (isAdmin || isAccountManager) {
     navItems.push(
       { to: '/orgs-to-approve', label: t('navOrgsToApprove'), elevated: true },
+      { to: '/verified-users', label: t('navVerifiedUsers'), elevated: true },
       {
         to: '/admin',
         label: t('navAdmin'),

@@ -13,6 +13,7 @@ import OrgsToApprovePage from './pages/OrgsToApprovePage';
 import ProfilePage from './pages/ProfilePage';
 import TeamDetailPage from './pages/TeamDetailPage';
 import TeamsPage from './pages/TeamsPage';
+import VerifiedUsersPage from './pages/VerifiedUsersPage';
 
 function App() {
   return (
@@ -38,6 +39,8 @@ function App() {
               <Route path="/notifications" element={<NotificationsPage />} />
               {/* Organization approvals (admin / account manager only) */}
               <Route path="/orgs-to-approve" element={<OrgsToApprovePage />} />
+              {/* Verified users list (admin / account manager only) */}
+              <Route path="/verified-users" element={<VerifiedUsersPage />} />
               {/* Accepts an organization invitation from ?token= */}
               <Route path="/invite" element={<AcceptInvitePage />} />
             </Route>

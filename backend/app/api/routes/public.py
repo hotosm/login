@@ -21,7 +21,7 @@ from app.schemas.groups import (
     PublicUserGroupsResponse,
     PublicUserResponse,
 )
-from app.services import groups_service
+from app.services import groups_service, verified_users_service
 
 router = APIRouter(prefix="/api/public", tags=["Public Profiles"])
 
@@ -210,6 +210,7 @@ async def public_user(slug: str, db: DB) -> PublicUserResponse:
         first_name=profile.first_name,
         last_name=profile.last_name,
         picture_url=profile.picture_url,
+        is_verified=await verified_users_service.is_verified(db, profile.hanko_user_id),
     )
 
 
