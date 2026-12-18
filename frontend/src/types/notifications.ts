@@ -10,6 +10,8 @@ export type NotificationType =
   | 'org_rejected'
   | 'org_name_approved'
   | 'org_name_rejected'
+  | 'org_verified'
+  | 'org_unverified'
   | 'org_edited'
   | 'org_deleted'
   | 'team_member_joined'

@@ -273,6 +273,11 @@ async def creator_labels(
     }
 
 
+def is_verified(group: Group) -> bool:
+    """Whether HOT verified the group (only approved organizations can be)."""
+    return group.verified_at is not None and group.status == "approved"
+
+
 def serialize_group(
     group: Group,
     *,
@@ -306,6 +311,7 @@ def serialize_group(
         status=group.status,
         pending_name=group.pending_name,
         is_public=group.is_public,
+        is_verified=is_verified(group),
         default_locale=group.default_locale,
         translations={
             row.locale: GroupTranslationFields(
@@ -448,6 +454,7 @@ def to_my_group_item(group: Group, role: str) -> MyGroupItem:
             if group.avatar_key
             else None
         ),
+        is_verified=is_verified(group),
     )
 
 

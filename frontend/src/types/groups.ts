@@ -14,6 +14,7 @@ export interface GroupSummary {
   role: MemberRole | null;
   status: string;
   avatar_url: string | null;
+  is_verified: boolean;
 }
 
 // Full shape returned by GET /groups/{id} and the create/update endpoints
@@ -34,6 +35,7 @@ export interface GroupResponse {
   status: string;
   pending_name: string | null;
   is_public: boolean;
+  is_verified: boolean;
   // Locale the base fields (description, ...) are written in
   default_locale: string;
   // Other locales' content; only filled by GET/PATCH /groups/{id}

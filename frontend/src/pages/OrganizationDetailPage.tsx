@@ -10,6 +10,7 @@ import ErrorBanner from '@/components/shared/ErrorBanner';
 import Icon from '@/components/shared/Icon';
 import Spinner from '@/components/shared/Spinner';
 import { Tab, TabGroup, TabPanel } from '@/components/shared/Tabs';
+import VerifiedBadge from '@/components/shared/VerifiedBadge';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
@@ -240,6 +241,7 @@ function OrganizationDetailPage() {
                   <h1 className="text-xl font-semibold text-hot-gray-900">
                     {org.name}
                   </h1>
+                  {org.is_verified && <VerifiedBadge />}
                 </div>
               </div>
               {org.pending_name && (
