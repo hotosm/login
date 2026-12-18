@@ -41,36 +41,48 @@ async def _matching_user_ids(db: AsyncSession, search: str) -> list[str]:
     return list(by_name | by_email)
 
 
-async def _picture_urls(db: AsyncSession, user_ids: list[str]) -> dict[str, str]:
-    """Profile pictures of the given users, in one query."""
+async def _profile_fields(
+    db: AsyncSession, user_ids: list[str]
+) -> dict[str, tuple[str | None, str | None]]:
+    """Picture and public profile slug of the given users, in one query.
+
+    The slug is only returned for public profiles.
+    """
     if not user_ids:
         return {}
     result = await db.execute(
-        select(UserProfile.hanko_user_id, UserProfile.picture_url).where(
-            UserProfile.hanko_user_id.in_(user_ids),
-            UserProfile.picture_url.isnot(None),
-        )
+        select(
+            UserProfile.hanko_user_id,
+            UserProfile.picture_url,
+            UserProfile.slug,
+            UserProfile.is_public,
+        ).where(UserProfile.hanko_user_id.in_(user_ids))
     )
-    return dict(result.all())
+    return {
+        user_id: (picture_url, slug if is_public else None)
+        for user_id, picture_url, slug, is_public in result.all()
+    }
 
 
 async def _serialize(
     db: AsyncSession, rows: list[VerifiedUser]
 ) -> list[VerifiedUserItem]:
-    """Build list items, resolving every name, email and picture in one batch."""
+    """Build list items, resolving every name, email and profile in one batch."""
     ids = [r.hanko_user_id for r in rows] + [r.verified_by for r in rows]
     labels = await groups_service.creator_labels(db, ids)
-    pictures = await _picture_urls(db, [r.hanko_user_id for r in rows])
+    profiles = await _profile_fields(db, [r.hanko_user_id for r in rows])
     items = []
     for row in rows:
         user = labels.get(row.hanko_user_id) or groups_service.CreatorLabel()
         by = labels.get(row.verified_by) or groups_service.CreatorLabel()
+        picture_url, public_slug = profiles.get(row.hanko_user_id, (None, None))
         items.append(
             VerifiedUserItem(
                 hanko_user_id=row.hanko_user_id,
                 name=user.name,
                 email=user.email,
-                picture_url=pictures.get(row.hanko_user_id),
+                picture_url=picture_url,
+                public_slug=public_slug,
                 verified_by_name=by.name or by.username or by.email,
                 verified_at=row.verified_at,
             )

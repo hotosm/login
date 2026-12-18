@@ -20,6 +20,7 @@ import {
   useVerifiedUsers,
 } from '../hooks/useVerifiedUsers';
 import type { VerifiedUser } from '../types/verifiedUsers';
+import { portalUrl } from '../utils/portal';
 
 const PARAM_DEFAULTS = { q: '', page: 1, add: '' };
 const PARAM_OPTIONS = { allowed: { add: ['', '1'] }, uiKeys: ['add' as const] };
@@ -29,7 +30,7 @@ const PARAM_OPTIONS = { allowed: { add: ['', '1'] }, uiKeys: ['add' as const] };
 // ManageOrganizationsPage. Search, page and the open form live in the URL.
 function VerifiedUsersPage() {
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, currentLanguage } = useLanguage();
   const { isAdmin, isAccountManager, loading: rolesLoading } = useRoles();
   const canManage = isAdmin || isAccountManager;
 
@@ -106,23 +107,13 @@ function VerifiedUsersPage() {
     setAddError(null);
   };
 
-  const copyEmail = async (value: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      toast.success(t('copied'));
-    } catch {
-      toast.error(t('copyFailed'));
-    }
-  };
-
   const rowActions = (user: VerifiedUser): RowAction[] => {
     const actions: RowAction[] = [];
-    const userEmail = user.email;
-    if (userEmail) {
+    if (user.public_slug) {
       actions.push({
-        label: t('copyEmail'),
-        icon: 'copy',
-        onSelect: () => copyEmail(userEmail),
+        label: t('viewOrgPublicProfile'),
+        icon: 'arrow-up-right-from-square',
+        externalHref: portalUrl(`people/${user.public_slug}`, currentLanguage),
       });
     }
     actions.push({
