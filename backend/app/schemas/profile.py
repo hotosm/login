@@ -28,6 +28,7 @@ class ProfileResponse(ProfileBase):
     email: str | None = None  # From Hanko, not stored in profile
     slug: str | None = None
     is_public: bool = False
+    is_verified: bool = False
     # Computed, not stored: None means the slug can be changed right now, a
     # future timestamp means it stays locked until then.
     next_slug_change_at: datetime | None = None

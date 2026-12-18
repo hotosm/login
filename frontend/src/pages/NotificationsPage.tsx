@@ -57,6 +57,10 @@ const messageFor = (n: AppNotification, t: Translate): string => {
       return d.response === 'declined'
         ? t('notifInviteDeclinedSelf', { name: d.group_name ?? '' })
         : t('notifInviteAcceptedSelf', { name: d.group_name ?? '' });
+    case 'user_verified':
+      return t('notifUserVerified');
+    case 'user_unverified':
+      return t('notifUserUnverified');
     default:
       return '';
   }

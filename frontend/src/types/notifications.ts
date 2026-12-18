@@ -18,7 +18,9 @@ export type NotificationType =
   | 'member_removed'
   | 'org_invite_accepted'
   | 'org_invite_declined'
-  | 'org_invite_response_self';
+  | 'org_invite_response_self'
+  | 'user_verified'
+  | 'user_unverified';
 
 export interface NotificationData {
   group_id?: string;

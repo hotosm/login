@@ -129,6 +129,7 @@ export interface Translations {
   navUsers?: string;
   navAdmin?: string;
   navOrgsToApprove?: string;
+  navVerifiedUsers?: string;
   navNotifications?: string;
 
   // Notifications
@@ -154,6 +155,8 @@ export interface Translations {
   notifOrgInviteDeclined?: string;
   notifInviteAcceptedSelf?: string;
   notifInviteDeclinedSelf?: string;
+  notifUserVerified?: string;
+  notifUserUnverified?: string;
   // Stands in for {member} when the departed member has no resolvable name.
   aMember?: string;
 
@@ -319,6 +322,28 @@ export interface Translations {
   noSearchResults?: string;
   noManagedOrganizations?: string;
   editBtn?: string;
+
+  // Verified users (account area)
+  verifiedUsers?: string;
+  verifiedUsersNoAccess?: string;
+  verifyUserBtn?: string;
+  verifyUserTitle?: string;
+  verifyUserIntro?: string;
+  addVerifiedUserLabel?: string;
+  addVerifiedUserBtn?: string;
+  verifiedUserNotFound?: string;
+  verifiedUserAlreadyVerified?: string;
+  verifiedUserAdded?: string;
+  searchVerifiedUsersLabel?: string;
+  searchVerifiedUsersPlaceholder?: string;
+  verifiedByLabel?: string;
+  verifiedOnLabel?: string;
+  noVerifiedUsers?: string;
+  noVerifiedUsersSearch?: string;
+  removeVerifiedUserBtn?: string;
+  removeVerifiedUserConfirmTitle?: string;
+  removeVerifiedUserConfirmMessage?: string;
+  verifiedUserRemoved?: string;
 
   // LearnWorlds account linking
   linkTitle: string;
@@ -499,6 +524,7 @@ export const translations: Record<string, Translations> = {
     navUsers: 'Users',
     navAdmin: 'Admin',
     navOrgsToApprove: 'Manage organizations',
+    navVerifiedUsers: 'Verified users',
     navNotifications: 'Notifications',
     notifications: 'Notifications',
     noNotifications: 'You have no notifications.',
@@ -518,6 +544,8 @@ export const translations: Record<string, Translations> = {
     notifOrgInviteDeclined: '{member} declined the invitation to join {name}.',
     notifInviteAcceptedSelf: 'You joined {name}.',
     notifInviteDeclinedSelf: 'You declined the invitation to {name}.',
+    notifUserVerified: 'Your HOT account has been verified.',
+    notifUserUnverified: 'Your HOT account is no longer verified.',
     aMember: 'A member',
     organizations: 'Organizations',
     organizationsSubtitle: 'Official organizations you belong to',
@@ -676,6 +704,26 @@ export const translations: Record<string, Translations> = {
     noSearchResults: 'No organizations match "{query}".',
     noManagedOrganizations: 'There are no organizations yet.',
     editBtn: 'Edit',
+    verifiedUsers: 'Verified users',
+    verifiedUsersNoAccess: "You don't have permission to manage verified users.",
+    verifyUserBtn: 'Verify user',
+    verifyUserTitle: 'Verify a user',
+    verifyUserIntro: 'Enter the email of an existing HOT account.',
+    addVerifiedUserLabel: 'Email',
+    addVerifiedUserBtn: 'Verify',
+    verifiedUserNotFound: 'There is no HOT account with that email.',
+    verifiedUserAlreadyVerified: 'This user is already verified.',
+    verifiedUserAdded: 'User verified.',
+    searchVerifiedUsersLabel: 'Search verified users',
+    searchVerifiedUsersPlaceholder: 'Search by name or email',
+    verifiedByLabel: 'Verified by',
+    verifiedOnLabel: 'Verified on',
+    noVerifiedUsers: 'There are no verified users yet.',
+    noVerifiedUsersSearch: 'No verified users match "{query}".',
+    removeVerifiedUserBtn: 'Remove verification',
+    removeVerifiedUserConfirmTitle: 'Remove verification?',
+    removeVerifiedUserConfirmMessage: '{name} will no longer be verified. They will be notified.',
+    verifiedUserRemoved: 'Verification removed.',
     linkTitle: 'Recover your courses',
     linkNoCoursesFor: 'We found no courses under this address:',
     linkNoCoursesGeneric: 'We found no courses under your account.',
@@ -854,6 +902,7 @@ export const translations: Record<string, Translations> = {
     navUsers: 'Usuarios',
     navAdmin: 'Admin',
     navOrgsToApprove: 'Gestionar organizaciones',
+    navVerifiedUsers: 'Usuarios verificados',
     navNotifications: 'Notificaciones',
     notifications: 'Notificaciones',
     noNotifications: 'No tienes notificaciones.',
@@ -875,6 +924,8 @@ export const translations: Record<string, Translations> = {
       '{member} rechazó la invitación para unirse a {name}.',
     notifInviteAcceptedSelf: 'Te uniste a {name}.',
     notifInviteDeclinedSelf: 'Rechazaste la invitación a {name}.',
+    notifUserVerified: 'Tu cuenta de HOT fue verificada.',
+    notifUserUnverified: 'Tu cuenta de HOT ya no está verificada.',
     aMember: 'Un miembro',
     organizations: 'Organizaciones',
     organizationsSubtitle: 'Organizaciones oficiales a las que perteneces',
@@ -1029,6 +1080,26 @@ export const translations: Record<string, Translations> = {
     noSearchResults: 'Ninguna organización coincide con "{query}".',
     noManagedOrganizations: 'Todavía no hay organizaciones.',
     editBtn: 'Editar',
+    verifiedUsers: 'Usuarios verificados',
+    verifiedUsersNoAccess: 'No tenés permiso para gestionar usuarios verificados.',
+    verifyUserBtn: 'Verificar usuario',
+    verifyUserTitle: 'Verificar un usuario',
+    verifyUserIntro: 'Ingresá el email de una cuenta de HOT existente.',
+    addVerifiedUserLabel: 'Email',
+    addVerifiedUserBtn: 'Verificar',
+    verifiedUserNotFound: 'No existe una cuenta de HOT con ese email.',
+    verifiedUserAlreadyVerified: 'Este usuario ya está verificado.',
+    verifiedUserAdded: 'Usuario verificado.',
+    searchVerifiedUsersLabel: 'Buscar usuarios verificados',
+    searchVerifiedUsersPlaceholder: 'Buscar por nombre o email',
+    verifiedByLabel: 'Verificado por',
+    verifiedOnLabel: 'Verificado el',
+    noVerifiedUsers: 'Todavía no hay usuarios verificados.',
+    noVerifiedUsersSearch: 'Ningún usuario verificado coincide con "{query}".',
+    removeVerifiedUserBtn: 'Quitar verificación',
+    removeVerifiedUserConfirmTitle: '¿Quitar la verificación?',
+    removeVerifiedUserConfirmMessage: '{name} dejará de estar verificado. Se le enviará una notificación.',
+    verifiedUserRemoved: 'Verificación quitada.',
     approveBtn: 'Aprobar',
     rejectBtn: 'Rechazar',
     approveNameBtn: 'Aprobar nombre',
@@ -1211,6 +1282,7 @@ export const translations: Record<string, Translations> = {
     navUsers: 'Utilisateurs',
     navAdmin: 'Admin',
     navOrgsToApprove: 'Gérer les organisations',
+    navVerifiedUsers: 'Utilisateurs vérifiés',
     navNotifications: 'Notifications',
     notifications: 'Notifications',
     noNotifications: "Vous n'avez aucune notification.",
@@ -1235,6 +1307,8 @@ export const translations: Record<string, Translations> = {
       "{member} a refusé l'invitation à rejoindre {name}.",
     notifInviteAcceptedSelf: 'Vous avez rejoint {name}.',
     notifInviteDeclinedSelf: "Vous avez refusé l'invitation à {name}.",
+    notifUserVerified: 'Votre compte HOT a été vérifié.',
+    notifUserUnverified: "Votre compte HOT n'est plus vérifié.",
     aMember: 'Un membre',
     organizations: 'Organisations',
     organizationsSubtitle: 'Organisations officielles dont vous faites partie',
@@ -1394,6 +1468,26 @@ export const translations: Record<string, Translations> = {
     noSearchResults: 'Aucune organisation ne correspond à « {query} ».',
     noManagedOrganizations: "Il n'y a encore aucune organisation.",
     editBtn: 'Modifier',
+    verifiedUsers: 'Utilisateurs vérifiés',
+    verifiedUsersNoAccess: "Vous n'avez pas l'autorisation de gérer les utilisateurs vérifiés.",
+    verifyUserBtn: 'Vérifier un utilisateur',
+    verifyUserTitle: 'Vérifier un utilisateur',
+    verifyUserIntro: "Saisissez l'e-mail d'un compte HOT existant.",
+    addVerifiedUserLabel: 'E-mail',
+    addVerifiedUserBtn: 'Vérifier',
+    verifiedUserNotFound: "Aucun compte HOT n'existe avec cet e-mail.",
+    verifiedUserAlreadyVerified: 'Cet utilisateur est déjà vérifié.',
+    verifiedUserAdded: 'Utilisateur vérifié.',
+    searchVerifiedUsersLabel: 'Rechercher des utilisateurs vérifiés',
+    searchVerifiedUsersPlaceholder: 'Rechercher par nom ou e-mail',
+    verifiedByLabel: 'Vérifié par',
+    verifiedOnLabel: 'Vérifié le',
+    noVerifiedUsers: "Il n'y a pas encore d'utilisateurs vérifiés.",
+    noVerifiedUsersSearch: 'Aucun utilisateur vérifié ne correspond à « {query} ».',
+    removeVerifiedUserBtn: 'Retirer la vérification',
+    removeVerifiedUserConfirmTitle: 'Retirer la vérification ?',
+    removeVerifiedUserConfirmMessage: '{name} ne sera plus vérifié. Une notification lui sera envoyée.',
+    verifiedUserRemoved: 'Vérification retirée.',
     linkTitle: 'Récupérez vos cours',
     linkNoCoursesFor: 'Aucun cours trouvé avec cette adresse :',
     linkNoCoursesGeneric: 'Aucun cours trouvé pour votre compte.',
@@ -1570,6 +1664,7 @@ export const translations: Record<string, Translations> = {
     navUsers: 'Usuários',
     navAdmin: 'Admin',
     navOrgsToApprove: 'Gerenciar organizações',
+    navVerifiedUsers: 'Usuários verificados',
     navNotifications: 'Notificações',
     notifications: 'Notificações',
     noNotifications: 'Você não tem notificações.',
@@ -1589,6 +1684,8 @@ export const translations: Record<string, Translations> = {
     notifOrgInviteDeclined: '{member} recusou o convite para entrar em {name}.',
     notifInviteAcceptedSelf: 'Você entrou em {name}.',
     notifInviteDeclinedSelf: 'Você recusou o convite para {name}.',
+    notifUserVerified: 'Sua conta HOT foi verificada.',
+    notifUserUnverified: 'Sua conta HOT não está mais verificada.',
     aMember: 'Um membro',
     organizations: 'Organizações',
     organizationsSubtitle: 'Organizações oficiais às quais você pertence',
@@ -1746,6 +1843,26 @@ export const translations: Record<string, Translations> = {
     noSearchResults: 'Nenhuma organização corresponde a "{query}".',
     noManagedOrganizations: 'Ainda não há organizações.',
     editBtn: 'Editar',
+    verifiedUsers: 'Usuários verificados',
+    verifiedUsersNoAccess: 'Você não tem permissão para gerenciar usuários verificados.',
+    verifyUserBtn: 'Verificar usuário',
+    verifyUserTitle: 'Verificar um usuário',
+    verifyUserIntro: 'Informe o e-mail de uma conta HOT existente.',
+    addVerifiedUserLabel: 'E-mail',
+    addVerifiedUserBtn: 'Verificar',
+    verifiedUserNotFound: 'Não existe uma conta HOT com esse e-mail.',
+    verifiedUserAlreadyVerified: 'Este usuário já está verificado.',
+    verifiedUserAdded: 'Usuário verificado.',
+    searchVerifiedUsersLabel: 'Buscar usuários verificados',
+    searchVerifiedUsersPlaceholder: 'Buscar por nome ou e-mail',
+    verifiedByLabel: 'Verificado por',
+    verifiedOnLabel: 'Verificado em',
+    noVerifiedUsers: 'Ainda não há usuários verificados.',
+    noVerifiedUsersSearch: 'Nenhum usuário verificado corresponde a "{query}".',
+    removeVerifiedUserBtn: 'Remover verificação',
+    removeVerifiedUserConfirmTitle: 'Remover verificação?',
+    removeVerifiedUserConfirmMessage: '{name} deixará de estar verificado. Ele receberá uma notificação.',
+    verifiedUserRemoved: 'Verificação removida.',
     linkTitle: 'Recupere seus cursos',
     linkNoCoursesFor: 'Não encontramos cursos com este e-mail:',
     linkNoCoursesGeneric: 'Não encontramos cursos associados à sua conta.',
