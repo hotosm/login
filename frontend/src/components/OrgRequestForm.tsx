@@ -44,7 +44,7 @@ function OrgRequestForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-xl border-b pb-xl">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-xl">
       <div className='space-y-4'>
         <div>
           <Input

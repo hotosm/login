@@ -179,34 +179,36 @@ function VerifiedUsersPage() {
         />
 
         {showForm && (
-          <div className="mb-xl">
-            <h2 className="text-lg mb-sx">{t('verifyUserTitle')}</h2>
-            <p className="text-sm mb-lg">{t('verifyUserIntro')}</p>
-            <form onSubmit={handleAdd} className="flex flex-col gap-2">
-              <Input
-                type="email"
-                required
-                label={t('addVerifiedUserLabel')}
-                value={email}
-                onValueChange={(value) => {
-                  setEmail(value);
-                  setAddError(null);
-                }}
-              />
-              {addError && (
-                <p className="text-sm text-hot-red-600" role="alert">
-                  {addError}
-                </p>
-              )}
-              <div className="flex justify-end gap-2">
-                <Button appearance="plain" onClick={closeForm}>
-                  {t('cancel')}
-                </Button>
-                <Button appearance="accent" type="submit" loading={adding}>
-                  {t('addVerifiedUserBtn')}
-                </Button>
-              </div>
-            </form>
+          <div className="border-b pb-xl mb-xl motion-safe:animate-slide-down">
+            <div className="bg-hot-gray-25 rounded-lg p-lg">
+              <h2 className="text-lg mb-sx">{t('verifyUserTitle')}</h2>
+              <p className="text-sm mb-lg">{t('verifyUserIntro')}</p>
+              <form onSubmit={handleAdd} className="flex flex-col gap-2">
+                <Input
+                  type="email"
+                  required
+                  label={t('addVerifiedUserLabel')}
+                  value={email}
+                  onValueChange={(value) => {
+                    setEmail(value);
+                    setAddError(null);
+                  }}
+                />
+                {addError && (
+                  <p className="text-sm text-hot-red-600" role="alert">
+                    {addError}
+                  </p>
+                )}
+                <div className="flex justify-end gap-2">
+                  <Button appearance="plain" onClick={closeForm}>
+                    {t('cancel')}
+                  </Button>
+                  <Button appearance="accent" type="submit" loading={adding}>
+                    {t('addVerifiedUserBtn')}
+                  </Button>
+                </div>
+              </form>
+            </div>
           </div>
         )}
 
