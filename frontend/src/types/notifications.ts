@@ -10,6 +10,8 @@ export type NotificationType =
   | 'org_rejected'
   | 'org_name_approved'
   | 'org_name_rejected'
+  | 'org_verified'
+  | 'org_unverified'
   | 'org_edited'
   | 'org_deleted'
   | 'team_member_joined'
@@ -18,7 +20,9 @@ export type NotificationType =
   | 'member_removed'
   | 'org_invite_accepted'
   | 'org_invite_declined'
-  | 'org_invite_response_self';
+  | 'org_invite_response_self'
+  | 'user_verified'
+  | 'user_unverified';
 
 export interface NotificationData {
   group_id?: string;

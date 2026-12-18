@@ -49,16 +49,18 @@ function TeamsPage() {
 
         {/* Create team form */}
       {showForm && (
-        <div className='mb-xl'>
-          <h2 className="text-lg font-semibold text-hot-gray-900 mb-4">
-            {t('createTeamTitle')}
-          </h2>
-          <TeamCreateForm
-            onSubmit={handleSubmit}
-            onCancel={() => setShowForm(false)}
-            onLookupMember={lookupMember}
-            submitting={submitting}
-          />
+        <div className='border-b pb-xl mb-xl motion-safe:animate-slide-down'>
+          <div className='bg-hot-gray-25 rounded-lg p-lg'>
+            <h2 className="text-lg font-semibold text-hot-gray-900 mb-4">
+              {t('createTeamTitle')}
+            </h2>
+            <TeamCreateForm
+              onSubmit={handleSubmit}
+              onCancel={() => setShowForm(false)}
+              onLookupMember={lookupMember}
+              submitting={submitting}
+            />
+          </div>
         </div>
       )}
 

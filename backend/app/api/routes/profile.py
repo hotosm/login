@@ -13,7 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import UserProfile, get_db
 from app.schemas.profile import ProfileResponse, ProfileUpdate
-from app.services import groups_service, profile_service
+from app.services import groups_service, profile_service, verified_users_service
 
 router = APIRouter(prefix="/api/profile", tags=["Profile"])
 
@@ -62,6 +62,7 @@ async def get_my_profile(user: CurrentUser, db: DB) -> ProfileResponse:
         language=profile.language,
         slug=profile.slug,
         is_public=profile.is_public,
+        is_verified=await verified_users_service.is_verified(db, profile.hanko_user_id),
         next_slug_change_at=profile_service.next_slug_change_at(profile),
         osm_user_id=profile.osm_user_id,
         osm_username=profile.osm_username,
@@ -184,6 +185,7 @@ async def update_my_profile(
         language=profile.language,
         slug=profile.slug,
         is_public=profile.is_public,
+        is_verified=await verified_users_service.is_verified(db, profile.hanko_user_id),
         next_slug_change_at=profile_service.next_slug_change_at(profile),
         osm_user_id=profile.osm_user_id,
         osm_username=profile.osm_username,
@@ -231,6 +233,7 @@ async def get_user_profile(hanko_user_id: str, db: DB) -> ProfileResponse:
         language=profile.language,
         slug=profile.slug,
         is_public=profile.is_public,
+        is_verified=await verified_users_service.is_verified(db, profile.hanko_user_id),
         osm_user_id=profile.osm_user_id,
         osm_username=profile.osm_username,
         osm_avatar_url=profile.osm_avatar_url,

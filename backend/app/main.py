@@ -21,6 +21,7 @@ from app.api.routes import profile as profile_routes
 from app.api.routes import public as public_routes
 from app.api.routes import sso as sso_routes
 from app.api.routes import users as users_routes
+from app.api.routes import verified_users as verified_users_routes
 from app.core.config import settings
 from app.schemas.auth import UserInfoResponse
 
@@ -145,6 +146,7 @@ app.include_router(public_routes.router)
 app.include_router(sso_routes.router)
 app.include_router(sso_routes.internal_router)
 app.include_router(users_routes.router)
+app.include_router(verified_users_routes.router)
 
 
 @app.get("/me", response_model=UserInfoResponse)

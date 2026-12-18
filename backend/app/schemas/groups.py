@@ -322,6 +322,7 @@ class GroupResponse(BaseModel):
     status: GroupStatus
     pending_name: str | None = None
     is_public: bool
+    is_verified: bool = False
     default_locale: str
     # Only filled on single-group reads/updates; empty in listings.
     translations: dict[str, GroupTranslationFields] = Field(default_factory=dict)
@@ -345,6 +346,21 @@ class GroupListResponse(BaseModel):
     total: int
     page: int
     page_size: int
+
+
+class OrganizationStatusCounts(BaseModel):
+    """Organizations per moderation tab, under the same search/verified filters."""
+
+    all: int = 0
+    needs_review: int = 0
+    approved: int = 0
+    rejected: int = 0
+
+
+class AdminOrganizationListResponse(GroupListResponse):
+    """The moderation list, plus how many organizations each status tab holds."""
+
+    counts: OrganizationStatusCounts
 
 
 # --- Members ---------------------------------------------------------------
@@ -435,6 +451,7 @@ class MyGroupItem(BaseModel):
     role: MemberRole
     status: GroupStatus
     avatar_url: str | None = None
+    is_verified: bool = False
 
 
 class MyGroupsResponse(BaseModel):
@@ -468,6 +485,7 @@ class PublicGroupResponse(BaseModel):
     avatar_url: str | None = None
     banner_url: str | None = None
     members_count: int
+    is_verified: bool = False
 
 
 class PublicGroupProfileResponse(PublicGroupResponse):
@@ -495,6 +513,7 @@ class PublicUserResponse(BaseModel):
     first_name: str | None = None
     last_name: str | None = None
     picture_url: str | None = None
+    is_verified: bool = False
 
 
 class PublicUserGroupsResponse(BaseModel):
