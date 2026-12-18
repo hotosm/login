@@ -322,6 +322,7 @@ class GroupResponse(BaseModel):
     status: GroupStatus
     pending_name: str | None = None
     is_public: bool
+    is_verified: bool = False
     default_locale: str
     # Only filled on single-group reads/updates; empty in listings.
     translations: dict[str, GroupTranslationFields] = Field(default_factory=dict)
@@ -435,6 +436,7 @@ class MyGroupItem(BaseModel):
     role: MemberRole
     status: GroupStatus
     avatar_url: str | None = None
+    is_verified: bool = False
 
 
 class MyGroupsResponse(BaseModel):
@@ -468,6 +470,7 @@ class PublicGroupResponse(BaseModel):
     avatar_url: str | None = None
     banner_url: str | None = None
     members_count: int
+    is_verified: bool = False
 
 
 class PublicGroupProfileResponse(PublicGroupResponse):

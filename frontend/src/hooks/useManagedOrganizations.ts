@@ -4,6 +4,24 @@ import { backendUrl, readError } from '../utils/api';
 
 export const ORGS_PAGE_SIZE = 20;
 
+export type OrgFilter =
+  | 'all'
+  | 'needs_review'
+  | 'approved'
+  | 'rejected'
+  | 'verified'
+  | 'not_verified';
+
+// Query params each filter adds to GET /admin/organizations
+const FILTER_PARAMS: Record<OrgFilter, Record<string, string>> = {
+  all: {},
+  needs_review: { pending_action: 'true' },
+  approved: { status: 'approved' },
+  rejected: { status: 'rejected' },
+  verified: { verified: 'true' },
+  not_verified: { status: 'approved', verified: 'false' },
+};
+
 // Every organization plus the moderation actions on them
 // (GET/POST /admin/organizations*, admin or account manager only).
 // Actions throw on failure so each screen can pick its own error surface.
@@ -13,6 +31,7 @@ export function useManagedOrganizations(enabled: boolean) {
   const [page, setPage] = useState(1);
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
+  const [filter, setFilterState] = useState<OrgFilter>('all');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [unauthorized, setUnauthorized] = useState(false);
@@ -41,6 +60,12 @@ export function useManagedOrganizations(enabled: boolean) {
   // Enter searches right away instead of waiting for the debounce
   const searchNow = useCallback(() => applyQuery(query), [applyQuery, query]);
 
+  // A new filter also starts over from the first page
+  const setFilter = useCallback((next: OrgFilter) => {
+    setFilterState(next);
+    setPage(1);
+  }, []);
+
   // biome-ignore lint/correctness/useExhaustiveDependencies: reloadKey only re-runs the fetch for refresh()
   useEffect(() => {
     if (!enabled) return;
@@ -54,6 +79,7 @@ export function useManagedOrganizations(enabled: boolean) {
         const params = new URLSearchParams({
           page: String(page),
           page_size: String(ORGS_PAGE_SIZE),
+          ...FILTER_PARAMS[filter],
         });
         const term = debouncedQuery.trim();
         if (term) params.set('search', term);
@@ -88,7 +114,7 @@ export function useManagedOrganizations(enabled: boolean) {
     };
     load();
     return () => controller.abort();
-  }, [enabled, debouncedQuery, page, reloadKey]);
+  }, [enabled, debouncedQuery, filter, page, reloadKey]);
 
   // Re-fetches the current term and page (e.g. after a moderation action)
   const refresh = useCallback(
@@ -139,6 +165,16 @@ export function useManagedOrganizations(enabled: boolean) {
     [post],
   );
 
+  const verify = useCallback(
+    (orgId: string) => post(`/admin/organizations/${orgId}/verify`),
+    [post],
+  );
+
+  const unverify = useCallback(
+    (orgId: string) => post(`/admin/organizations/${orgId}/unverify`),
+    [post],
+  );
+
   return {
     organizations,
     totalPages: Math.ceil(total / ORGS_PAGE_SIZE),
@@ -148,6 +184,8 @@ export function useManagedOrganizations(enabled: boolean) {
     setQuery,
     searchNow,
     debouncedQuery,
+    filter,
+    setFilter,
     loading,
     error,
     unauthorized,
@@ -156,5 +194,7 @@ export function useManagedOrganizations(enabled: boolean) {
     reject,
     approveName,
     rejectName,
+    verify,
+    unverify,
   };
 }

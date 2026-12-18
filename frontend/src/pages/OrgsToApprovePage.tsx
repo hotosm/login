@@ -1,15 +1,22 @@
+import ConfirmDialog from '@/components/ConfirmDialog';
 import OrgNameChangeReviewForm from '@/components/OrgNameChangeReviewForm';
 import OrgReviewForm from '@/components/OrgReviewForm';
 import PanelHeader from '@/components/PanelHeader';
 import Input from '@/components/forms/Input';
+import Option from '@/components/forms/Option';
+import Select from '@/components/forms/Select';
 import Button from '@/components/shared/Button';
 import Pagination from '@/components/shared/Pagination';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import StatusBadge from '../components/shared/StatusBadge';
+import VerifiedBadge from '../components/shared/VerifiedBadge';
 import { useLanguage } from '../contexts/LanguageContext';
-import { useManagedOrganizations } from '../hooks/useManagedOrganizations';
+import {
+  type OrgFilter,
+  useManagedOrganizations,
+} from '../hooks/useManagedOrganizations';
 import { useRoles } from '../hooks/useRoles';
 import type { GroupResponse } from '../types/groups';
 
@@ -33,6 +40,8 @@ function OrgsToApprovePage() {
     setQuery,
     searchNow,
     debouncedQuery,
+    filter,
+    setFilter,
     loading,
     error,
     unauthorized,
@@ -40,10 +49,14 @@ function OrgsToApprovePage() {
     reject,
     approveName,
     rejectName,
+    verify,
+    unverify,
   } = useManagedOrganizations(canModerate);
 
   const [reviewingId, setReviewingId] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  // Org whose verification is being added or removed, awaiting confirmation
+  const [verifying, setVerifying] = useState<GroupResponse | null>(null);
 
   useEffect(() => {
     if (unauthorized) {
@@ -73,13 +86,36 @@ function OrgsToApprovePage() {
     }
   };
 
+  const confirmVerification = async () => {
+    if (!verifying) return;
+    const org = verifying;
+    await runAction(
+      () => (org.is_verified ? unverify(org.id) : verify(org.id)),
+      org.is_verified ? t('orgUnverifiedToast') : t('orgVerifiedToast'),
+    );
+    setVerifying(null);
+  };
+
+  const filterOptions: { value: OrgFilter; label: string }[] = [
+    { value: 'all', label: t('orgFilterAll') },
+    { value: 'needs_review', label: t('orgFilterNeedsReview') },
+    { value: 'approved', label: t('orgFilterApproved') },
+    { value: 'rejected', label: t('orgFilterRejected') },
+    { value: 'verified', label: t('orgFilterVerified') },
+    { value: 'not_verified', label: t('orgFilterNotVerified') },
+  ];
+
   const searchTerm = debouncedQuery.trim();
 
   // Full-page spinner only for the first load; later searches and page changes
   // keep the current list on screen and just mark it busy.
   if (
     rolesLoading ||
-    (canModerate && loading && organizations.length === 0 && !searchTerm)
+    (canModerate &&
+      loading &&
+      organizations.length === 0 &&
+      !searchTerm &&
+      filter === 'all')
   ) {
     return (
       <div className="flex items-center justify-center py-24">
@@ -107,26 +143,43 @@ function OrgsToApprovePage() {
       <div className="bg-white rounded-xl shadow-xl p-6 flex flex-col gap-lg">
         <PanelHeader sectionName={t('orgsToApprove')} />
 
-        <Input
-          type="search"
-          label={t('searchOrganizationsLabel')}
-          placeholder={t('searchOrganizationsPlaceholder')}
-          withClear
-          value={query}
-          onValueChange={setQuery}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              searchNow();
-            }
-          }}
-        />
+        <div className="flex flex-wrap items-end gap-3">
+          <Input
+            className="flex-1 min-w-[16rem]"
+            type="search"
+            label={t('searchOrganizationsLabel')}
+            placeholder={t('searchOrganizationsPlaceholder')}
+            withClear
+            value={query}
+            onValueChange={setQuery}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                searchNow();
+              }
+            }}
+          />
+          <Select
+            className="w-48"
+            label={t('orgFilterLabel')}
+            value={filter}
+            onValueChange={(value) => setFilter(value as OrgFilter)}
+          >
+            {filterOptions.map((option) => (
+              <Option key={option.value} value={option.value}>
+                {option.label}
+              </Option>
+            ))}
+          </Select>
+        </div>
 
         {organizations.length === 0 ? (
           <p className="text-sm text-hot-gray-500 py-6 text-center">
             {searchTerm
               ? t('noSearchResults', { query: searchTerm })
-              : t('noManagedOrganizations')}
+              : filter !== 'all'
+                ? t('noFilteredOrganizations')
+                : t('noManagedOrganizations')}
           </p>
         ) : (
           <div
@@ -155,6 +208,7 @@ function OrgsToApprovePage() {
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0">
                     <StatusBadge status={org.status} />
+                    {org.is_verified && <VerifiedBadge />}
                     {org.status === 'approved' && org.pending_name && (
                       <StatusBadge status="pending_name" />
                     )}
@@ -169,6 +223,18 @@ function OrgsToApprovePage() {
                         }
                       >
                         {reviewingId === org.id ? t('close') : t('review')}
+                      </Button>
+                    )}
+                    {(org.is_verified || org.status === 'approved') && (
+                      <Button
+                        appearance="outlined"
+                        variant={org.is_verified ? 'danger' : 'neutral'}
+                        type="button"
+                        onClick={() => setVerifying(org)}
+                      >
+                        {org.is_verified
+                          ? t('unverifyOrgBtn')
+                          : t('verifyOrgBtn')}
                       </Button>
                     )}
                     <Button
@@ -235,6 +301,28 @@ function OrgsToApprovePage() {
           </div>
         )}
       </div>
+
+      <ConfirmDialog
+        open={verifying !== null}
+        label={
+          verifying?.is_verified
+            ? t('unverifyOrgConfirmTitle')
+            : t('verifyOrgConfirmTitle')
+        }
+        message={t(
+          verifying?.is_verified
+            ? 'unverifyOrgConfirmMessage'
+            : 'verifyOrgConfirmMessage',
+          { name: verifying?.name ?? '' },
+        )}
+        confirmText={
+          verifying?.is_verified ? t('unverifyOrgBtn') : t('verifyOrgBtn')
+        }
+        danger={verifying?.is_verified}
+        busy={submitting}
+        onConfirm={confirmVerification}
+        onCancel={() => setVerifying(null)}
+      />
     </div>
   );
 }
