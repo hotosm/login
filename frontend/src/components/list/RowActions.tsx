@@ -9,8 +9,10 @@ export interface RowAction {
   label: string;
   /** Font Awesome icon name. */
   icon?: string;
-  /** Runs on select; ignored when `href` is set. */
+  /** Runs on select; ignored when `externalHref` or `href` is set. */
   onSelect?: () => void;
+  /** External URL to open in a new tab on select; wins over `href`. */
+  externalHref?: string;
   /** In-app path to go to on select. */
   href?: string;
   /** Router state passed along with `href`. */
@@ -32,7 +34,9 @@ function RowActions({ actions }: { actions: RowAction[] }) {
         const { value } = e.detail.item as HTMLElement & { value?: string };
         const action = actions[Number(value)];
         if (!action) return;
-        if (action.href) navigate(action.href, { state: action.state });
+        if (action.externalHref)
+          window.open(action.externalHref, '_blank', 'noopener,noreferrer');
+        else if (action.href) navigate(action.href, { state: action.state });
         else action.onSelect?.();
       }}
     >

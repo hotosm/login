@@ -347,10 +347,6 @@ export interface Translations {
   moreActions?: string;
   openOrganization?: string;
   editOrgDetails?: string;
-  copyLink?: string;
-  copyEmail?: string;
-  copied?: string;
-  copyFailed?: string;
   reviewOrganization?: string;
   reviewOrgNotFound?: string;
   reviewOrgNothingToReview?: string;
@@ -757,10 +753,6 @@ export const translations: Record<string, Translations> = {
     moreActions: 'More actions',
     openOrganization: 'Open organization',
     editOrgDetails: 'Edit details',
-    copyLink: 'Copy link',
-    copyEmail: 'Copy email',
-    copied: 'Copied',
-    copyFailed: 'Could not copy to the clipboard.',
     reviewOrganization: 'Review organization',
     reviewOrgNotFound: "This organization doesn't exist or was renamed.",
     reviewOrgNothingToReview:
@@ -1162,10 +1154,6 @@ export const translations: Record<string, Translations> = {
     moreActions: 'Más acciones',
     openOrganization: 'Abrir organización',
     editOrgDetails: 'Editar detalles',
-    copyLink: 'Copiar enlace',
-    copyEmail: 'Copiar email',
-    copied: 'Copiado',
-    copyFailed: 'No se pudo copiar al portapapeles.',
     reviewOrganization: 'Revisar organización',
     reviewOrgNotFound: 'Esta organización no existe o cambió de nombre.',
     reviewOrgNothingToReview:
@@ -1579,10 +1567,6 @@ export const translations: Record<string, Translations> = {
     moreActions: "Plus d'actions",
     openOrganization: "Ouvrir l'organisation",
     editOrgDetails: 'Modifier les détails',
-    copyLink: 'Copier le lien',
-    copyEmail: "Copier l'e-mail",
-    copied: 'Copié',
-    copyFailed: 'Impossible de copier dans le presse-papiers.',
     reviewOrganization: "Examiner l'organisation",
     reviewOrgNotFound: "Cette organisation n'existe pas ou a été renommée.",
     reviewOrgNothingToReview:
@@ -1983,10 +1967,6 @@ export const translations: Record<string, Translations> = {
     moreActions: 'Mais ações',
     openOrganization: 'Abrir organização',
     editOrgDetails: 'Editar detalhes',
-    copyLink: 'Copiar link',
-    copyEmail: 'Copiar e-mail',
-    copied: 'Copiado',
-    copyFailed: 'Não foi possível copiar para a área de transferência.',
     reviewOrganization: 'Revisar organização',
     reviewOrgNotFound: 'Esta organização não existe ou foi renomeada.',
     reviewOrgNothingToReview:

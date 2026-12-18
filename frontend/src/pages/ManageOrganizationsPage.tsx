@@ -14,7 +14,7 @@ import Spinner from '@/components/shared/Spinner';
 import StatusBadge from '@/components/shared/StatusBadge';
 import VerifiedBadge from '@/components/shared/VerifiedBadge';
 import { useEffect, useState } from 'react';
-import { Link, useHref, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useListParams } from '../hooks/useListParams';
@@ -26,6 +26,7 @@ import {
 import { useRoles } from '../hooks/useRoles';
 import type { GroupResponse } from '../types/groups';
 import { manageLinkState, orgPathFromManage } from '../utils/manageLinks';
+import { portalUrl } from '../utils/portal';
 
 const STATUS_FILTERS: readonly OrgStatusFilter[] = [
   'all',
@@ -56,10 +57,9 @@ const needsReview = (org: GroupResponse) =>
 function ManageOrganizationsPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { t } = useLanguage();
+  const { t, currentLanguage } = useLanguage();
   const { isAdmin, isAccountManager, loading: rolesLoading } = useRoles();
   const canModerate = isAdmin || isAccountManager;
-  const orgBasePath = useHref('/org');
 
   const {
     values: params,
@@ -154,35 +154,24 @@ function ManageOrganizationsPage() {
     setVerifying(null);
   };
 
-  const copyLink = async (org: GroupResponse) => {
-    try {
-      await navigator.clipboard.writeText(
-        `${window.location.origin}${orgBasePath}/${org.slug}`,
-      );
-      toast.success(t('copied'));
-    } catch {
-      toast.error(t('copyFailed'));
-    }
-  };
-
   // Org links carry the list's filters, so the org's breadcrumb can come back
   const linkState = manageLinkState(location.search);
 
   const rowActions = (org: GroupResponse): RowAction[] => {
-    const actions: RowAction[] = [
-      {
-        label: t('openOrganization'),
-        icon: 'building',
-        href: orgPathFromManage(org.slug),
-        state: linkState,
-      },
-      {
-        label: t('editOrgDetails'),
-        icon: 'pen',
-        href: orgPathFromManage(org.slug, 'profile'),
-        state: linkState,
-      },
-    ];
+    const actions: RowAction[] = [];
+    if (org.status === 'approved' && org.is_public) {
+      actions.push({
+        label: t('viewOrgPublicProfile'),
+        icon: 'arrow-up-right-from-square',
+        externalHref: portalUrl(`org/${org.slug}`, currentLanguage),
+      });
+    }
+    actions.push({
+      label: t('editOrgDetails'),
+      icon: 'pen',
+      href: orgPathFromManage(org.slug, 'profile'),
+      state: linkState,
+    });
     if (org.is_verified) {
       actions.push({
         label: t('unverifyOrgBtn'),
@@ -197,11 +186,6 @@ function ManageOrganizationsPage() {
         onSelect: () => setVerifying(org),
       });
     }
-    actions.push({
-      label: t('copyLink'),
-      icon: 'link',
-      onSelect: () => copyLink(org),
-    });
     return actions;
   };
 
