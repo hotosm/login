@@ -62,14 +62,16 @@ function OrganizationsPage() {
 
       {/* Request organization form */}
       {showForm && (
-        <div className='mb-xl'>
-          <h2 className='text-lg mb-sx'>{t('requestOrgTitle')}</h2>
-          <p className='text-sm mb-lg'>{t('requestOrgIntro')}</p>
-          <OrgRequestForm
-            onSubmit={handleSubmit}
-            onCancel={() => setShowForm(false)}
-            submitting={submitting}
-          />
+        <div className='border-b pb-xl mb-xl motion-safe:animate-slide-down'>
+          <div className='bg-hot-gray-25 rounded-lg p-lg'>
+            <h2 className='text-lg mb-sx'>{t('requestOrgTitle')}</h2>
+            <p className='text-sm mb-lg'>{t('requestOrgIntro')}</p>
+            <OrgRequestForm
+              onSubmit={handleSubmit}
+              onCancel={() => setShowForm(false)}
+              submitting={submitting}
+            />
+          </div>
         </div>
       )}
 
