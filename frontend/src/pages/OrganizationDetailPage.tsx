@@ -12,14 +12,21 @@ import Spinner from '@/components/shared/Spinner';
 import { Tab, TabGroup, TabPanel } from '@/components/shared/Tabs';
 import VerifiedBadge from '@/components/shared/VerifiedBadge';
 import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import {
+  useLocation,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from 'react-router-dom';
 import { toast } from 'sonner';
 import MembersPanel from '../components/MembersPanel';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useOrganization } from '../hooks/useOrgs';
+import { useRoles } from '../hooks/useRoles';
 import { rasterizeSvg } from '../utils/rasterizeSvg';
 
 type TabName = 'general' | 'profile' | 'members';
+const TAB_NAMES: readonly string[] = ['general', 'profile', 'members'];
 
 const panelStyle = { '--padding': '0' } as React.CSSProperties;
 
@@ -28,6 +35,8 @@ function OrganizationDetailPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const { t } = useLanguage();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { isAdmin, isAccountManager, loading: rolesLoading } = useRoles();
 
   const {
     organization: org,
@@ -49,7 +58,27 @@ function OrganizationDetailPage() {
     deleteOrganization,
   } = useOrganization(slug);
 
-  const [activeTab, setActiveTab] = useState<TabName>('general');
+  // The tab lives in ?tab= (general when absent). Public profile is managers
+  // only, so asking for it without the role lands on General.
+  const requestedTab = searchParams.get('tab') ?? 'general';
+  const activeTab: TabName =
+    !TAB_NAMES.includes(requestedTab) ||
+    (requestedTab === 'profile' && !canManage)
+      ? 'general'
+      : (requestedTab as TabName);
+  const setActiveTab = (tab: TabName) => {
+    if (tab === activeTab) return;
+    // Copies the rest of the query (from=manage) and keeps the router state
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (tab === 'general') next.delete('tab');
+        else next.set('tab', tab);
+        return next;
+      },
+      { state: location.state },
+    );
+  };
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   // The pencils over the banner and avatar open these hidden pickers
@@ -75,11 +104,6 @@ function OrganizationDetailPage() {
   useEffect(() => {
     if (activeTab === 'members') refreshInvitations();
   }, [activeTab, refreshInvitations]);
-
-  // The Public profile tab is managers only, so leave it if the role goes.
-  useEffect(() => {
-    if (!canManage && activeTab === 'profile') setActiveTab('general');
-  }, [canManage, activeTab]);
 
   const handleSaveGeneral = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -152,13 +176,35 @@ function OrganizationDetailPage() {
     );
   }
 
+  // The breadcrumb goes back to Manage organizations for moderators who came
+  // from it (?from=manage), or who opened a direct link to an org they're not
+  // a member of. Everyone else goes back to Organizations; users who aren't
+  // admins or account managers ignore from=manage.
+  const isModerator = isAdmin || isAccountManager;
+  const fromManage =
+    isModerator && (searchParams.get('from') === 'manage' || !org.role);
+  const manageListSearch =
+    (location.state as { listSearch?: string } | null)?.listSearch ?? '';
+
   return (
     <div className="bg-white rounded-xl shadow-xl p-6">
       <div>
         <Breadcrumb>
-          <BreadcrumbItem onClick={() => navigate(listPath)}>
-            {t('navOrganizations')}
-          </BreadcrumbItem>
+          {/* Left out while roles load, so it doesn't switch on screen */}
+          {!rolesLoading &&
+            (fromManage ? (
+              <BreadcrumbItem
+                onClick={() =>
+                  navigate(`/manage/organizations${manageListSearch}`)
+                }
+              >
+                {t('navOrgsToApprove')}
+              </BreadcrumbItem>
+            ) : (
+              <BreadcrumbItem onClick={() => navigate(listPath)}>
+                {t('navOrganizations')}
+              </BreadcrumbItem>
+            ))}
           <BreadcrumbItem>{org.name}</BreadcrumbItem>
         </Breadcrumb>
         <div className="relative">

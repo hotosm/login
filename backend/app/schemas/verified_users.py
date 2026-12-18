@@ -17,6 +17,7 @@ class VerifiedUserItem(BaseModel):
     hanko_user_id: str
     name: str | None = None
     email: str | None = None
+    picture_url: str | None = None
     verified_by_name: str | None = None
     verified_at: datetime
 

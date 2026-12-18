@@ -41,12 +41,26 @@ async def _matching_user_ids(db: AsyncSession, search: str) -> list[str]:
     return list(by_name | by_email)
 
 
+async def _picture_urls(db: AsyncSession, user_ids: list[str]) -> dict[str, str]:
+    """Profile pictures of the given users, in one query."""
+    if not user_ids:
+        return {}
+    result = await db.execute(
+        select(UserProfile.hanko_user_id, UserProfile.picture_url).where(
+            UserProfile.hanko_user_id.in_(user_ids),
+            UserProfile.picture_url.isnot(None),
+        )
+    )
+    return dict(result.all())
+
+
 async def _serialize(
     db: AsyncSession, rows: list[VerifiedUser]
 ) -> list[VerifiedUserItem]:
-    """Build list items, resolving every name and email in one batch."""
+    """Build list items, resolving every name, email and picture in one batch."""
     ids = [r.hanko_user_id for r in rows] + [r.verified_by for r in rows]
     labels = await groups_service.creator_labels(db, ids)
+    pictures = await _picture_urls(db, [r.hanko_user_id for r in rows])
     items = []
     for row in rows:
         user = labels.get(row.hanko_user_id) or groups_service.CreatorLabel()
@@ -56,6 +70,7 @@ async def _serialize(
                 hanko_user_id=row.hanko_user_id,
                 name=user.name,
                 email=user.email,
+                picture_url=pictures.get(row.hanko_user_id),
                 verified_by_name=by.name or by.username or by.email,
                 verified_at=row.verified_at,
             )

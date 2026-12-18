@@ -33,7 +33,7 @@ from app.core.authz import (
 )
 from app.core.config import settings
 from app.db.models import AccountManager, Group
-from app.schemas.groups import GroupListResponse
+from app.schemas.groups import AdminOrganizationListResponse, OrganizationStatusCounts
 from app.services import groups_service, hanko_lookup, notifications_service
 from app.services.email import send_email
 
@@ -130,7 +130,52 @@ async def get_my_roles(user: CurrentUser, db: DB) -> dict[str, bool]:
 # --- Organization moderation (account managers) ----------------------------
 
 
-@router.get("/organizations", response_model=GroupListResponse)
+# Everything awaiting a moderator: new requests plus approved orgs whose name
+# change is still staged.
+_NEEDS_REVIEW = or_(Group.status == "pending", Group.pending_name.isnot(None))
+
+
+def _filter_conditions(search: str | None, verified: bool | None) -> list:
+    """Conditions shared by the list and its tab counts (everything but status)."""
+    conditions = [Group.type == "organization"]
+    if verified is True:
+        conditions.append(Group.verified_at.isnot(None))
+    elif verified is False:
+        conditions.append(Group.verified_at.is_(None))
+    if search:
+        escaped = search.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        conditions.append(Group.name.ilike(f"%{escaped}%", escape="\\"))
+    return conditions
+
+
+async def _status_counts(
+    db: AsyncSession, conditions: list
+) -> OrganizationStatusCounts:
+    """Count every status tab in one query."""
+
+    def count_where(condition):
+        return func.coalesce(func.sum(case((condition, 1), else_=0)), 0)
+
+    result = await db.execute(
+        select(
+            func.count(),
+            count_where(_NEEDS_REVIEW),
+            count_where(Group.status == "approved"),
+            count_where(Group.status == "rejected"),
+        )
+        .select_from(Group)
+        .where(*conditions)
+    )
+    all_, needs_review, approved, rejected = result.one()
+    return OrganizationStatusCounts(
+        all=int(all_),
+        needs_review=int(needs_review),
+        approved=int(approved),
+        rejected=int(rejected),
+    )
+
+
+@router.get("/organizations", response_model=AdminOrganizationListResponse)
 async def list_organizations(
     admin: AccountManagerUser,
     db: DB,
@@ -140,28 +185,19 @@ async def list_organizations(
     search: Annotated[str | None, Query()] = None,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 50,
-) -> GroupListResponse:
+) -> AdminOrganizationListResponse:
     """List organizations for moderation (optionally filtered by status/name).
 
     Ordered by: needs review (pending or staged name change), approved,
-    rejected; newest first within each group.
+    rejected; newest first within each group. ``counts`` holds every status
+    tab's total under the same search and verified filters.
     """
-    conditions = [Group.type == "organization"]
+    base_conditions = _filter_conditions(search, verified)
+    conditions = list(base_conditions)
     if pending_action:
-        # Everything awaiting a moderator: new requests plus approved orgs
-        # whose name change is still staged.
-        conditions.append(
-            or_(Group.status == "pending", Group.pending_name.isnot(None))
-        )
+        conditions.append(_NEEDS_REVIEW)
     elif status_filter:
         conditions.append(Group.status == status_filter)
-    if verified is True:
-        conditions.append(Group.verified_at.isnot(None))
-    elif verified is False:
-        conditions.append(Group.verified_at.is_(None))
-    if search:
-        escaped = search.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-        conditions.append(Group.name.ilike(f"%{escaped}%", escape="\\"))
 
     total_result = await db.execute(
         select(func.count()).select_from(Group).where(*conditions)
@@ -169,7 +205,7 @@ async def list_organizations(
     total = int(total_result.scalar_one())
 
     rank = case(
-        (or_(Group.status == "pending", Group.pending_name.isnot(None)), 0),
+        (_NEEDS_REVIEW, 0),
         (Group.status == "approved", 1),
         (Group.status == "rejected", 2),
         else_=3,
@@ -188,7 +224,13 @@ async def list_organizations(
         groups_service.serialize_group(g, creator=creators.get(g.created_by))
         for g in groups
     ]
-    return GroupListResponse(items=items, total=total, page=page, page_size=page_size)
+    return AdminOrganizationListResponse(
+        items=items,
+        total=total,
+        page=page,
+        page_size=page_size,
+        counts=await _status_counts(db, base_conditions),
+    )
 
 
 async def _load_org_or_404(db: AsyncSession, group_id: str) -> Group:
