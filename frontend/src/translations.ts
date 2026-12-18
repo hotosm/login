@@ -304,7 +304,6 @@ export interface Translations {
   rejectNameBtn?: string;
 
   // Organizations to approve (account area)
-  orgsToApprove?: string;
   orgsToApproveNoAccess?: string;
   noPendingOrgs?: string;
   review?: string;
@@ -321,10 +320,7 @@ export interface Translations {
   orgNameRejected?: string;
   searchOrganizationsLabel?: string;
   searchOrganizationsPlaceholder?: string;
-  noSearchResults?: string;
   noManagedOrganizations?: string;
-  noFilteredOrganizations?: string;
-  editBtn?: string;
   // Organization verification (Orgs to approve)
   verified?: string;
   verifyOrgBtn?: string;
@@ -335,13 +331,29 @@ export interface Translations {
   unverifyOrgConfirmMessage?: string;
   orgVerifiedToast?: string;
   orgUnverifiedToast?: string;
-  orgFilterLabel?: string;
   orgFilterAll?: string;
   orgFilterNeedsReview?: string;
   orgFilterApproved?: string;
   orgFilterRejected?: string;
   orgFilterVerified?: string;
   orgFilterNotVerified?: string;
+  // Admin lists (Manage organizations, Verified users)
+  orgStatusFilterLabel?: string;
+  verificationFilterLabel?: string;
+  verificationFilterAny?: string;
+  resultsCount?: string;
+  clearFilters?: string;
+  noFilterResults?: string;
+  moreActions?: string;
+  openOrganization?: string;
+  editOrgDetails?: string;
+  copyLink?: string;
+  copyEmail?: string;
+  copied?: string;
+  copyFailed?: string;
+  reviewOrganization?: string;
+  reviewOrgNotFound?: string;
+  reviewOrgNothingToReview?: string;
 
   // Verified users (account area)
   verifiedUsers?: string;
@@ -357,9 +369,7 @@ export interface Translations {
   searchVerifiedUsersLabel?: string;
   searchVerifiedUsersPlaceholder?: string;
   verifiedByLabel?: string;
-  verifiedOnLabel?: string;
   noVerifiedUsers?: string;
-  noVerifiedUsersSearch?: string;
   removeVerifiedUserBtn?: string;
   removeVerifiedUserConfirmTitle?: string;
   removeVerifiedUserConfirmMessage?: string;
@@ -705,7 +715,6 @@ export const translations: Record<string, Translations> = {
     rejectBtn: 'Reject',
     approveNameBtn: 'Approve name',
     rejectNameBtn: 'Reject name',
-    orgsToApprove: 'Management organizations',
     orgsToApproveNoAccess:
       "You don't have permission to review organization requests.",
     noPendingOrgs: 'No organizations awaiting approval.',
@@ -723,10 +732,7 @@ export const translations: Record<string, Translations> = {
     orgNameRejected: 'Name change rejected.',
     searchOrganizationsLabel: 'Search organizations',
     searchOrganizationsPlaceholder: 'Search organizations by name',
-    noSearchResults: 'No organizations match "{query}".',
     noManagedOrganizations: 'There are no organizations yet.',
-    noFilteredOrganizations: 'No organizations match this filter.',
-    editBtn: 'Edit',
     verified: 'Verified',
     verifyOrgBtn: 'Verify',
     unverifyOrgBtn: 'Remove verification',
@@ -736,13 +742,29 @@ export const translations: Record<string, Translations> = {
     unverifyOrgConfirmMessage: '{name} will no longer show as verified by HOT, and its owners and managers will be notified.',
     orgVerifiedToast: 'Organization verified.',
     orgUnverifiedToast: 'Verification removed.',
-    orgFilterLabel: 'Filter',
     orgFilterAll: 'All',
     orgFilterNeedsReview: 'Needs review',
     orgFilterApproved: 'Approved',
     orgFilterRejected: 'Rejected',
     orgFilterVerified: 'Verified',
     orgFilterNotVerified: 'Not verified',
+    orgStatusFilterLabel: 'Status',
+    verificationFilterLabel: 'Verification',
+    verificationFilterAny: 'Any',
+    resultsCount: '{count} results',
+    clearFilters: 'Clear filters',
+    noFilterResults: 'Nothing matches your search and filters.',
+    moreActions: 'More actions',
+    openOrganization: 'Open organization',
+    editOrgDetails: 'Edit details',
+    copyLink: 'Copy link',
+    copyEmail: 'Copy email',
+    copied: 'Copied',
+    copyFailed: 'Could not copy to the clipboard.',
+    reviewOrganization: 'Review organization',
+    reviewOrgNotFound: "This organization doesn't exist or was renamed.",
+    reviewOrgNothingToReview:
+      'This organization has nothing waiting for review.',
     verifiedUsers: 'Verified users',
     verifiedUsersNoAccess: "You don't have permission to manage verified users.",
     verifyUserBtn: 'Verify user',
@@ -756,9 +778,7 @@ export const translations: Record<string, Translations> = {
     searchVerifiedUsersLabel: 'Search verified users',
     searchVerifiedUsersPlaceholder: 'Search by name or email',
     verifiedByLabel: 'Verified by',
-    verifiedOnLabel: 'Verified on',
     noVerifiedUsers: 'There are no verified users yet.',
-    noVerifiedUsersSearch: 'No verified users match "{query}".',
     removeVerifiedUserBtn: 'Remove verification',
     removeVerifiedUserConfirmTitle: 'Remove verification?',
     removeVerifiedUserConfirmMessage: '{name} will no longer be verified. They will be notified.',
@@ -1100,7 +1120,6 @@ export const translations: Record<string, Translations> = {
     adminOrganizationsTab: 'Organizaciones',
     makeAccountManager: 'Hacer gestor de cuentas',
     removeAccountManager: 'Quitar gestor de cuentas',
-    orgsToApprove: 'Organizaciones de gestión',
     orgsToApproveNoAccess:
       'No tienes permiso para revisar solicitudes de organizaciones.',
     noPendingOrgs: 'No hay organizaciones pendientes de aprobación.',
@@ -1118,10 +1137,7 @@ export const translations: Record<string, Translations> = {
     orgNameRejected: 'Cambio de nombre rechazado.',
     searchOrganizationsLabel: 'Buscar organizaciones',
     searchOrganizationsPlaceholder: 'Buscar organizaciones por nombre',
-    noSearchResults: 'Ninguna organización coincide con "{query}".',
     noManagedOrganizations: 'Todavía no hay organizaciones.',
-    noFilteredOrganizations: 'Ninguna organización coincide con este filtro.',
-    editBtn: 'Editar',
     verified: 'Verificada',
     verifyOrgBtn: 'Verificar',
     unverifyOrgBtn: 'Quitar verificación',
@@ -1131,13 +1147,29 @@ export const translations: Record<string, Translations> = {
     unverifyOrgConfirmMessage: '{name} dejará de mostrarse como verificada por HOT y se avisará a sus propietarios y administradores.',
     orgVerifiedToast: 'Organización verificada.',
     orgUnverifiedToast: 'Verificación quitada.',
-    orgFilterLabel: 'Filtro',
     orgFilterAll: 'Todas',
     orgFilterNeedsReview: 'Para revisar',
     orgFilterApproved: 'Aprobadas',
     orgFilterRejected: 'Rechazadas',
     orgFilterVerified: 'Verificadas',
     orgFilterNotVerified: 'No verificadas',
+    orgStatusFilterLabel: 'Estado',
+    verificationFilterLabel: 'Verificación',
+    verificationFilterAny: 'Cualquiera',
+    resultsCount: '{count} resultados',
+    clearFilters: 'Limpiar filtros',
+    noFilterResults: 'Nada coincide con tu búsqueda y filtros.',
+    moreActions: 'Más acciones',
+    openOrganization: 'Abrir organización',
+    editOrgDetails: 'Editar detalles',
+    copyLink: 'Copiar enlace',
+    copyEmail: 'Copiar email',
+    copied: 'Copiado',
+    copyFailed: 'No se pudo copiar al portapapeles.',
+    reviewOrganization: 'Revisar organización',
+    reviewOrgNotFound: 'Esta organización no existe o cambió de nombre.',
+    reviewOrgNothingToReview:
+      'Esta organización no tiene nada pendiente de revisión.',
     verifiedUsers: 'Usuarios verificados',
     verifiedUsersNoAccess: 'No tenés permiso para gestionar usuarios verificados.',
     verifyUserBtn: 'Verificar usuario',
@@ -1151,9 +1183,7 @@ export const translations: Record<string, Translations> = {
     searchVerifiedUsersLabel: 'Buscar usuarios verificados',
     searchVerifiedUsersPlaceholder: 'Buscar por nombre o email',
     verifiedByLabel: 'Verificado por',
-    verifiedOnLabel: 'Verificado el',
     noVerifiedUsers: 'Todavía no hay usuarios verificados.',
-    noVerifiedUsersSearch: 'Ningún usuario verificado coincide con "{query}".',
     removeVerifiedUserBtn: 'Quitar verificación',
     removeVerifiedUserConfirmTitle: '¿Quitar la verificación?',
     removeVerifiedUserConfirmMessage: '{name} dejará de estar verificado. Se le enviará una notificación.',
@@ -1507,7 +1537,6 @@ export const translations: Record<string, Translations> = {
     rejectBtn: 'Rejeter',
     approveNameBtn: 'Approuver le nom',
     rejectNameBtn: 'Rejeter le nom',
-    orgsToApprove: 'Organisations de gestion',
     orgsToApproveNoAccess:
       "Vous n'avez pas la permission d'examiner les demandes d'organisation.",
     noPendingOrgs: "Aucune organisation en attente d'approbation.",
@@ -1525,10 +1554,7 @@ export const translations: Record<string, Translations> = {
     orgNameRejected: 'Changement de nom rejeté.',
     searchOrganizationsLabel: 'Rechercher des organisations',
     searchOrganizationsPlaceholder: 'Rechercher des organisations par nom',
-    noSearchResults: 'Aucune organisation ne correspond à « {query} ».',
     noManagedOrganizations: "Il n'y a encore aucune organisation.",
-    noFilteredOrganizations: 'Aucune organisation ne correspond à ce filtre.',
-    editBtn: 'Modifier',
     verified: 'Vérifiée',
     verifyOrgBtn: 'Vérifier',
     unverifyOrgBtn: 'Retirer la vérification',
@@ -1538,13 +1564,29 @@ export const translations: Record<string, Translations> = {
     unverifyOrgConfirmMessage: "{name} n'apparaîtra plus comme vérifiée par HOT, et ses propriétaires et gestionnaires seront notifiés.",
     orgVerifiedToast: 'Organisation vérifiée.',
     orgUnverifiedToast: 'Vérification retirée.',
-    orgFilterLabel: 'Filtre',
     orgFilterAll: 'Toutes',
     orgFilterNeedsReview: 'À examiner',
     orgFilterApproved: 'Approuvées',
     orgFilterRejected: 'Rejetées',
     orgFilterVerified: 'Vérifiées',
     orgFilterNotVerified: 'Non vérifiées',
+    orgStatusFilterLabel: 'Statut',
+    verificationFilterLabel: 'Vérification',
+    verificationFilterAny: 'Toutes',
+    resultsCount: '{count} résultats',
+    clearFilters: 'Effacer les filtres',
+    noFilterResults: 'Rien ne correspond à votre recherche et à vos filtres.',
+    moreActions: "Plus d'actions",
+    openOrganization: "Ouvrir l'organisation",
+    editOrgDetails: 'Modifier les détails',
+    copyLink: 'Copier le lien',
+    copyEmail: "Copier l'e-mail",
+    copied: 'Copié',
+    copyFailed: 'Impossible de copier dans le presse-papiers.',
+    reviewOrganization: "Examiner l'organisation",
+    reviewOrgNotFound: "Cette organisation n'existe pas ou a été renommée.",
+    reviewOrgNothingToReview:
+      "Cette organisation n'a rien en attente d'examen.",
     verifiedUsers: 'Utilisateurs vérifiés',
     verifiedUsersNoAccess: "Vous n'avez pas l'autorisation de gérer les utilisateurs vérifiés.",
     verifyUserBtn: 'Vérifier un utilisateur',
@@ -1558,9 +1600,7 @@ export const translations: Record<string, Translations> = {
     searchVerifiedUsersLabel: 'Rechercher des utilisateurs vérifiés',
     searchVerifiedUsersPlaceholder: 'Rechercher par nom ou e-mail',
     verifiedByLabel: 'Vérifié par',
-    verifiedOnLabel: 'Vérifié le',
     noVerifiedUsers: "Il n'y a pas encore d'utilisateurs vérifiés.",
-    noVerifiedUsersSearch: 'Aucun utilisateur vérifié ne correspond à « {query} ».',
     removeVerifiedUserBtn: 'Retirer la vérification',
     removeVerifiedUserConfirmTitle: 'Retirer la vérification ?',
     removeVerifiedUserConfirmMessage: '{name} ne sera plus vérifié. Une notification lui sera envoyée.',
@@ -1901,7 +1941,6 @@ export const translations: Record<string, Translations> = {
     rejectBtn: 'Rejeitar',
     approveNameBtn: 'Aprovar nome',
     rejectNameBtn: 'Rejeitar nome',
-    orgsToApprove: 'Organizações de gestão',
     orgsToApproveNoAccess:
       'Você não tem permissão para revisar solicitações de organizações.',
     noPendingOrgs: 'Nenhuma organização aguardando aprovação.',
@@ -1919,10 +1958,7 @@ export const translations: Record<string, Translations> = {
     orgNameRejected: 'Alteração de nome rejeitada.',
     searchOrganizationsLabel: 'Buscar organizações',
     searchOrganizationsPlaceholder: 'Buscar organizações por nome',
-    noSearchResults: 'Nenhuma organização corresponde a "{query}".',
     noManagedOrganizations: 'Ainda não há organizações.',
-    noFilteredOrganizations: 'Nenhuma organização corresponde a este filtro.',
-    editBtn: 'Editar',
     verified: 'Verificada',
     verifyOrgBtn: 'Verificar',
     unverifyOrgBtn: 'Remover verificação',
@@ -1932,13 +1968,29 @@ export const translations: Record<string, Translations> = {
     unverifyOrgConfirmMessage: '{name} deixará de aparecer como verificada pela HOT, e seus proprietários e gerentes serão notificados.',
     orgVerifiedToast: 'Organização verificada.',
     orgUnverifiedToast: 'Verificação removida.',
-    orgFilterLabel: 'Filtro',
     orgFilterAll: 'Todas',
     orgFilterNeedsReview: 'Para revisar',
     orgFilterApproved: 'Aprovadas',
     orgFilterRejected: 'Rejeitadas',
     orgFilterVerified: 'Verificadas',
     orgFilterNotVerified: 'Não verificadas',
+    orgStatusFilterLabel: 'Status',
+    verificationFilterLabel: 'Verificação',
+    verificationFilterAny: 'Qualquer',
+    resultsCount: '{count} resultados',
+    clearFilters: 'Limpar filtros',
+    noFilterResults: 'Nada corresponde à sua busca e filtros.',
+    moreActions: 'Mais ações',
+    openOrganization: 'Abrir organização',
+    editOrgDetails: 'Editar detalhes',
+    copyLink: 'Copiar link',
+    copyEmail: 'Copiar e-mail',
+    copied: 'Copiado',
+    copyFailed: 'Não foi possível copiar para a área de transferência.',
+    reviewOrganization: 'Revisar organização',
+    reviewOrgNotFound: 'Esta organização não existe ou foi renomeada.',
+    reviewOrgNothingToReview:
+      'Esta organização não tem nada aguardando revisão.',
     verifiedUsers: 'Usuários verificados',
     verifiedUsersNoAccess: 'Você não tem permissão para gerenciar usuários verificados.',
     verifyUserBtn: 'Verificar usuário',
@@ -1952,9 +2004,7 @@ export const translations: Record<string, Translations> = {
     searchVerifiedUsersLabel: 'Buscar usuários verificados',
     searchVerifiedUsersPlaceholder: 'Buscar por nome ou e-mail',
     verifiedByLabel: 'Verificado por',
-    verifiedOnLabel: 'Verificado em',
     noVerifiedUsers: 'Ainda não há usuários verificados.',
-    noVerifiedUsersSearch: 'Nenhum usuário verificado corresponde a "{query}".',
     removeVerifiedUserBtn: 'Remover verificação',
     removeVerifiedUserConfirmTitle: 'Remover verificação?',
     removeVerifiedUserConfirmMessage: '{name} deixará de estar verificado. Ele receberá uma notificação.',

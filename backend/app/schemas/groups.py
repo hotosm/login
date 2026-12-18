@@ -348,6 +348,21 @@ class GroupListResponse(BaseModel):
     page_size: int
 
 
+class OrganizationStatusCounts(BaseModel):
+    """Organizations per moderation tab, under the same search/verified filters."""
+
+    all: int = 0
+    needs_review: int = 0
+    approved: int = 0
+    rejected: int = 0
+
+
+class AdminOrganizationListResponse(GroupListResponse):
+    """The moderation list, plus how many organizations each status tab holds."""
+
+    counts: OrganizationStatusCounts
+
+
 # --- Members ---------------------------------------------------------------
 
 

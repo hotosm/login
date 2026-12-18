@@ -1,13 +1,19 @@
 import ConfirmDialog from '@/components/ConfirmDialog';
 import PanelHeader from '@/components/PanelHeader';
 import Input from '@/components/forms/Input';
+import ListEmptyState from '@/components/list/ListEmptyState';
+import ListRow from '@/components/list/ListRow';
+import ListToolbar from '@/components/list/ListToolbar';
+import type { RowAction } from '@/components/list/RowActions';
 import Button from '@/components/shared/Button';
 import Pagination from '@/components/shared/Pagination';
+import RelativeTime from '@/components/shared/RelativeTime';
 import Spinner from '@/components/shared/Spinner';
 import { type FormEvent, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useListParams } from '../hooks/useListParams';
 import { useRoles } from '../hooks/useRoles';
 import {
   VerifiedUsersRequestError,
@@ -15,32 +21,42 @@ import {
 } from '../hooks/useVerifiedUsers';
 import type { VerifiedUser } from '../types/verifiedUsers';
 
+const PARAM_DEFAULTS = { q: '', page: 1, add: '' };
+const PARAM_OPTIONS = { allowed: { add: ['', '1'] }, uiKeys: ['add' as const] };
+
 // HOT accounts verified by account managers/admins: add one by email, search
-// the list and remove a verification. Same access rules as OrgsToApprovePage.
+// the list and remove a verification. Same access rules as
+// ManageOrganizationsPage. Search, page and the open form live in the URL.
 function VerifiedUsersPage() {
   const navigate = useNavigate();
-  const { t, currentLanguage } = useLanguage();
+  const { t } = useLanguage();
   const { isAdmin, isAccountManager, loading: rolesLoading } = useRoles();
   const canManage = isAdmin || isAccountManager;
 
   const {
-    users,
-    totalPages,
-    page,
-    setPage,
+    values: params,
+    set,
     query,
     setQuery,
     searchNow,
-    debouncedQuery,
+    hasActiveFilters,
+    clearFilters,
+  } = useListParams(PARAM_DEFAULTS, PARAM_OPTIONS);
+  const showForm = params.add === '1';
+
+  const {
+    users,
+    total,
+    totalPages,
     loading,
+    loaded,
     error,
     unauthorized,
     refresh,
     add,
     remove,
-  } = useVerifiedUsers(canManage);
+  } = useVerifiedUsers(canManage, { search: params.q, page: params.page });
 
-  const [showForm, setShowForm] = useState(false);
   const [email, setEmail] = useState('');
   const [adding, setAdding] = useState(false);
   const [addError, setAddError] = useState<string | null>(null);
@@ -58,11 +74,6 @@ function VerifiedUsersPage() {
     if (error) toast.error(error);
   }, [error]);
 
-  const formatDate = (value: string) =>
-    new Intl.DateTimeFormat(currentLanguage, { dateStyle: 'medium' }).format(
-      new Date(value),
-    );
-
   const addErrorMessage = (err: unknown) => {
     if (err instanceof VerifiedUsersRequestError) {
       if (err.status === 404) return t('verifiedUserNotFound');
@@ -79,8 +90,7 @@ function VerifiedUsersPage() {
     setAddError(null);
     try {
       await add(value);
-      setEmail('');
-      setShowForm(false);
+      closeForm();
       toast.success(t('verifiedUserAdded'));
       await refresh();
     } catch (err) {
@@ -91,9 +101,37 @@ function VerifiedUsersPage() {
   };
 
   const closeForm = () => {
-    setShowForm(false);
+    set({ add: '' });
     setEmail('');
     setAddError(null);
+  };
+
+  const copyEmail = async (value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      toast.success(t('copied'));
+    } catch {
+      toast.error(t('copyFailed'));
+    }
+  };
+
+  const rowActions = (user: VerifiedUser): RowAction[] => {
+    const actions: RowAction[] = [];
+    const userEmail = user.email;
+    if (userEmail) {
+      actions.push({
+        label: t('copyEmail'),
+        icon: 'copy',
+        onSelect: () => copyEmail(userEmail),
+      });
+    }
+    actions.push({
+      label: t('removeVerifiedUserBtn'),
+      icon: 'circle-xmark',
+      danger: true,
+      onSelect: () => setRemoving(user),
+    });
+    return actions;
   };
 
   const handleRemove = async () => {
@@ -110,14 +148,9 @@ function VerifiedUsersPage() {
     }
   };
 
-  const searchTerm = debouncedQuery.trim();
-
   // Full-page spinner only for the first load; later searches and page changes
   // keep the current list on screen and just mark it busy.
-  if (
-    rolesLoading ||
-    (canManage && loading && users.length === 0 && !searchTerm)
-  ) {
+  if (rolesLoading || (canManage && !loaded)) {
     return <Spinner />;
   }
 
@@ -141,7 +174,7 @@ function VerifiedUsersPage() {
         <PanelHeader
           sectionName={t('verifiedUsers')}
           buttonText={t('verifyUserBtn')}
-          buttonOnPress={() => setShowForm(true)}
+          buttonOnPress={() => set({ add: '1' })}
           hideButton={showForm}
         />
 
@@ -177,70 +210,59 @@ function VerifiedUsersPage() {
           </div>
         )}
 
-        <Input
-          type="search"
-          label={t('searchVerifiedUsersLabel')}
-          placeholder={t('searchVerifiedUsersPlaceholder')}
-          withClear
-          value={query}
-          onValueChange={setQuery}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              searchNow();
-            }
-          }}
+        <ListToolbar
+          query={query}
+          onQueryChange={setQuery}
+          onSearchNow={searchNow}
+          searchLabel={t('searchVerifiedUsersLabel')}
+          searchPlaceholder={t('searchVerifiedUsersPlaceholder')}
+          count={total}
+          hasActiveFilters={hasActiveFilters}
+          onClearFilters={clearFilters}
         />
 
         {users.length === 0 ? (
-          <p className="text-sm text-hot-gray-500 py-6 text-center">
-            {searchTerm
-              ? t('noVerifiedUsersSearch', { query: searchTerm })
-              : t('noVerifiedUsers')}
-          </p>
+          <ListEmptyState
+            filtered={hasActiveFilters}
+            emptyMessage={t('noVerifiedUsers')}
+            onClearFilters={clearFilters}
+          />
         ) : (
           <div
             aria-busy={loading}
-            className={`divide-y divide-hot-gray-200 transition-opacity ${loading ? 'opacity-60' : ''}`}
+            className={`-mx-3 divide-y divide-hot-gray-200 transition-opacity ${loading ? 'opacity-60' : ''}`}
           >
-            {users.map((user) => (
-              <div
-                key={user.hanko_user_id}
-                className="flex items-center justify-between py-3 gap-3"
-              >
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-hot-gray-900 truncate">
-                    {user.name || user.email || user.hanko_user_id}
-                  </p>
-                  {user.name && user.email && (
-                    <p className="text-xs text-hot-gray-500 truncate">
-                      {user.email}
-                    </p>
-                  )}
-                  <p className="text-xs text-hot-gray-500 truncate">
-                    {t('verifiedByLabel')}: {user.verified_by_name || '—'} ·{' '}
-                    {t('verifiedOnLabel')}: {formatDate(user.verified_at)}
-                  </p>
-                </div>
-                <Button
-                  appearance="outlined"
-                  variant="danger"
-                  type="button"
-                  onClick={() => setRemoving(user)}
-                >
-                  {t('removeVerifiedUserBtn')}
-                </Button>
-              </div>
-            ))}
+            {users.map((user) => {
+              const title = user.name || user.email || user.hanko_user_id;
+              return (
+                <ListRow
+                  key={user.hanko_user_id}
+                  avatar={{ image: user.picture_url, name: title }}
+                  title={title}
+                  secondary={
+                    <>
+                      {user.name && user.email && (
+                        <span className="truncate">{user.email}</span>
+                      )}
+                      <span className="truncate">
+                        {t('verifiedByLabel')} {user.verified_by_name || '—'} ·{' '}
+                        <RelativeTime date={user.verified_at} />
+                      </span>
+                    </>
+                  }
+                  actions={rowActions(user)}
+                />
+              );
+            })}
           </div>
         )}
 
         {totalPages > 1 && (
           <div className="flex justify-center pt-2">
             <Pagination
-              currentPage={page}
+              currentPage={params.page}
               totalPages={totalPages}
-              onPageChange={setPage}
+              onPageChange={(page) => set({ page })}
             />
           </div>
         )}

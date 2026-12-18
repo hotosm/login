@@ -20,40 +20,23 @@ export class VerifiedUsersRequestError extends Error {
 
 // The verified users list plus adding and removing users
 // (GET/POST/DELETE /admin/verified-users, admin or account manager only).
+// Search and page come from the caller (the URL); this only fetches.
 // Actions throw on failure so the screen can pick its own error surface.
-export function useVerifiedUsers(enabled: boolean) {
+export function useVerifiedUsers(
+  enabled: boolean,
+  { search, page }: { search: string; page: number },
+) {
   const [users, setUsers] = useState<VerifiedUser[]>([]);
   const [total, setTotal] = useState(0);
-  const [page, setPage] = useState(1);
-  const [query, setQuery] = useState('');
-  const [debouncedQuery, setDebouncedQuery] = useState('');
   const [loading, setLoading] = useState(false);
+  // False until the first response lands, for a first-load spinner
+  const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [unauthorized, setUnauthorized] = useState(false);
   // Bumped by `refresh` to re-run the fetch effect with the same term and page
   const [reloadKey, setReloadKey] = useState(0);
   // Resolves the pending `refresh` once the re-fetch it triggered settles
   const refreshDone = useRef<(() => void) | null>(null);
-
-  // A new term starts over from the first page. Both updates land in the same
-  // render, so no request goes out for the new term on the old page.
-  const applyQuery = useCallback(
-    (term: string) => {
-      if (term === debouncedQuery) return;
-      setDebouncedQuery(term);
-      setPage(1);
-    },
-    [debouncedQuery],
-  );
-
-  // Live search: wait until typing pauses before searching
-  useEffect(() => {
-    const timer = setTimeout(() => applyQuery(query), 300);
-    return () => clearTimeout(timer);
-  }, [query, applyQuery]);
-
-  // Enter searches right away instead of waiting for the debounce
-  const searchNow = useCallback(() => applyQuery(query), [applyQuery, query]);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: reloadKey only re-runs the fetch for refresh()
   useEffect(() => {
@@ -69,7 +52,7 @@ export function useVerifiedUsers(enabled: boolean) {
           page: String(page),
           page_size: String(VERIFIED_USERS_PAGE_SIZE),
         });
-        const term = debouncedQuery.trim();
+        const term = search.trim();
         if (term) params.set('search', term);
         const response = await fetch(
           `${backendUrl}/admin/verified-users?${params}`,
@@ -86,12 +69,14 @@ export function useVerifiedUsers(enabled: boolean) {
         // The previous list stays on screen until this replaces it
         setUsers(data.items || []);
         setTotal(data.total || 0);
+        setLoaded(true);
         setLoading(false);
       } catch (err) {
         if (err instanceof DOMException && err.name === 'AbortError') return;
         setError(
           err instanceof Error ? err.message : 'Failed to load verified users',
         );
+        setLoaded(true);
         setLoading(false);
       } finally {
         if (!controller.signal.aborted) {
@@ -102,7 +87,7 @@ export function useVerifiedUsers(enabled: boolean) {
     };
     load();
     return () => controller.abort();
-  }, [enabled, debouncedQuery, page, reloadKey]);
+  }, [enabled, search, page, reloadKey]);
 
   // Re-fetches the current term and page (e.g. after adding or removing)
   const refresh = useCallback(
@@ -148,14 +133,10 @@ export function useVerifiedUsers(enabled: boolean) {
 
   return {
     users,
+    total,
     totalPages: Math.ceil(total / VERIFIED_USERS_PAGE_SIZE),
-    page,
-    setPage,
-    query,
-    setQuery,
-    searchNow,
-    debouncedQuery,
     loading,
+    loaded,
     error,
     unauthorized,
     refresh,
