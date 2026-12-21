@@ -10,12 +10,11 @@ export interface TeamCreateInput {
   member_emails: string[];
 }
 
-export function useTeams() {
+// Resolves an email to a HOT account (GET /users/lookup)
+export function useMemberLookup() {
   const request = useApiRequest();
-  const { groups, loading, loadError, submitting, refresh, createGroup } =
-    useGroupList('team');
 
-  const lookupMember = useCallback(
+  return useCallback(
     async (email: string): Promise<MemberLookupResult | null> => {
       const response = await request(
         `/users/lookup?email=${encodeURIComponent(email)}`,
@@ -26,6 +25,12 @@ export function useTeams() {
     },
     [request],
   );
+}
+
+export function useTeams() {
+  const { groups, loading, loadError, submitting, refresh, createGroup } =
+    useGroupList('team');
+  const lookupMember = useMemberLookup();
 
   const createTeam = useCallback(
     (input: TeamCreateInput) => createGroup({ ...input }),

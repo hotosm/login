@@ -5,7 +5,7 @@ Administrators (env allowlist) grant/revoke the account-manager role.
 """
 
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Annotated
 
 from fastapi import (
@@ -33,7 +33,7 @@ from app.core.authz import (
 )
 from app.core.config import settings
 from app.db.models import AccountManager, Group
-from app.schemas.groups import GroupListResponse
+from app.schemas.groups import AdminOrganizationListResponse, OrganizationStatusCounts
 from app.services import groups_service, hanko_lookup, notifications_service
 from app.services.email import send_email
 
@@ -86,6 +86,22 @@ async def _notify_owner(
     )
 
 
+async def _notify_org_managers(
+    db: AsyncSession,
+    group: Group,
+    notification_type: str,
+    data: dict,
+    exclude_id: str,
+) -> None:
+    """Notify the org's owners and managers in-app, skipping the acting user."""
+    for recipient_id in await groups_service.manager_ids(db, group.id):
+        if recipient_id == exclude_id:
+            continue
+        await notifications_service.create(
+            db, recipient_id=recipient_id, type=notification_type, data=data
+        )
+
+
 class RejectRequest(BaseModel):
     """Optional reason when rejecting an organization."""
 
@@ -114,33 +130,74 @@ async def get_my_roles(user: CurrentUser, db: DB) -> dict[str, bool]:
 # --- Organization moderation (account managers) ----------------------------
 
 
-@router.get("/organizations", response_model=GroupListResponse)
+# Everything awaiting a moderator: new requests plus approved orgs whose name
+# change is still staged.
+_NEEDS_REVIEW = or_(Group.status == "pending", Group.pending_name.isnot(None))
+
+
+def _filter_conditions(search: str | None, verified: bool | None) -> list:
+    """Conditions shared by the list and its tab counts (everything but status)."""
+    conditions = [Group.type == "organization"]
+    if verified is True:
+        conditions.append(Group.verified_at.isnot(None))
+    elif verified is False:
+        conditions.append(Group.verified_at.is_(None))
+    if search:
+        escaped = search.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        conditions.append(Group.name.ilike(f"%{escaped}%", escape="\\"))
+    return conditions
+
+
+async def _status_counts(
+    db: AsyncSession, conditions: list
+) -> OrganizationStatusCounts:
+    """Count every status tab in one query."""
+
+    def count_where(condition):
+        return func.coalesce(func.sum(case((condition, 1), else_=0)), 0)
+
+    result = await db.execute(
+        select(
+            func.count(),
+            count_where(_NEEDS_REVIEW),
+            count_where(Group.status == "approved"),
+            count_where(Group.status == "rejected"),
+        )
+        .select_from(Group)
+        .where(*conditions)
+    )
+    all_, needs_review, approved, rejected = result.one()
+    return OrganizationStatusCounts(
+        all=int(all_),
+        needs_review=int(needs_review),
+        approved=int(approved),
+        rejected=int(rejected),
+    )
+
+
+@router.get("/organizations", response_model=AdminOrganizationListResponse)
 async def list_organizations(
     admin: AccountManagerUser,
     db: DB,
     status_filter: Annotated[str | None, Query(alias="status")] = None,
     pending_action: Annotated[bool, Query()] = False,
+    verified: Annotated[bool | None, Query()] = None,
     search: Annotated[str | None, Query()] = None,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 50,
-) -> GroupListResponse:
+) -> AdminOrganizationListResponse:
     """List organizations for moderation (optionally filtered by status/name).
 
     Ordered by: needs review (pending or staged name change), approved,
-    rejected; newest first within each group.
+    rejected; newest first within each group. ``counts`` holds every status
+    tab's total under the same search and verified filters.
     """
-    conditions = [Group.type == "organization"]
+    base_conditions = _filter_conditions(search, verified)
+    conditions = list(base_conditions)
     if pending_action:
-        # Everything awaiting a moderator: new requests plus approved orgs
-        # whose name change is still staged.
-        conditions.append(
-            or_(Group.status == "pending", Group.pending_name.isnot(None))
-        )
+        conditions.append(_NEEDS_REVIEW)
     elif status_filter:
         conditions.append(Group.status == status_filter)
-    if search:
-        escaped = search.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-        conditions.append(Group.name.ilike(f"%{escaped}%", escape="\\"))
 
     total_result = await db.execute(
         select(func.count()).select_from(Group).where(*conditions)
@@ -148,7 +205,7 @@ async def list_organizations(
     total = int(total_result.scalar_one())
 
     rank = case(
-        (or_(Group.status == "pending", Group.pending_name.isnot(None)), 0),
+        (_NEEDS_REVIEW, 0),
         (Group.status == "approved", 1),
         (Group.status == "rejected", 2),
         else_=3,
@@ -167,7 +224,13 @@ async def list_organizations(
         groups_service.serialize_group(g, creator=creators.get(g.created_by))
         for g in groups
     ]
-    return GroupListResponse(items=items, total=total, page=page, page_size=page_size)
+    return AdminOrganizationListResponse(
+        items=items,
+        total=total,
+        page=page,
+        page_size=page_size,
+        counts=await _status_counts(db, base_conditions),
+    )
 
 
 async def _load_org_or_404(db: AsyncSession, group_id: str) -> Group:
@@ -214,6 +277,9 @@ async def reject_organization(
     """Reject an organization request."""
     group = await _load_org_or_404(db, group_id)
     group.status = "rejected"
+    # Only approved orgs can be verified, so rejecting drops the verification.
+    group.verified_at = None
+    group.verified_by = None
     await notifications_service.create(
         db,
         recipient_id=group.created_by,
@@ -247,15 +313,16 @@ async def approve_name_change(
         db, group.type, group.pending_name
     )
     group.pending_name = None
-    await notifications_service.create(
+    await _notify_org_managers(
         db,
-        recipient_id=await groups_service.get_owner_id(db, group),
-        type="org_name_approved",
-        data={
+        group,
+        "org_name_approved",
+        {
             "group_id": group.id,
             "group_name": group.name,
             "new_name": group.name,
         },
+        exclude_id=admin.id,
     )
     await db.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
@@ -276,15 +343,71 @@ async def reject_name_change(
         )
     rejected_name = group.pending_name
     group.pending_name = None
-    await notifications_service.create(
+    await _notify_org_managers(
         db,
-        recipient_id=await groups_service.get_owner_id(db, group),
-        type="org_name_rejected",
-        data={
+        group,
+        "org_name_rejected",
+        {
             "group_id": group.id,
             "group_name": group.name,
             "rejected_name": rejected_name,
         },
+        exclude_id=admin.id,
+    )
+    await db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.post("/organizations/{group_id}/verify", status_code=status.HTTP_204_NO_CONTENT)
+async def verify_organization(
+    group_id: str, admin: AccountManagerUser, db: DB
+) -> Response:
+    """Mark an approved organization as verified by HOT."""
+    group = await _load_org_or_404(db, group_id)
+    if group.status != "approved":
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Only approved organizations can be verified",
+        )
+    if group.verified_at is not None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Organization is already verified",
+        )
+    group.verified_at = datetime.now(timezone.utc)
+    group.verified_by = admin.id
+    await _notify_org_managers(
+        db,
+        group,
+        "org_verified",
+        {"group_id": group.id, "group_name": group.name},
+        exclude_id=admin.id,
+    )
+    await db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.post(
+    "/organizations/{group_id}/unverify", status_code=status.HTTP_204_NO_CONTENT
+)
+async def unverify_organization(
+    group_id: str, admin: AccountManagerUser, db: DB
+) -> Response:
+    """Remove an organization's HOT verification."""
+    group = await _load_org_or_404(db, group_id)
+    if group.verified_at is None:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Organization is not verified",
+        )
+    group.verified_at = None
+    group.verified_by = None
+    await _notify_org_managers(
+        db,
+        group,
+        "org_unverified",
+        {"group_id": group.id, "group_name": group.name},
+        exclude_id=admin.id,
     )
     await db.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)

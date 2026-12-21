@@ -11,10 +11,11 @@ function PanelHeader({ sectionName, buttonText, buttonOnPress, hideButton }: Pan
   return <>
         <div className="flex items-center justify-between border-b border-gray-100 pb-lg mb-lg">
           <span className="text-xl font-bold">{sectionName}</span>
-          {buttonText && !hideButton &&
+          {buttonText &&
             <Button
               type="button"
               onClick={buttonOnPress}
+              className={hideButton ? 'invisible' : undefined}
             >
               {buttonText}
             </Button>

@@ -73,6 +73,7 @@ async def _serialize_public_group(
             else None
         ),
         members_count=int(members_result.scalar_one()),
+        is_verified=groups_service.is_verified(group),
     )
 
 
