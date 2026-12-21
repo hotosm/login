@@ -1,17 +1,20 @@
 import { useLanguage } from '../../contexts/LanguageContext';
-import Badge from './Badge';
 import Icon from './Icon';
-import { badgePalettes } from './badgePalettes';
 
-// Marks an organization verified by HOT. Same colors as StatusBadge's success.
+// Marks an organization verified by HOT. Same look as Portal's VerifiedBadge.
 function VerifiedBadge() {
   const { t } = useLanguage();
 
   return (
-    <Badge variant="success" appearance="filled" style={badgePalettes.success}>
-      <Icon name="circle-check" label={t('verified')} className="mr-1" />
+    <span className="inline-flex items-center gap-2xs font-sans font-normal text-xs leading-[1.6] whitespace-nowrap text-[var(--hot-color-success-700)]">
+      <Icon
+        library="bootstrap"
+        name="patch-check-fill"
+        label=""
+        className="text-base"
+      />
       {t('verified')}
-    </Badge>
+    </span>
   );
 }
 

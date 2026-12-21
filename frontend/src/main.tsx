@@ -1,3 +1,4 @@
+import { registerIconLibrary } from "@awesome.me/webawesome/dist/webawesome.js";
 import { StrictMode, type CSSProperties } from "react";
 import { createRoot } from "react-dom/client";
 import { Toaster } from "sonner";
@@ -9,6 +10,12 @@ import "@hotosm/hanko-auth";
 
 import { register } from "@teamhanko/hanko-elements";
 import { getTranslations } from "@hotosm/hanko-auth";
+
+// Register Bootstrap Icons library for Web Awesome
+registerIconLibrary("bootstrap", {
+  resolver: (name) =>
+    `https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/${name}.svg`,
+});
 
 // Set global HANKO_URL for the web component
 window.HANKO_URL = import.meta.env.VITE_HANKO_URL || "http://login.localhost";
