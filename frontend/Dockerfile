@@ -53,6 +53,7 @@ RUN pnpm build
 
 # Production stage
 FROM nginx:alpine AS production
+RUN apk upgrade --no-cache
 
 # Copy built files from build stage
 COPY --from=build /app/dist /usr/share/nginx/html
