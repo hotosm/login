@@ -274,8 +274,8 @@ async def creator_labels(
 
 
 def is_verified(group: Group) -> bool:
-    """Whether HOT verified the group (only approved organizations can be)."""
-    return group.verified_at is not None and group.status == "approved"
+    """Whether HOT verified the group."""
+    return group.verified_at is not None
 
 
 def serialize_group(

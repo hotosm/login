@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GroupResponse } from '../types/groups';
 import { backendUrl, readError } from '../utils/api';
-import { useOrgModeration } from './useOrgModeration';
 
 export const ORGS_PAGE_SIZE = 20;
 
@@ -52,7 +51,6 @@ export function useManagedOrganizations(
   const [reloadKey, setReloadKey] = useState(0);
   // Resolves the pending `refresh` once the re-fetch it triggered settles
   const refreshDone = useRef<(() => void) | null>(null);
-  const moderation = useOrgModeration();
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: reloadKey only re-runs the fetch for refresh()
   useEffect(() => {
@@ -157,22 +155,14 @@ export function useManagedOrganizations(
     [post],
   );
 
-  const { verify: verifyOrg, unverify: unverifyOrg } = moderation;
-
   const verify = useCallback(
-    async (orgId: string) => {
-      await verifyOrg(orgId);
-      await refresh();
-    },
-    [verifyOrg, refresh],
+    (orgId: string) => post(`/admin/organizations/${orgId}/verify`),
+    [post],
   );
 
   const unverify = useCallback(
-    async (orgId: string) => {
-      await unverifyOrg(orgId);
-      await refresh();
-    },
-    [unverifyOrg, refresh],
+    (orgId: string) => post(`/admin/organizations/${orgId}/unverify`),
+    [post],
   );
 
   return {

@@ -15,6 +15,7 @@ import { toast } from 'sonner';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useListParams } from '../hooks/useListParams';
 import { useRoles } from '../hooks/useRoles';
+import { useMemberLookup } from '../hooks/useTeams';
 import {
   VerifiedUsersRequestError,
   useVerifiedUsers,
@@ -57,10 +58,16 @@ function VerifiedUsersPage() {
     add,
     remove,
   } = useVerifiedUsers(canManage, { search: params.q, page: params.page });
+  const lookupMember = useMemberLookup();
 
   const [email, setEmail] = useState('');
   const [adding, setAdding] = useState(false);
   const [addError, setAddError] = useState<string | null>(null);
+  // Account found by the lookup, waiting for the manager to confirm
+  const [confirming, setConfirming] = useState<{
+    email: string;
+    name: string;
+  } | null>(null);
   const [removing, setRemoving] = useState<VerifiedUser | null>(null);
   const [removeBusy, setRemoveBusy] = useState(false);
 
@@ -83,20 +90,43 @@ function VerifiedUsersPage() {
     return err instanceof Error ? err.message : 'An error occurred';
   };
 
-  const handleAdd = async (e: FormEvent) => {
+  // Looks the email up first, so the manager confirms who they're verifying
+  const handleLookup = async (e: FormEvent) => {
     e.preventDefault();
     const value = email.trim();
     if (!value) return;
     setAdding(true);
     setAddError(null);
     try {
-      await add(value);
+      const account = await lookupMember(value);
+      if (!account) {
+        setAddError('An error occurred');
+        return;
+      }
+      if (!account.exists) {
+        setAddError(t('verifiedUserNotFound'));
+        return;
+      }
+      setConfirming({ email: value, name: account.name || value });
+    } catch (err) {
+      setAddError(addErrorMessage(err));
+    } finally {
+      setAdding(false);
+    }
+  };
+
+  const handleAdd = async () => {
+    if (!confirming) return;
+    setAdding(true);
+    try {
+      await add(confirming.email);
       closeForm();
       toast.success(t('verifiedUserAdded'));
       await refresh();
     } catch (err) {
       setAddError(addErrorMessage(err));
     } finally {
+      setConfirming(null);
       setAdding(false);
     }
   };
@@ -174,7 +204,7 @@ function VerifiedUsersPage() {
             <div className="bg-hot-gray-25 rounded-lg p-lg">
               <h2 className="text-lg mb-sx">{t('verifyUserTitle')}</h2>
               <p className="text-sm mb-lg">{t('verifyUserIntro')}</p>
-              <form onSubmit={handleAdd} className="flex flex-col gap-2">
+              <form onSubmit={handleLookup} className="flex flex-col gap-2">
                 <Input
                   type="email"
                   required
@@ -260,6 +290,18 @@ function VerifiedUsersPage() {
           </div>
         )}
       </div>
+
+      <ConfirmDialog
+        open={confirming !== null}
+        label={t('verifyUserConfirmTitle')}
+        message={t('verifyUserConfirmMessage', {
+          name: confirming?.name || '',
+        })}
+        confirmText={t('verifyUserBtn')}
+        busy={adding}
+        onConfirm={handleAdd}
+        onCancel={() => setConfirming(null)}
+      />
 
       <ConfirmDialog
         open={removing !== null}
