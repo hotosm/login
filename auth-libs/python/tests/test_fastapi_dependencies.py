@@ -83,7 +83,7 @@ class TestGetCurrentUser:
         user = _make_user()
 
         request = MagicMock()
-        request.cookies = {"hanko": "valid-jwt-token"}
+        request.cookies = {"hanko": "valid.jwt.token"}
 
         with patch.object(
             validator, "validate_token", new_callable=AsyncMock
@@ -117,7 +117,7 @@ class TestGetCurrentUser:
         validator = get_jwt_validator()
 
         request = MagicMock()
-        request.cookies = {"hanko": "expired-token"}
+        request.cookies = {"hanko": "expired.jwt.token"}
 
         with patch.object(
             validator, "validate_token", new_callable=AsyncMock
@@ -137,7 +137,7 @@ class TestGetCurrentUser:
         validator = get_jwt_validator()
 
         request = MagicMock()
-        request.cookies = {"hanko": "bad-token"}
+        request.cookies = {"hanko": "bad.jwt.token"}
 
         with patch.object(
             validator, "validate_token", new_callable=AsyncMock
@@ -162,7 +162,7 @@ class TestGetCurrentUserOptional:
         user = _make_user()
 
         request = MagicMock()
-        request.cookies = {"hanko": "valid-token"}
+        request.cookies = {"hanko": "valid.jwt.token"}
 
         with patch.object(
             validator, "validate_token", new_callable=AsyncMock
@@ -194,7 +194,7 @@ class TestGetCurrentUserOptional:
         validator = get_jwt_validator()
 
         request = MagicMock()
-        request.cookies = {"hanko": "bad-token"}
+        request.cookies = {"hanko": "bad.jwt.token"}
 
         with patch.object(
             validator, "validate_token", new_callable=AsyncMock

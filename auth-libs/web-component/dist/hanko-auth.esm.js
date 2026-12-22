@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 const on = globalThis, Vn = on.ShadowRoot && (on.ShadyCSS === void 0 || on.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, Bn = Symbol(), fo = /* @__PURE__ */ new WeakMap();
-let di = class {
+let ai = class {
   constructor(t, e, o) {
     if (this._$cssResult$ = !0, o !== Bn) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
     this.cssText = t, this.t = e;
@@ -22,14 +22,14 @@ let di = class {
     return this.cssText;
   }
 };
-const Wi = (n) => new di(typeof n == "string" ? n : n + "", void 0, Bn), Vi = (n, ...t) => {
-  const e = n.length === 1 ? n[0] : t.reduce((o, i, r) => o + ((s) => {
+const qi = (n) => new ai(typeof n == "string" ? n : n + "", void 0, Bn), Hi = (n, ...t) => {
+  const e = n.length === 1 ? n[0] : t.reduce((o, i, a) => o + ((s) => {
     if (s._$cssResult$ === !0) return s.cssText;
     if (typeof s == "number") return s;
     throw Error("Value passed to 'css' function must be a 'css' function result: " + s + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
-  })(i) + n[r + 1], n[0]);
-  return new di(e, n, Bn);
-}, Bi = (n, t) => {
+  })(i) + n[a + 1], n[0]);
+  return new ai(e, n, Bn);
+}, Fi = (n, t) => {
   if (Vn) n.adoptedStyleSheets = t.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
   else for (const e of t) {
     const o = document.createElement("style"), i = on.litNonce;
@@ -38,17 +38,17 @@ const Wi = (n) => new di(typeof n == "string" ? n : n + "", void 0, Bn), Vi = (n
 }, go = Vn ? (n) => n : (n) => n instanceof CSSStyleSheet ? ((t) => {
   let e = "";
   for (const o of t.cssRules) e += o.cssText;
-  return Wi(e);
+  return qi(e);
 })(n) : n;
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: Zi, defineProperty: Ji, getOwnPropertyDescriptor: Yi, getOwnPropertyNames: Qi, getOwnPropertySymbols: Gi, getPrototypeOf: Xi } = Object, tt = globalThis, vo = tt.trustedTypes, ea = vo ? vo.emptyScript : "", Tn = tt.reactiveElementPolyfillSupport, Rt = (n, t) => n, fn = { toAttribute(n, t) {
+const { is: Ki, defineProperty: Wi, getOwnPropertyDescriptor: Vi, getOwnPropertyNames: Bi, getOwnPropertySymbols: Zi, getPrototypeOf: Ji } = Object, tt = globalThis, vo = tt.trustedTypes, Yi = vo ? vo.emptyScript : "", Tn = tt.reactiveElementPolyfillSupport, Rt = (n, t) => n, fn = { toAttribute(n, t) {
   switch (t) {
     case Boolean:
-      n = n ? ea : null;
+      n = n ? Yi : null;
       break;
     case Object:
     case Array:
@@ -73,7 +73,7 @@ const { is: Zi, defineProperty: Ji, getOwnPropertyDescriptor: Yi, getOwnProperty
       }
   }
   return e;
-} }, Zn = (n, t) => !Zi(n, t), _o = { attribute: !0, type: String, converter: fn, reflect: !1, useDefault: !1, hasChanged: Zn };
+} }, Zn = (n, t) => !Ki(n, t), _o = { attribute: !0, type: String, converter: fn, reflect: !1, useDefault: !1, hasChanged: Zn };
 Symbol.metadata ?? (Symbol.metadata = Symbol("metadata")), tt.litPropertyMetadata ?? (tt.litPropertyMetadata = /* @__PURE__ */ new WeakMap());
 let pt = class extends HTMLElement {
   static addInitializer(t) {
@@ -85,18 +85,18 @@ let pt = class extends HTMLElement {
   static createProperty(t, e = _o) {
     if (e.state && (e.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(t) && ((e = Object.create(e)).wrapped = !0), this.elementProperties.set(t, e), !e.noAccessor) {
       const o = Symbol(), i = this.getPropertyDescriptor(t, o, e);
-      i !== void 0 && Ji(this.prototype, t, i);
+      i !== void 0 && Wi(this.prototype, t, i);
     }
   }
   static getPropertyDescriptor(t, e, o) {
-    const { get: i, set: r } = Yi(this.prototype, t) ?? { get() {
+    const { get: i, set: a } = Vi(this.prototype, t) ?? { get() {
       return this[e];
     }, set(s) {
       this[e] = s;
     } };
     return { get: i, set(s) {
       const d = i == null ? void 0 : i.call(this);
-      r == null || r.call(this, s), this.requestUpdate(t, d, o);
+      a == null || a.call(this, s), this.requestUpdate(t, d, o);
     }, configurable: !0, enumerable: !0 };
   }
   static getPropertyOptions(t) {
@@ -104,13 +104,13 @@ let pt = class extends HTMLElement {
   }
   static _$Ei() {
     if (this.hasOwnProperty(Rt("elementProperties"))) return;
-    const t = Xi(this);
+    const t = Ji(this);
     t.finalize(), t.l !== void 0 && (this.l = [...t.l]), this.elementProperties = new Map(t.elementProperties);
   }
   static finalize() {
     if (this.hasOwnProperty(Rt("finalized"))) return;
     if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(Rt("properties"))) {
-      const e = this.properties, o = [...Qi(e), ...Gi(e)];
+      const e = this.properties, o = [...Bi(e), ...Zi(e)];
       for (const i of o) this.createProperty(i, e[i]);
     }
     const t = this[Symbol.metadata];
@@ -159,7 +159,7 @@ let pt = class extends HTMLElement {
   }
   createRenderRoot() {
     const t = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-    return Bi(t, this.constructor.elementStyles), t;
+    return Fi(t, this.constructor.elementStyles), t;
   }
   connectedCallback() {
     var t;
@@ -181,34 +181,34 @@ let pt = class extends HTMLElement {
     this._$AK(t, o);
   }
   _$ET(t, e) {
-    var r;
+    var a;
     const o = this.constructor.elementProperties.get(t), i = this.constructor._$Eu(t, o);
     if (i !== void 0 && o.reflect === !0) {
-      const s = (((r = o.converter) == null ? void 0 : r.toAttribute) !== void 0 ? o.converter : fn).toAttribute(e, o.type);
+      const s = (((a = o.converter) == null ? void 0 : a.toAttribute) !== void 0 ? o.converter : fn).toAttribute(e, o.type);
       this._$Em = t, s == null ? this.removeAttribute(i) : this.setAttribute(i, s), this._$Em = null;
     }
   }
   _$AK(t, e) {
-    var r, s;
+    var a, s;
     const o = this.constructor, i = o._$Eh.get(t);
     if (i !== void 0 && this._$Em !== i) {
-      const d = o.getPropertyOptions(i), u = typeof d.converter == "function" ? { fromAttribute: d.converter } : ((r = d.converter) == null ? void 0 : r.fromAttribute) !== void 0 ? d.converter : fn;
+      const d = o.getPropertyOptions(i), u = typeof d.converter == "function" ? { fromAttribute: d.converter } : ((a = d.converter) == null ? void 0 : a.fromAttribute) !== void 0 ? d.converter : fn;
       this._$Em = i;
       const c = u.fromAttribute(e, d.type);
       this[i] = c ?? ((s = this._$Ej) == null ? void 0 : s.get(i)) ?? c, this._$Em = null;
     }
   }
-  requestUpdate(t, e, o, i = !1, r) {
+  requestUpdate(t, e, o, i = !1, a) {
     var s;
     if (t !== void 0) {
       const d = this.constructor;
-      if (i === !1 && (r = this[t]), o ?? (o = d.getPropertyOptions(t)), !((o.hasChanged ?? Zn)(r, e) || o.useDefault && o.reflect && r === ((s = this._$Ej) == null ? void 0 : s.get(t)) && !this.hasAttribute(d._$Eu(t, o)))) return;
+      if (i === !1 && (a = this[t]), o ?? (o = d.getPropertyOptions(t)), !((o.hasChanged ?? Zn)(a, e) || o.useDefault && o.reflect && a === ((s = this._$Ej) == null ? void 0 : s.get(t)) && !this.hasAttribute(d._$Eu(t, o)))) return;
       this.C(t, e, o);
     }
     this.isUpdatePending === !1 && (this._$ES = this._$EP());
   }
-  C(t, e, { useDefault: o, reflect: i, wrapped: r }, s) {
-    o && !(this._$Ej ?? (this._$Ej = /* @__PURE__ */ new Map())).has(t) && (this._$Ej.set(t, s ?? e ?? this[t]), r !== !0 || s !== void 0) || (this._$AL.has(t) || (this.hasUpdated || o || (e = void 0), this._$AL.set(t, e)), i === !0 && this._$Em !== t && (this._$Eq ?? (this._$Eq = /* @__PURE__ */ new Set())).add(t));
+  C(t, e, { useDefault: o, reflect: i, wrapped: a }, s) {
+    o && !(this._$Ej ?? (this._$Ej = /* @__PURE__ */ new Map())).has(t) && (this._$Ej.set(t, s ?? e ?? this[t]), a !== !0 || s !== void 0) || (this._$AL.has(t) || (this.hasUpdated || o || (e = void 0), this._$AL.set(t, e)), i === !0 && this._$Em !== t && (this._$Eq ?? (this._$Eq = /* @__PURE__ */ new Set())).add(t));
   }
   async _$EP() {
     this.isUpdatePending = !0;
@@ -228,21 +228,21 @@ let pt = class extends HTMLElement {
     if (!this.isUpdatePending) return;
     if (!this.hasUpdated) {
       if (this.renderRoot ?? (this.renderRoot = this.createRenderRoot()), this._$Ep) {
-        for (const [r, s] of this._$Ep) this[r] = s;
+        for (const [a, s] of this._$Ep) this[a] = s;
         this._$Ep = void 0;
       }
       const i = this.constructor.elementProperties;
-      if (i.size > 0) for (const [r, s] of i) {
-        const { wrapped: d } = s, u = this[r];
-        d !== !0 || this._$AL.has(r) || u === void 0 || this.C(r, void 0, s, u);
+      if (i.size > 0) for (const [a, s] of i) {
+        const { wrapped: d } = s, u = this[a];
+        d !== !0 || this._$AL.has(a) || u === void 0 || this.C(a, void 0, s, u);
       }
     }
     let t = !1;
     const e = this._$AL;
     try {
       t = this.shouldUpdate(e), t ? (this.willUpdate(e), (o = this._$EO) == null || o.forEach((i) => {
-        var r;
-        return (r = i.hostUpdate) == null ? void 0 : r.call(i);
+        var a;
+        return (a = i.hostUpdate) == null ? void 0 : a.call(i);
       }), this.update(e)) : this._$EM();
     } catch (i) {
       throw t = !1, this._$EM(), i;
@@ -284,55 +284,55 @@ pt.elementStyles = [], pt.shadowRootOptions = { mode: "open" }, pt[Rt("elementPr
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const zt = globalThis, yo = (n) => n, gn = zt.trustedTypes, bo = gn ? gn.createPolicy("lit-html", { createHTML: (n) => n }) : void 0, ui = "$lit$", et = `lit$${Math.random().toFixed(9).slice(2)}$`, hi = "?" + et, ta = `<${hi}>`, dt = document, jt = () => dt.createComment(""), Ht = (n) => n === null || typeof n != "object" && typeof n != "function", Jn = Array.isArray, na = (n) => Jn(n) || typeof (n == null ? void 0 : n[Symbol.iterator]) == "function", Un = `[ 	
+const zt = globalThis, yo = (n) => n, gn = zt.trustedTypes, bo = gn ? gn.createPolicy("lit-html", { createHTML: (n) => n }) : void 0, si = "$lit$", et = `lit$${Math.random().toFixed(9).slice(2)}$`, ci = "?" + et, Qi = `<${ci}>`, dt = document, qt = () => dt.createComment(""), Ht = (n) => n === null || typeof n != "object" && typeof n != "function", Jn = Array.isArray, Gi = (n) => Jn(n) || typeof (n == null ? void 0 : n[Symbol.iterator]) == "function", Un = `[ 	
 \f\r]`, Ct = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, wo = /-->/g, ko = />/g, st = RegExp(`>|${Un}(?:([^\\s"'>=/]+)(${Un}*=${Un}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), So = /'/g, Co = /"/g, pi = /^(?:script|style|textarea|title)$/i, oa = (n) => (t, ...e) => ({ _$litType$: n, strings: t, values: e }), ve = oa(1), gt = Symbol.for("lit-noChange"), Pe = Symbol.for("lit-nothing"), xo = /* @__PURE__ */ new WeakMap(), ct = dt.createTreeWalker(dt, 129);
-function mi(n, t) {
+\f\r"'\`<>=]|("|')|))|$)`, "g"), So = /'/g, Co = /"/g, li = /^(?:script|style|textarea|title)$/i, Xi = (n) => (t, ...e) => ({ _$litType$: n, strings: t, values: e }), ve = Xi(1), gt = Symbol.for("lit-noChange"), Pe = Symbol.for("lit-nothing"), xo = /* @__PURE__ */ new WeakMap(), ct = dt.createTreeWalker(dt, 129);
+function di(n, t) {
   if (!Jn(n) || !n.hasOwnProperty("raw")) throw Error("invalid template strings array");
   return bo !== void 0 ? bo.createHTML(t) : t;
 }
-const ia = (n, t) => {
+const er = (n, t) => {
   const e = n.length - 1, o = [];
-  let i, r = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", s = Ct;
+  let i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", s = Ct;
   for (let d = 0; d < e; d++) {
     const u = n[d];
     let c, l, m = -1, v = 0;
-    for (; v < u.length && (s.lastIndex = v, l = s.exec(u), l !== null); ) v = s.lastIndex, s === Ct ? l[1] === "!--" ? s = wo : l[1] !== void 0 ? s = ko : l[2] !== void 0 ? (pi.test(l[2]) && (i = RegExp("</" + l[2], "g")), s = st) : l[3] !== void 0 && (s = st) : s === st ? l[0] === ">" ? (s = i ?? Ct, m = -1) : l[1] === void 0 ? m = -2 : (m = s.lastIndex - l[2].length, c = l[1], s = l[3] === void 0 ? st : l[3] === '"' ? Co : So) : s === Co || s === So ? s = st : s === wo || s === ko ? s = Ct : (s = st, i = void 0);
+    for (; v < u.length && (s.lastIndex = v, l = s.exec(u), l !== null); ) v = s.lastIndex, s === Ct ? l[1] === "!--" ? s = wo : l[1] !== void 0 ? s = ko : l[2] !== void 0 ? (li.test(l[2]) && (i = RegExp("</" + l[2], "g")), s = st) : l[3] !== void 0 && (s = st) : s === st ? l[0] === ">" ? (s = i ?? Ct, m = -1) : l[1] === void 0 ? m = -2 : (m = s.lastIndex - l[2].length, c = l[1], s = l[3] === void 0 ? st : l[3] === '"' ? Co : So) : s === Co || s === So ? s = st : s === wo || s === ko ? s = Ct : (s = st, i = void 0);
     const g = s === st && n[d + 1].startsWith("/>") ? " " : "";
-    r += s === Ct ? u + ta : m >= 0 ? (o.push(c), u.slice(0, m) + ui + u.slice(m) + et + g) : u + et + (m === -2 ? d : g);
+    a += s === Ct ? u + Qi : m >= 0 ? (o.push(c), u.slice(0, m) + si + u.slice(m) + et + g) : u + et + (m === -2 ? d : g);
   }
-  return [mi(n, r + (n[e] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), o];
+  return [di(n, a + (n[e] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), o];
 };
-let qn = class fi {
+let jn = class ui {
   constructor({ strings: t, _$litType$: e }, o) {
     let i;
     this.parts = [];
-    let r = 0, s = 0;
-    const d = t.length - 1, u = this.parts, [c, l] = ia(t, e);
-    if (this.el = fi.createElement(c, o), ct.currentNode = this.el.content, e === 2 || e === 3) {
+    let a = 0, s = 0;
+    const d = t.length - 1, u = this.parts, [c, l] = er(t, e);
+    if (this.el = ui.createElement(c, o), ct.currentNode = this.el.content, e === 2 || e === 3) {
       const m = this.el.content.firstChild;
       m.replaceWith(...m.childNodes);
     }
     for (; (i = ct.nextNode()) !== null && u.length < d; ) {
       if (i.nodeType === 1) {
-        if (i.hasAttributes()) for (const m of i.getAttributeNames()) if (m.endsWith(ui)) {
+        if (i.hasAttributes()) for (const m of i.getAttributeNames()) if (m.endsWith(si)) {
           const v = l[s++], g = i.getAttribute(m).split(et), k = /([.?@])?(.*)/.exec(v);
-          u.push({ type: 1, index: r, name: k[2], strings: g, ctor: k[1] === "." ? ra : k[1] === "?" ? sa : k[1] === "@" ? ca : yn }), i.removeAttribute(m);
-        } else m.startsWith(et) && (u.push({ type: 6, index: r }), i.removeAttribute(m));
-        if (pi.test(i.tagName)) {
+          u.push({ type: 1, index: a, name: k[2], strings: g, ctor: k[1] === "." ? nr : k[1] === "?" ? or : k[1] === "@" ? ir : yn }), i.removeAttribute(m);
+        } else m.startsWith(et) && (u.push({ type: 6, index: a }), i.removeAttribute(m));
+        if (li.test(i.tagName)) {
           const m = i.textContent.split(et), v = m.length - 1;
           if (v > 0) {
             i.textContent = gn ? gn.emptyScript : "";
-            for (let g = 0; g < v; g++) i.append(m[g], jt()), ct.nextNode(), u.push({ type: 2, index: ++r });
-            i.append(m[v], jt());
+            for (let g = 0; g < v; g++) i.append(m[g], qt()), ct.nextNode(), u.push({ type: 2, index: ++a });
+            i.append(m[v], qt());
           }
         }
-      } else if (i.nodeType === 8) if (i.data === hi) u.push({ type: 2, index: r });
+      } else if (i.nodeType === 8) if (i.data === ci) u.push({ type: 2, index: a });
       else {
         let m = -1;
-        for (; (m = i.data.indexOf(et, m + 1)) !== -1; ) u.push({ type: 7, index: r }), m += et.length - 1;
+        for (; (m = i.data.indexOf(et, m + 1)) !== -1; ) u.push({ type: 7, index: a }), m += et.length - 1;
       }
-      r++;
+      a++;
     }
   }
   static createElement(t, e) {
@@ -344,10 +344,10 @@ function vt(n, t, e = n, o) {
   var s, d;
   if (t === gt) return t;
   let i = o !== void 0 ? (s = e._$Co) == null ? void 0 : s[o] : e._$Cl;
-  const r = Ht(t) ? void 0 : t._$litDirective$;
-  return (i == null ? void 0 : i.constructor) !== r && ((d = i == null ? void 0 : i._$AO) == null || d.call(i, !1), r === void 0 ? i = void 0 : (i = new r(n), i._$AT(n, e, o)), o !== void 0 ? (e._$Co ?? (e._$Co = []))[o] = i : e._$Cl = i), i !== void 0 && (t = vt(n, i._$AS(n, t.values), i, o)), t;
+  const a = Ht(t) ? void 0 : t._$litDirective$;
+  return (i == null ? void 0 : i.constructor) !== a && ((d = i == null ? void 0 : i._$AO) == null || d.call(i, !1), a === void 0 ? i = void 0 : (i = new a(n), i._$AT(n, e, o)), o !== void 0 ? (e._$Co ?? (e._$Co = []))[o] = i : e._$Cl = i), i !== void 0 && (t = vt(n, i._$AS(n, t.values), i, o)), t;
 }
-let aa = class {
+let tr = class {
   constructor(t, e) {
     this._$AV = [], this._$AN = void 0, this._$AD = t, this._$AM = e;
   }
@@ -360,13 +360,13 @@ let aa = class {
   u(t) {
     const { el: { content: e }, parts: o } = this._$AD, i = ((t == null ? void 0 : t.creationScope) ?? dt).importNode(e, !0);
     ct.currentNode = i;
-    let r = ct.nextNode(), s = 0, d = 0, u = o[0];
+    let a = ct.nextNode(), s = 0, d = 0, u = o[0];
     for (; u !== void 0; ) {
       if (s === u.index) {
         let c;
-        u.type === 2 ? c = new Yn(r, r.nextSibling, this, t) : u.type === 1 ? c = new u.ctor(r, u.name, u.strings, this, t) : u.type === 6 && (c = new la(r, this, t)), this._$AV.push(c), u = o[++d];
+        u.type === 2 ? c = new Yn(a, a.nextSibling, this, t) : u.type === 1 ? c = new u.ctor(a, u.name, u.strings, this, t) : u.type === 6 && (c = new rr(a, this, t)), this._$AV.push(c), u = o[++d];
       }
-      s !== (u == null ? void 0 : u.index) && (r = ct.nextNode(), s++);
+      s !== (u == null ? void 0 : u.index) && (a = ct.nextNode(), s++);
     }
     return ct.currentNode = dt, i;
   }
@@ -374,7 +374,7 @@ let aa = class {
     let e = 0;
     for (const o of this._$AV) o !== void 0 && (o.strings !== void 0 ? (o._$AI(t, o, e), e += o.strings.length - 2) : o._$AI(t[e])), e++;
   }
-}, Yn = class gi {
+}, Yn = class hi {
   get _$AU() {
     var t;
     return ((t = this._$AM) == null ? void 0 : t._$AU) ?? this._$Cv;
@@ -394,7 +394,7 @@ let aa = class {
     return this._$AB;
   }
   _$AI(t, e = this) {
-    t = vt(this, t, e), Ht(t) ? t === Pe || t == null || t === "" ? (this._$AH !== Pe && this._$AR(), this._$AH = Pe) : t !== this._$AH && t !== gt && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : na(t) ? this.k(t) : this._(t);
+    t = vt(this, t, e), Ht(t) ? t === Pe || t == null || t === "" ? (this._$AH !== Pe && this._$AR(), this._$AH = Pe) : t !== this._$AH && t !== gt && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : Gi(t) ? this.k(t) : this._(t);
   }
   O(t) {
     return this._$AA.parentNode.insertBefore(t, this._$AB);
@@ -406,23 +406,23 @@ let aa = class {
     this._$AH !== Pe && Ht(this._$AH) ? this._$AA.nextSibling.data = t : this.T(dt.createTextNode(t)), this._$AH = t;
   }
   $(t) {
-    var r;
-    const { values: e, _$litType$: o } = t, i = typeof o == "number" ? this._$AC(t) : (o.el === void 0 && (o.el = qn.createElement(mi(o.h, o.h[0]), this.options)), o);
-    if (((r = this._$AH) == null ? void 0 : r._$AD) === i) this._$AH.p(e);
+    var a;
+    const { values: e, _$litType$: o } = t, i = typeof o == "number" ? this._$AC(t) : (o.el === void 0 && (o.el = jn.createElement(di(o.h, o.h[0]), this.options)), o);
+    if (((a = this._$AH) == null ? void 0 : a._$AD) === i) this._$AH.p(e);
     else {
-      const s = new aa(i, this), d = s.u(this.options);
+      const s = new tr(i, this), d = s.u(this.options);
       s.p(e), this.T(d), this._$AH = s;
     }
   }
   _$AC(t) {
     let e = xo.get(t.strings);
-    return e === void 0 && xo.set(t.strings, e = new qn(t)), e;
+    return e === void 0 && xo.set(t.strings, e = new jn(t)), e;
   }
   k(t) {
     Jn(this._$AH) || (this._$AH = [], this._$AR());
     const e = this._$AH;
     let o, i = 0;
-    for (const r of t) i === e.length ? e.push(o = new gi(this.O(jt()), this.O(jt()), this, this.options)) : o = e[i], o._$AI(r), i++;
+    for (const a of t) i === e.length ? e.push(o = new hi(this.O(qt()), this.O(qt()), this, this.options)) : o = e[i], o._$AI(a), i++;
     i < e.length && (this._$AR(o && o._$AB.nextSibling, i), e.length = i);
   }
   _$AR(t = this._$AA.nextSibling, e) {
@@ -443,51 +443,51 @@ let aa = class {
   get _$AU() {
     return this._$AM._$AU;
   }
-  constructor(t, e, o, i, r) {
-    this.type = 1, this._$AH = Pe, this._$AN = void 0, this.element = t, this.name = e, this._$AM = i, this.options = r, o.length > 2 || o[0] !== "" || o[1] !== "" ? (this._$AH = Array(o.length - 1).fill(new String()), this.strings = o) : this._$AH = Pe;
+  constructor(t, e, o, i, a) {
+    this.type = 1, this._$AH = Pe, this._$AN = void 0, this.element = t, this.name = e, this._$AM = i, this.options = a, o.length > 2 || o[0] !== "" || o[1] !== "" ? (this._$AH = Array(o.length - 1).fill(new String()), this.strings = o) : this._$AH = Pe;
   }
   _$AI(t, e = this, o, i) {
-    const r = this.strings;
+    const a = this.strings;
     let s = !1;
-    if (r === void 0) t = vt(this, t, e, 0), s = !Ht(t) || t !== this._$AH && t !== gt, s && (this._$AH = t);
+    if (a === void 0) t = vt(this, t, e, 0), s = !Ht(t) || t !== this._$AH && t !== gt, s && (this._$AH = t);
     else {
       const d = t;
       let u, c;
-      for (t = r[0], u = 0; u < r.length - 1; u++) c = vt(this, d[o + u], e, u), c === gt && (c = this._$AH[u]), s || (s = !Ht(c) || c !== this._$AH[u]), c === Pe ? t = Pe : t !== Pe && (t += (c ?? "") + r[u + 1]), this._$AH[u] = c;
+      for (t = a[0], u = 0; u < a.length - 1; u++) c = vt(this, d[o + u], e, u), c === gt && (c = this._$AH[u]), s || (s = !Ht(c) || c !== this._$AH[u]), c === Pe ? t = Pe : t !== Pe && (t += (c ?? "") + a[u + 1]), this._$AH[u] = c;
     }
     s && !i && this.j(t);
   }
   j(t) {
     t === Pe ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
   }
-}, ra = class extends yn {
+}, nr = class extends yn {
   constructor() {
     super(...arguments), this.type = 3;
   }
   j(t) {
     this.element[this.name] = t === Pe ? void 0 : t;
   }
-}, sa = class extends yn {
+}, or = class extends yn {
   constructor() {
     super(...arguments), this.type = 4;
   }
   j(t) {
     this.element.toggleAttribute(this.name, !!t && t !== Pe);
   }
-}, ca = class extends yn {
-  constructor(t, e, o, i, r) {
-    super(t, e, o, i, r), this.type = 5;
+}, ir = class extends yn {
+  constructor(t, e, o, i, a) {
+    super(t, e, o, i, a), this.type = 5;
   }
   _$AI(t, e = this) {
     if ((t = vt(this, t, e, 0) ?? Pe) === gt) return;
-    const o = this._$AH, i = t === Pe && o !== Pe || t.capture !== o.capture || t.once !== o.once || t.passive !== o.passive, r = t !== Pe && (o === Pe || i);
-    i && this.element.removeEventListener(this.name, this, o), r && this.element.addEventListener(this.name, this, t), this._$AH = t;
+    const o = this._$AH, i = t === Pe && o !== Pe || t.capture !== o.capture || t.once !== o.once || t.passive !== o.passive, a = t !== Pe && (o === Pe || i);
+    i && this.element.removeEventListener(this.name, this, o), a && this.element.addEventListener(this.name, this, t), this._$AH = t;
   }
   handleEvent(t) {
     var e;
     typeof this._$AH == "function" ? this._$AH.call(((e = this.options) == null ? void 0 : e.host) ?? this.element, t) : this._$AH.handleEvent(t);
   }
-}, la = class {
+}, rr = class {
   constructor(t, e, o) {
     this.element = t, this.type = 6, this._$AN = void 0, this._$AM = e, this.options = o;
   }
@@ -499,13 +499,13 @@ let aa = class {
   }
 };
 const Dn = zt.litHtmlPolyfillSupport;
-Dn == null || Dn(qn, Yn), (zt.litHtmlVersions ?? (zt.litHtmlVersions = [])).push("3.3.2");
-const da = (n, t, e) => {
+Dn == null || Dn(jn, Yn), (zt.litHtmlVersions ?? (zt.litHtmlVersions = [])).push("3.3.2");
+const ar = (n, t, e) => {
   const o = (e == null ? void 0 : e.renderBefore) ?? t;
   let i = o._$litPart$;
   if (i === void 0) {
-    const r = (e == null ? void 0 : e.renderBefore) ?? null;
-    o._$litPart$ = i = new Yn(t.insertBefore(jt(), r), r, void 0, e ?? {});
+    const a = (e == null ? void 0 : e.renderBefore) ?? null;
+    o._$litPart$ = i = new Yn(t.insertBefore(qt(), a), a, void 0, e ?? {});
   }
   return i._$AI(n), i;
 };
@@ -515,7 +515,7 @@ const da = (n, t, e) => {
  * SPDX-License-Identifier: BSD-3-Clause
  */
 const lt = globalThis;
-let qt = class extends pt {
+let jt = class extends pt {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -526,7 +526,7 @@ let qt = class extends pt {
   }
   update(t) {
     const e = this.render();
-    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(t), this._$Do = da(e, this.renderRoot, this.renderOptions);
+    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(t), this._$Do = ar(e, this.renderRoot, this.renderOptions);
   }
   connectedCallback() {
     var t;
@@ -540,17 +540,17 @@ let qt = class extends pt {
     return gt;
   }
 };
-var li;
-qt._$litElement$ = !0, qt.finalized = !0, (li = lt.litElementHydrateSupport) == null || li.call(lt, { LitElement: qt });
+var ri;
+jt._$litElement$ = !0, jt.finalized = !0, (ri = lt.litElementHydrateSupport) == null || ri.call(lt, { LitElement: jt });
 const $n = lt.litElementPolyfillSupport;
-$n == null || $n({ LitElement: qt });
+$n == null || $n({ LitElement: jt });
 (lt.litElementVersions ?? (lt.litElementVersions = [])).push("4.2.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const ua = (n) => (t, e) => {
+const sr = (n) => (t, e) => {
   e !== void 0 ? e.addInitializer(() => {
     customElements.define(n, t);
   }) : customElements.define(n, t);
@@ -560,10 +560,10 @@ const ua = (n) => (t, e) => {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const ha = { attribute: !0, type: String, converter: fn, reflect: !1, hasChanged: Zn }, pa = (n = ha, t, e) => {
+const cr = { attribute: !0, type: String, converter: fn, reflect: !1, hasChanged: Zn }, lr = (n = cr, t, e) => {
   const { kind: o, metadata: i } = e;
-  let r = globalThis.litPropertyMetadata.get(i);
-  if (r === void 0 && globalThis.litPropertyMetadata.set(i, r = /* @__PURE__ */ new Map()), o === "setter" && ((n = Object.create(n)).wrapped = !0), r.set(e.name, n), o === "accessor") {
+  let a = globalThis.litPropertyMetadata.get(i);
+  if (a === void 0 && globalThis.litPropertyMetadata.set(i, a = /* @__PURE__ */ new Map()), o === "setter" && ((n = Object.create(n)).wrapped = !0), a.set(e.name, n), o === "accessor") {
     const { name: s } = e;
     return { set(d) {
       const u = t.get.call(this);
@@ -581,10 +581,10 @@ const ha = { attribute: !0, type: String, converter: fn, reflect: !1, hasChanged
   }
   throw Error("Unsupported decorator location: " + o);
 };
-function xe(n) {
-  return (t, e) => typeof e == "object" ? pa(n, t, e) : ((o, i, r) => {
-    const s = i.hasOwnProperty(r);
-    return i.constructor.createProperty(r, o), s ? Object.getOwnPropertyDescriptor(i, r) : void 0;
+function we(n) {
+  return (t, e) => typeof e == "object" ? lr(n, t, e) : ((o, i, a) => {
+    const s = i.hasOwnProperty(a);
+    return i.constructor.createProperty(a, o), s ? Object.getOwnPropertyDescriptor(i, a) : void 0;
   })(n, t, e);
 }
 /**
@@ -592,16 +592,16 @@ function xe(n) {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-function je(n) {
-  return xe({ ...n, state: !0, attribute: !1 });
+function qe(n) {
+  return we({ ...n, state: !0, attribute: !1 });
 }
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const ma = (n) => (...t) => ({ _$litDirective$: n, values: t });
-let fa = class {
+const dr = (n) => (...t) => ({ _$litDirective$: n, values: t });
+let ur = class {
   constructor(t) {
   }
   get _$AU() {
@@ -622,13 +622,13 @@ let fa = class {
  * Copyright 2020 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const ga = {}, va = (n, t = ga) => n._$AH = t;
+const hr = {}, pr = (n, t = hr) => n._$AH = t;
 /**
  * @license
  * Copyright 2021 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const _a = ma(class extends fa {
+const mr = dr(class extends ur {
   constructor() {
     super(...arguments), this.key = Pe;
   }
@@ -636,57 +636,57 @@ const _a = ma(class extends fa {
     return this.key = n, t;
   }
   update(n, [t, e]) {
-    return t !== this.key && (va(n), this.key = t), e;
+    return t !== this.key && (pr(n), this.key = t), e;
   }
 });
 /*! For license information please see elements.js.LICENSE.txt */
-var ya = { 7(n, t, e) {
-  (function(o, i, r) {
+var fr = { 7(n, t, e) {
+  (function(o, i, a) {
     function s(w, E) {
       return [w, !w || w.endsWith("/") ? "" : "/", E, ".json"].join("");
     }
     function d(w, E) {
-      let O = w;
+      let I = w;
       return E && Object.keys(E).forEach((M) => {
         const z = E[M], F = new RegExp(`{${M}}`, "gm");
-        O = O.replace(F, z.toString());
-      }), O;
+        I = I.replace(F, z.toString());
+      }), I;
     }
-    function u(w, E, O) {
+    function u(w, E, I) {
       let M = w[E];
-      if (!M) return O;
-      const z = O.split(".");
+      if (!M) return I;
+      const z = I.split(".");
       let F = "";
       do {
         F += z.shift();
         const V = M[F];
-        V === void 0 || typeof V != "object" && z.length ? z.length ? F += "." : M = O : (M = V, F = "");
+        V === void 0 || typeof V != "object" && z.length ? z.length ? F += "." : M = I : (M = V, F = "");
       } while (z.length);
       return M;
     }
-    var c = Object.defineProperty, l = Object.getOwnPropertySymbols, m = Object.prototype.hasOwnProperty, v = Object.prototype.propertyIsEnumerable, g = (w, E, O) => E in w ? c(w, E, { enumerable: !0, configurable: !0, writable: !0, value: O }) : w[E] = O, k = (w, E, O) => new Promise((M, z) => {
+    var c = Object.defineProperty, l = Object.getOwnPropertySymbols, m = Object.prototype.hasOwnProperty, v = Object.prototype.propertyIsEnumerable, g = (w, E, I) => E in w ? c(w, E, { enumerable: !0, configurable: !0, writable: !0, value: I }) : w[E] = I, k = (w, E, I) => new Promise((M, z) => {
       var F = (N) => {
         try {
-          X(O.next(N));
+          ee(I.next(N));
         } catch (fe) {
           z(fe);
         }
       }, V = (N) => {
         try {
-          X(O.throw(N));
+          ee(I.throw(N));
         } catch (fe) {
           z(fe);
         }
-      }, X = (N) => N.done ? M(N.value) : Promise.resolve(N.value).then(F, V);
-      X((O = O.apply(w, E)).next());
+      }, ee = (N) => N.done ? M(N.value) : Promise.resolve(N.value).then(F, V);
+      ee((I = I.apply(w, E)).next());
     });
     let C = {};
     const x = { root: "", lang: "en", fallbackLang: "en" };
     function D(w, E) {
       w = Object.assign({}, x, w), C = E || C;
-      const [O, M] = r.useState(w.lang), [z, F] = r.useState(C), [V, X] = r.useState(!1), N = r.useCallback((_e) => k(null, null, function* () {
+      const [I, M] = a.useState(w.lang), [z, F] = a.useState(C), [V, ee] = a.useState(!1), N = a.useCallback((_e) => k(null, null, function* () {
         if (!z[_e]) {
-          X(!1);
+          ee(!1);
           try {
             const ue = s(w.root, _e), le = yield fetch(ue);
             C[_e] = yield le.json();
@@ -694,39 +694,39 @@ var ya = { 7(n, t, e) {
             console.error(`Failed to load language data for ${_e}:`, ue);
           } finally {
             F(((ue, le) => {
-              for (var re in le || (le = {})) m.call(le, re) && g(ue, re, le[re]);
-              if (l) for (var re of l(le)) v.call(le, re) && g(ue, re, le[re]);
+              for (var ae in le || (le = {})) m.call(le, ae) && g(ue, ae, le[ae]);
+              if (l) for (var ae of l(le)) v.call(le, ae) && g(ue, ae, le[ae]);
               return ue;
-            })({}, C)), X(!0);
+            })({}, C)), ee(!0);
           }
         }
       }), [z, w.root]);
-      r.useEffect(() => {
+      a.useEffect(() => {
         k(null, null, function* () {
-          yield N(w.fallbackLang), yield N(O);
+          yield N(w.fallbackLang), yield N(I);
         });
-      }, [O, N, w.fallbackLang]);
-      const fe = r.useMemo(() => (_e, ue) => {
-        if (!Object.prototype.hasOwnProperty.call(z, O)) return _e;
-        let le = u(z, O, _e);
-        return le === _e && O !== w.fallbackLang && (le = u(z, w.fallbackLang, _e)), d(le, ue);
-      }, [z, O, w.fallbackLang]);
-      return { lang: O, setLang: M, t: fe, isReady: V };
+      }, [I, N, w.fallbackLang]);
+      const fe = a.useMemo(() => (_e, ue) => {
+        if (!Object.prototype.hasOwnProperty.call(z, I)) return _e;
+        let le = u(z, I, _e);
+        return le === _e && I !== w.fallbackLang && (le = u(z, w.fallbackLang, _e)), d(le, ue);
+      }, [z, I, w.fallbackLang]);
+      return { lang: I, setLang: M, t: fe, isReady: V };
     }
     const K = i.createContext(null);
     o.TranslateContext = K, o.TranslateProvider = (w) => {
-      const { t: E, setLang: O, lang: M, isReady: z } = D({ root: w.root || "assets", lang: w.lang || "en", fallbackLang: w.fallbackLang || "en" }, w.translations);
-      return i.h(K.Provider, { value: { t: E, setLang: O, lang: M, isReady: z } }, w.children);
+      const { t: E, setLang: I, lang: M, isReady: z } = D({ root: w.root || "assets", lang: w.lang || "en", fallbackLang: w.fallbackLang || "en" }, w.translations);
+      return i.h(K.Provider, { value: { t: E, setLang: I, lang: M, isReady: z } }, w.children);
     }, o.format = d, o.getResourceUrl = s, o.getValue = u, Object.defineProperty(o, "__esModule", { value: !0 });
   })(t, e(616), e(78));
 }, 616(n, t, e) {
-  e.r(t), e.d(t, { Component: () => X, Fragment: () => V, cloneElement: () => Re, createContext: () => On, createElement: () => M, createRef: () => F, h: () => M, hydrate: () => wt, isValidElement: () => s, options: () => i, render: () => at, toChildArray: () => Ne });
-  var o, i, r, s, d, u, c, l, m, v, g, k, C, x = {}, D = [], K = /acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera/i, w = Array.isArray;
+  e.r(t), e.d(t, { Component: () => ee, Fragment: () => V, cloneElement: () => Re, createContext: () => In, createElement: () => M, createRef: () => F, h: () => M, hydrate: () => wt, isValidElement: () => s, options: () => i, render: () => rt, toChildArray: () => Ne });
+  var o, i, a, s, d, u, c, l, m, v, g, k, C, x = {}, D = [], K = /acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera/i, w = Array.isArray;
   function E(p, h) {
     for (var _ in h) p[_] = h[_];
     return p;
   }
-  function O(p) {
+  function I(p) {
     p && p.parentNode && p.parentNode.removeChild(p);
   }
   function M(p, h, _) {
@@ -736,7 +736,7 @@ var ya = { 7(n, t, e) {
     return z(p, L, P, T, null);
   }
   function z(p, h, _, P, T) {
-    var y = { type: p, props: h, key: _, ref: P, __k: null, __: null, __b: 0, __e: null, __c: null, constructor: void 0, __v: T ?? ++r, __i: -1, __u: 0 };
+    var y = { type: p, props: h, key: _, ref: P, __k: null, __: null, __b: 0, __e: null, __c: null, constructor: void 0, __v: T ?? ++a, __i: -1, __u: 0 };
     return T == null && i.vnode != null && i.vnode(y), y;
   }
   function F() {
@@ -745,7 +745,7 @@ var ya = { 7(n, t, e) {
   function V(p) {
     return p.children;
   }
-  function X(p, h) {
+  function ee(p, h) {
     this.props = p, this.context = h;
   }
   function N(p, h) {
@@ -767,18 +767,18 @@ var ya = { 7(n, t, e) {
     (!p.__d && (p.__d = !0) && d.push(p) && !ue.__r++ || u != i.debounceRendering) && ((u = i.debounceRendering) || c)(ue);
   }
   function ue() {
-    for (var p, h, _, P, T, y, L, H = 1; d.length; ) d.length > H && d.sort(l), p = d.shift(), H = d.length, p.__d && (_ = void 0, P = void 0, T = (P = (h = p).__v).__e, y = [], L = [], h.__P && ((_ = E({}, P)).__v = P.__v + 1, i.vnode && i.vnode(_), $(h.__P, _, P, h.__n, h.__P.namespaceURI, 32 & P.__u ? [T] : null, y, T ?? N(P), !!(32 & P.__u), L), _.__v = P.__v, _.__.__k[_.__i] = _, j(y, _, L), P.__e = P.__ = null, _.__e != T && fe(_)));
+    for (var p, h, _, P, T, y, L, H = 1; d.length; ) d.length > H && d.sort(l), p = d.shift(), H = d.length, p.__d && (_ = void 0, P = void 0, T = (P = (h = p).__v).__e, y = [], L = [], h.__P && ((_ = E({}, P)).__v = P.__v + 1, i.vnode && i.vnode(_), $(h.__P, _, P, h.__n, h.__P.namespaceURI, 32 & P.__u ? [T] : null, y, T ?? N(P), !!(32 & P.__u), L), _.__v = P.__v, _.__.__k[_.__i] = _, q(y, _, L), P.__e = P.__ = null, _.__e != T && fe(_)));
     ue.__r = 0;
   }
-  function le(p, h, _, P, T, y, L, H, he, R, ie) {
-    var S, be, B, Ie, He, Ue, ge, pe = P && P.__k || D, Xe = h.length;
-    for (he = re(_, h, pe, he, Xe), S = 0; S < Xe; S++) (B = _.__k[S]) != null && (be = B.__i == -1 ? x : pe[B.__i] || x, B.__i = S, Ue = $(p, B, be, T, y, L, H, he, R, ie), Ie = B.__e, B.ref && be.ref != B.ref && (be.ref && se(be.ref, null, B), ie.push(B.ref, B.__c || Ie, B)), He == null && Ie != null && (He = Ie), (ge = !!(4 & B.__u)) || be.__k === B.__k ? he = ye(B, he, p, ge) : typeof B.type == "function" && Ue !== void 0 ? he = Ue : Ie && (he = Ie.nextSibling), B.__u &= -7);
+  function le(p, h, _, P, T, y, L, H, he, R, re) {
+    var S, be, B, Oe, He, Ue, ge, pe = P && P.__k || D, Xe = h.length;
+    for (he = ae(_, h, pe, he, Xe), S = 0; S < Xe; S++) (B = _.__k[S]) != null && (be = B.__i == -1 ? x : pe[B.__i] || x, B.__i = S, Ue = $(p, B, be, T, y, L, H, he, R, re), Oe = B.__e, B.ref && be.ref != B.ref && (be.ref && se(be.ref, null, B), re.push(B.ref, B.__c || Oe, B)), He == null && Oe != null && (He = Oe), (ge = !!(4 & B.__u)) || be.__k === B.__k ? he = ye(B, he, p, ge) : typeof B.type == "function" && Ue !== void 0 ? he = Ue : Oe && (he = Oe.nextSibling), B.__u &= -7);
     return _.__e = He, he;
   }
-  function re(p, h, _, P, T) {
-    var y, L, H, he, R, ie = _.length, S = ie, be = 0;
-    for (p.__k = new Array(T), y = 0; y < T; y++) (L = h[y]) != null && typeof L != "boolean" && typeof L != "function" ? (typeof L == "string" || typeof L == "number" || typeof L == "bigint" || L.constructor == String ? L = p.__k[y] = z(null, L, null, null, null) : w(L) ? L = p.__k[y] = z(V, { children: L }, null, null, null) : L.constructor === void 0 && L.__b > 0 ? L = p.__k[y] = z(L.type, L.props, L.key, L.ref ? L.ref : null, L.__v) : p.__k[y] = L, he = y + be, L.__ = p, L.__b = p.__b + 1, H = null, (R = L.__i = ot(L, _, he, S)) != -1 && (S--, (H = _[R]) && (H.__u |= 2)), H == null || H.__v == null ? (R == -1 && (T > ie ? be-- : T < ie && be++), typeof L.type != "function" && (L.__u |= 4)) : R != he && (R == he - 1 ? be-- : R == he + 1 ? be++ : (R > he ? be-- : be++, L.__u |= 4))) : p.__k[y] = null;
-    if (S) for (y = 0; y < ie; y++) (H = _[y]) != null && !(2 & H.__u) && (H.__e == P && (P = N(H)), Oe(H, H));
+  function ae(p, h, _, P, T) {
+    var y, L, H, he, R, re = _.length, S = re, be = 0;
+    for (p.__k = new Array(T), y = 0; y < T; y++) (L = h[y]) != null && typeof L != "boolean" && typeof L != "function" ? (typeof L == "string" || typeof L == "number" || typeof L == "bigint" || L.constructor == String ? L = p.__k[y] = z(null, L, null, null, null) : w(L) ? L = p.__k[y] = z(V, { children: L }, null, null, null) : L.constructor === void 0 && L.__b > 0 ? L = p.__k[y] = z(L.type, L.props, L.key, L.ref ? L.ref : null, L.__v) : p.__k[y] = L, he = y + be, L.__ = p, L.__b = p.__b + 1, H = null, (R = L.__i = ot(L, _, he, S)) != -1 && (S--, (H = _[R]) && (H.__u |= 2)), H == null || H.__v == null ? (R == -1 && (T > re ? be-- : T < re && be++), typeof L.type != "function" && (L.__u |= 4)) : R != he && (R == he - 1 ? be-- : R == he + 1 ? be++ : (R > he ? be-- : be++, L.__u |= 4))) : p.__k[y] = null;
+    if (S) for (y = 0; y < re; y++) (H = _[y]) != null && !(2 & H.__u) && (H.__e == P && (P = N(H)), Ie(H, H));
     return P;
   }
   function ye(p, h, _, P) {
@@ -799,9 +799,9 @@ var ya = { 7(n, t, e) {
     }) : h.push(p)), h;
   }
   function ot(p, h, _, P) {
-    var T, y, L, H = p.key, he = p.type, R = h[_], ie = R != null && !(2 & R.__u);
-    if (R === null && H == null || ie && H == R.key && he == R.type) return _;
-    if (P > (ie ? 1 : 0)) {
+    var T, y, L, H = p.key, he = p.type, R = h[_], re = R != null && !(2 & R.__u);
+    if (R === null && H == null || re && H == R.key && he == R.type) return _;
+    if (P > (re ? 1 : 0)) {
       for (T = _ - 1, y = _ + 1; T >= 0 || y < h.length; ) if ((R = h[L = T >= 0 ? T-- : y++]) != null && !(2 & R.__u) && H == R.key && he == R.type) return L;
     }
     return -1;
@@ -827,7 +827,7 @@ var ya = { 7(n, t, e) {
       typeof _ == "function" || (_ == null || _ === !1 && h[4] != "-" ? p.removeAttribute(h) : p.setAttribute(h, h == "popover" && _ == 1 ? "" : _));
     }
   }
-  function I(p) {
+  function O(p) {
     return function(h) {
       if (this.l) {
         var _ = this.l[h.type + p];
@@ -838,48 +838,48 @@ var ya = { 7(n, t, e) {
     };
   }
   function $(p, h, _, P, T, y, L, H, he, R) {
-    var ie, S, be, B, Ie, He, Ue, ge, pe, Xe, rt, Zt, kt, mo, Jt, St, In, Ve = h.type;
+    var re, S, be, B, Oe, He, Ue, ge, pe, Xe, at, Zt, kt, mo, Jt, St, On, Ve = h.type;
     if (h.constructor !== void 0) return null;
-    128 & _.__u && (he = !!(32 & _.__u), y = [H = h.__e = _.__e]), (ie = i.__b) && ie(h);
+    128 & _.__u && (he = !!(32 & _.__u), y = [H = h.__e = _.__e]), (re = i.__b) && re(h);
     e: if (typeof Ve == "function") try {
-      if (ge = h.props, pe = "prototype" in Ve && Ve.prototype.render, Xe = (ie = Ve.contextType) && P[ie.__c], rt = ie ? Xe ? Xe.props.value : ie.__ : P, _.__c ? Ue = (S = h.__c = _.__c).__ = S.__E : (pe ? h.__c = S = new Ve(ge, rt) : (h.__c = S = new X(ge, rt), S.constructor = Ve, S.render = We), Xe && Xe.sub(S), S.state || (S.state = {}), S.__n = P, be = S.__d = !0, S.__h = [], S._sb = []), pe && S.__s == null && (S.__s = S.state), pe && Ve.getDerivedStateFromProps != null && (S.__s == S.state && (S.__s = E({}, S.__s)), E(S.__s, Ve.getDerivedStateFromProps(ge, S.__s))), B = S.props, Ie = S.state, S.__v = h, be) pe && Ve.getDerivedStateFromProps == null && S.componentWillMount != null && S.componentWillMount(), pe && S.componentDidMount != null && S.__h.push(S.componentDidMount);
+      if (ge = h.props, pe = "prototype" in Ve && Ve.prototype.render, Xe = (re = Ve.contextType) && P[re.__c], at = re ? Xe ? Xe.props.value : re.__ : P, _.__c ? Ue = (S = h.__c = _.__c).__ = S.__E : (pe ? h.__c = S = new Ve(ge, at) : (h.__c = S = new ee(ge, at), S.constructor = Ve, S.render = We), Xe && Xe.sub(S), S.state || (S.state = {}), S.__n = P, be = S.__d = !0, S.__h = [], S._sb = []), pe && S.__s == null && (S.__s = S.state), pe && Ve.getDerivedStateFromProps != null && (S.__s == S.state && (S.__s = E({}, S.__s)), E(S.__s, Ve.getDerivedStateFromProps(ge, S.__s))), B = S.props, Oe = S.state, S.__v = h, be) pe && Ve.getDerivedStateFromProps == null && S.componentWillMount != null && S.componentWillMount(), pe && S.componentDidMount != null && S.__h.push(S.componentDidMount);
       else {
-        if (pe && Ve.getDerivedStateFromProps == null && ge !== B && S.componentWillReceiveProps != null && S.componentWillReceiveProps(ge, rt), h.__v == _.__v || !S.__e && S.shouldComponentUpdate != null && S.shouldComponentUpdate(ge, S.__s, rt) === !1) {
+        if (pe && Ve.getDerivedStateFromProps == null && ge !== B && S.componentWillReceiveProps != null && S.componentWillReceiveProps(ge, at), h.__v == _.__v || !S.__e && S.shouldComponentUpdate != null && S.shouldComponentUpdate(ge, S.__s, at) === !1) {
           for (h.__v != _.__v && (S.props = ge, S.state = S.__s, S.__d = !1), h.__e = _.__e, h.__k = _.__k, h.__k.some(function(ht) {
             ht && (ht.__ = h);
           }), Zt = 0; Zt < S._sb.length; Zt++) S.__h.push(S._sb[Zt]);
           S._sb = [], S.__h.length && L.push(S);
           break e;
         }
-        S.componentWillUpdate != null && S.componentWillUpdate(ge, S.__s, rt), pe && S.componentDidUpdate != null && S.__h.push(function() {
-          S.componentDidUpdate(B, Ie, He);
+        S.componentWillUpdate != null && S.componentWillUpdate(ge, S.__s, at), pe && S.componentDidUpdate != null && S.__h.push(function() {
+          S.componentDidUpdate(B, Oe, He);
         });
       }
-      if (S.context = rt, S.props = ge, S.__P = p, S.__e = !1, kt = i.__r, mo = 0, pe) {
-        for (S.state = S.__s, S.__d = !1, kt && kt(h), ie = S.render(S.props, S.state, S.context), Jt = 0; Jt < S._sb.length; Jt++) S.__h.push(S._sb[Jt]);
+      if (S.context = at, S.props = ge, S.__P = p, S.__e = !1, kt = i.__r, mo = 0, pe) {
+        for (S.state = S.__s, S.__d = !1, kt && kt(h), re = S.render(S.props, S.state, S.context), Jt = 0; Jt < S._sb.length; Jt++) S.__h.push(S._sb[Jt]);
         S._sb = [];
       } else do
-        S.__d = !1, kt && kt(h), ie = S.render(S.props, S.state, S.context), S.state = S.__s;
+        S.__d = !1, kt && kt(h), re = S.render(S.props, S.state, S.context), S.state = S.__s;
       while (S.__d && ++mo < 25);
-      S.state = S.__s, S.getChildContext != null && (P = E(E({}, P), S.getChildContext())), pe && !be && S.getSnapshotBeforeUpdate != null && (He = S.getSnapshotBeforeUpdate(B, Ie)), St = ie, ie != null && ie.type === V && ie.key == null && (St = q(ie.props.children)), H = le(p, w(St) ? St : [St], h, _, P, T, y, L, H, he, R), S.base = h.__e, h.__u &= -161, S.__h.length && L.push(S), Ue && (S.__E = S.__ = null);
+      S.state = S.__s, S.getChildContext != null && (P = E(E({}, P), S.getChildContext())), pe && !be && S.getSnapshotBeforeUpdate != null && (He = S.getSnapshotBeforeUpdate(B, Oe)), St = re, re != null && re.type === V && re.key == null && (St = j(re.props.children)), H = le(p, w(St) ? St : [St], h, _, P, T, y, L, H, he, R), S.base = h.__e, h.__u &= -161, S.__h.length && L.push(S), Ue && (S.__E = S.__ = null);
     } catch (ht) {
       if (h.__v = null, he || y != null) if (ht.then) {
         for (h.__u |= he ? 160 : 128; H && H.nodeType == 8 && H.nextSibling; ) H = H.nextSibling;
         y[y.indexOf(H)] = null, h.__e = H;
       } else {
-        for (In = y.length; In--; ) O(y[In]);
+        for (On = y.length; On--; ) I(y[On]);
         Z(h);
       }
       else h.__e = _.__e, h.__k = _.__k, ht.then || Z(h);
       i.__e(ht, h, _);
     }
     else y == null && h.__v == _.__v ? (h.__k = _.__k, h.__e = _.__e) : H = h.__e = Ae(_.__e, h, _, P, T, y, L, he, R);
-    return (ie = i.diffed) && ie(h), 128 & h.__u ? void 0 : H;
+    return (re = i.diffed) && re(h), 128 & h.__u ? void 0 : H;
   }
   function Z(p) {
     p && p.__c && (p.__c.__e = !0), p && p.__k && p.__k.forEach(Z);
   }
-  function j(p, h, _) {
+  function q(p, h, _) {
     for (var P = 0; P < _.length; P++) se(_[P], _[++P], _[++P]);
     i.__c && i.__c(h, p), p.some(function(T) {
       try {
@@ -891,11 +891,11 @@ var ya = { 7(n, t, e) {
       }
     });
   }
-  function q(p) {
-    return typeof p != "object" || p == null || p.__b && p.__b > 0 ? p : w(p) ? p.map(q) : E({}, p);
+  function j(p) {
+    return typeof p != "object" || p == null || p.__b && p.__b > 0 ? p : w(p) ? p.map(j) : E({}, p);
   }
   function Ae(p, h, _, P, T, y, L, H, he) {
-    var R, ie, S, be, B, Ie, He, Ue = _.props || x, ge = h.props, pe = h.type;
+    var R, re, S, be, B, Oe, He, Ue = _.props || x, ge = h.props, pe = h.type;
     if (pe == "svg" ? T = "http://www.w3.org/2000/svg" : pe == "math" ? T = "http://www.w3.org/1998/Math/MathML" : T || (T = "http://www.w3.org/1999/xhtml"), y != null) {
       for (R = 0; R < y.length; R++) if ((B = y[R]) && "setAttribute" in B == !!pe && (pe ? B.localName == pe : B.nodeType == 3)) {
         p = B, y[R] = null;
@@ -916,10 +916,10 @@ var ya = { 7(n, t, e) {
           A(p, R, null, B, T);
         }
       }
-      for (R in ge) B = ge[R], R == "children" ? be = B : R == "dangerouslySetInnerHTML" ? ie = B : R == "value" ? Ie = B : R == "checked" ? He = B : H && typeof B != "function" || Ue[R] === B || A(p, R, B, Ue[R], T);
-      if (ie) H || S && (ie.__html == S.__html || ie.__html == p.innerHTML) || (p.innerHTML = ie.__html), h.__k = [];
-      else if (S && (p.innerHTML = ""), le(h.type == "template" ? p.content : p, w(be) ? be : [be], h, _, P, pe == "foreignObject" ? "http://www.w3.org/1999/xhtml" : T, y, L, y ? y[0] : _.__k && N(_, 0), H, he), y != null) for (R = y.length; R--; ) O(y[R]);
-      H || (R = "value", pe == "progress" && Ie == null ? p.removeAttribute("value") : Ie != null && (Ie !== p[R] || pe == "progress" && !Ie || pe == "option" && Ie != Ue[R]) && A(p, R, Ie, Ue[R], T), R = "checked", He != null && He != p[R] && A(p, R, He, Ue[R], T));
+      for (R in ge) B = ge[R], R == "children" ? be = B : R == "dangerouslySetInnerHTML" ? re = B : R == "value" ? Oe = B : R == "checked" ? He = B : H && typeof B != "function" || Ue[R] === B || A(p, R, B, Ue[R], T);
+      if (re) H || S && (re.__html == S.__html || re.__html == p.innerHTML) || (p.innerHTML = re.__html), h.__k = [];
+      else if (S && (p.innerHTML = ""), le(h.type == "template" ? p.content : p, w(be) ? be : [be], h, _, P, pe == "foreignObject" ? "http://www.w3.org/1999/xhtml" : T, y, L, y ? y[0] : _.__k && N(_, 0), H, he), y != null) for (R = y.length; R--; ) I(y[R]);
+      H || (R = "value", pe == "progress" && Oe == null ? p.removeAttribute("value") : Oe != null && (Oe !== p[R] || pe == "progress" && !Oe || pe == "option" && Oe != Ue[R]) && A(p, R, Oe, Ue[R], T), R = "checked", He != null && He != p[R] && A(p, R, He, Ue[R], T));
     }
     return p;
   }
@@ -933,7 +933,7 @@ var ya = { 7(n, t, e) {
       i.__e(T, _);
     }
   }
-  function Oe(p, h, _) {
+  function Ie(p, h, _) {
     var P, T;
     if (i.unmount && i.unmount(p), (P = p.ref) && (P.current && P.current != p.__e || se(P, null, h)), (P = p.__c) != null) {
       if (P.componentWillUnmount) try {
@@ -943,25 +943,25 @@ var ya = { 7(n, t, e) {
       }
       P.base = P.__P = null;
     }
-    if (P = p.__k) for (T = 0; T < P.length; T++) P[T] && Oe(P[T], h, _ || typeof p.type != "function");
-    _ || O(p.__e), p.__c = p.__ = p.__e = void 0;
+    if (P = p.__k) for (T = 0; T < P.length; T++) P[T] && Ie(P[T], h, _ || typeof p.type != "function");
+    _ || I(p.__e), p.__c = p.__ = p.__e = void 0;
   }
   function We(p, h, _) {
     return this.constructor(p, _);
   }
-  function at(p, h, _) {
+  function rt(p, h, _) {
     var P, T, y, L;
-    h == document && (h = document.documentElement), i.__ && i.__(p, h), T = (P = typeof _ == "function") ? null : _ && _.__k || h.__k, y = [], L = [], $(h, p = (!P && _ || h).__k = M(V, null, [p]), T || x, x, h.namespaceURI, !P && _ ? [_] : T ? null : h.firstChild ? o.call(h.childNodes) : null, y, !P && _ ? _ : T ? T.__e : h.firstChild, P, L), j(y, p, L);
+    h == document && (h = document.documentElement), i.__ && i.__(p, h), T = (P = typeof _ == "function") ? null : _ && _.__k || h.__k, y = [], L = [], $(h, p = (!P && _ || h).__k = M(V, null, [p]), T || x, x, h.namespaceURI, !P && _ ? [_] : T ? null : h.firstChild ? o.call(h.childNodes) : null, y, !P && _ ? _ : T ? T.__e : h.firstChild, P, L), q(y, p, L);
   }
   function wt(p, h) {
-    at(p, h, wt);
+    rt(p, h, wt);
   }
   function Re(p, h, _) {
     var P, T, y, L, H = E({}, p.props);
     for (y in p.type && p.type.defaultProps && (L = p.type.defaultProps), h) y == "key" ? P = h[y] : y == "ref" ? T = h[y] : H[y] = h[y] === void 0 && L != null ? L[y] : h[y];
     return arguments.length > 2 && (H.children = arguments.length > 3 ? o.call(arguments, 2) : _), z(p.type, H, P || p.key, T || p.ref, null);
   }
-  function On(p) {
+  function In(p) {
     function h(_) {
       var P, T;
       return this.getChildContext || (P = /* @__PURE__ */ new Set(), (T = {})[h.__c] = this, this.getChildContext = function() {
@@ -991,107 +991,107 @@ var ya = { 7(n, t, e) {
       p = H;
     }
     throw p;
-  } }, r = 0, s = function(p) {
+  } }, a = 0, s = function(p) {
     return p != null && p.constructor === void 0;
-  }, X.prototype.setState = function(p, h) {
+  }, ee.prototype.setState = function(p, h) {
     var _;
     _ = this.__s != null && this.__s != this.state ? this.__s : this.__s = E({}, this.state), typeof p == "function" && (p = p(E({}, _), this.props)), p && E(_, p), p != null && this.__v && (h && this._sb.push(h), _e(this));
-  }, X.prototype.forceUpdate = function(p) {
+  }, ee.prototype.forceUpdate = function(p) {
     this.__v && (this.__e = !0, p && this.__h.push(p), _e(this));
-  }, X.prototype.render = V, d = [], c = typeof Promise == "function" ? Promise.prototype.then.bind(Promise.resolve()) : setTimeout, l = function(p, h) {
+  }, ee.prototype.render = V, d = [], c = typeof Promise == "function" ? Promise.prototype.then.bind(Promise.resolve()) : setTimeout, l = function(p, h) {
     return p.__v.__b - h.__v.__b;
-  }, ue.__r = 0, m = /(PointerCapture)$|Capture$/i, v = 0, g = I(!1), k = I(!0), C = 0;
+  }, ue.__r = 0, m = /(PointerCapture)$|Capture$/i, v = 0, g = O(!1), k = O(!0), C = 0;
 }, 78(n, t, e) {
-  e.r(t), e.d(t, { useCallback: () => V, useContext: () => X, useDebugValue: () => N, useEffect: () => E, useErrorBoundary: () => fe, useId: () => _e, useImperativeHandle: () => z, useLayoutEffect: () => O, useMemo: () => F, useReducer: () => w, useRef: () => M, useState: () => K });
-  var o, i, r, s, d = e(616), u = 0, c = [], l = d.options, m = l.__b, v = l.__r, g = l.diffed, k = l.__c, C = l.unmount, x = l.__;
-  function D(A, I) {
-    l.__h && l.__h(i, A, u || I), u = 0;
+  e.r(t), e.d(t, { useCallback: () => V, useContext: () => ee, useDebugValue: () => N, useEffect: () => E, useErrorBoundary: () => fe, useId: () => _e, useImperativeHandle: () => z, useLayoutEffect: () => I, useMemo: () => F, useReducer: () => w, useRef: () => M, useState: () => K });
+  var o, i, a, s, d = e(616), u = 0, c = [], l = d.options, m = l.__b, v = l.__r, g = l.diffed, k = l.__c, C = l.unmount, x = l.__;
+  function D(A, O) {
+    l.__h && l.__h(i, A, u || O), u = 0;
     var $ = i.__H || (i.__H = { __: [], __h: [] });
     return A >= $.__.length && $.__.push({}), $.__[A];
   }
   function K(A) {
     return u = 1, w(it, A);
   }
-  function w(A, I, $) {
+  function w(A, O, $) {
     var Z = D(o++, 2);
-    if (Z.t = A, !Z.__c && (Z.__ = [$ ? $(I) : it(void 0, I), function(se) {
-      var Oe = Z.__N ? Z.__N[0] : Z.__[0], We = Z.t(Oe, se);
-      Oe !== We && (Z.__N = [We, Z.__[1]], Z.__c.setState({}));
+    if (Z.t = A, !Z.__c && (Z.__ = [$ ? $(O) : it(void 0, O), function(se) {
+      var Ie = Z.__N ? Z.__N[0] : Z.__[0], We = Z.t(Ie, se);
+      Ie !== We && (Z.__N = [We, Z.__[1]], Z.__c.setState({}));
     }], Z.__c = i, !i.__f)) {
-      var j = function(se, Oe, We) {
+      var q = function(se, Ie, We) {
         if (!Z.__c.__H) return !0;
-        var at = Z.__c.__H.__.filter(function(Re) {
+        var rt = Z.__c.__H.__.filter(function(Re) {
           return !!Re.__c;
         });
-        if (at.every(function(Re) {
+        if (rt.every(function(Re) {
           return !Re.__N;
-        })) return !q || q.call(this, se, Oe, We);
+        })) return !j || j.call(this, se, Ie, We);
         var wt = Z.__c.props !== se;
-        return at.forEach(function(Re) {
+        return rt.forEach(function(Re) {
           if (Re.__N) {
-            var On = Re.__[0];
-            Re.__ = Re.__N, Re.__N = void 0, On !== Re.__[0] && (wt = !0);
+            var In = Re.__[0];
+            Re.__ = Re.__N, Re.__N = void 0, In !== Re.__[0] && (wt = !0);
           }
-        }), q && q.call(this, se, Oe, We) || wt;
+        }), j && j.call(this, se, Ie, We) || wt;
       };
       i.__f = !0;
-      var q = i.shouldComponentUpdate, Ae = i.componentWillUpdate;
-      i.componentWillUpdate = function(se, Oe, We) {
+      var j = i.shouldComponentUpdate, Ae = i.componentWillUpdate;
+      i.componentWillUpdate = function(se, Ie, We) {
         if (this.__e) {
-          var at = q;
-          q = void 0, j(se, Oe, We), q = at;
+          var rt = j;
+          j = void 0, q(se, Ie, We), j = rt;
         }
-        Ae && Ae.call(this, se, Oe, We);
-      }, i.shouldComponentUpdate = j;
+        Ae && Ae.call(this, se, Ie, We);
+      }, i.shouldComponentUpdate = q;
     }
     return Z.__N || Z.__;
   }
-  function E(A, I) {
+  function E(A, O) {
     var $ = D(o++, 3);
-    !l.__s && ot($.__H, I) && ($.__ = A, $.u = I, i.__H.__h.push($));
+    !l.__s && ot($.__H, O) && ($.__ = A, $.u = O, i.__H.__h.push($));
   }
-  function O(A, I) {
+  function I(A, O) {
     var $ = D(o++, 4);
-    !l.__s && ot($.__H, I) && ($.__ = A, $.u = I, i.__h.push($));
+    !l.__s && ot($.__H, O) && ($.__ = A, $.u = O, i.__h.push($));
   }
   function M(A) {
     return u = 5, F(function() {
       return { current: A };
     }, []);
   }
-  function z(A, I, $) {
-    u = 6, O(function() {
+  function z(A, O, $) {
+    u = 6, I(function() {
       if (typeof A == "function") {
-        var Z = A(I());
+        var Z = A(O());
         return function() {
           A(null), Z && typeof Z == "function" && Z();
         };
       }
-      if (A) return A.current = I(), function() {
+      if (A) return A.current = O(), function() {
         return A.current = null;
       };
     }, $ == null ? $ : $.concat(A));
   }
-  function F(A, I) {
+  function F(A, O) {
     var $ = D(o++, 7);
-    return ot($.__H, I) && ($.__ = A(), $.__H = I, $.__h = A), $.__;
+    return ot($.__H, O) && ($.__ = A(), $.__H = O, $.__h = A), $.__;
   }
-  function V(A, I) {
+  function V(A, O) {
     return u = 8, F(function() {
       return A;
-    }, I);
+    }, O);
   }
-  function X(A) {
-    var I = i.context[A.__c], $ = D(o++, 9);
-    return $.c = A, I ? ($.__ == null && ($.__ = !0, I.sub(i)), I.props.value) : A.__;
+  function ee(A) {
+    var O = i.context[A.__c], $ = D(o++, 9);
+    return $.c = A, O ? ($.__ == null && ($.__ = !0, O.sub(i)), O.props.value) : A.__;
   }
-  function N(A, I) {
-    l.useDebugValue && l.useDebugValue(I ? I(A) : A);
+  function N(A, O) {
+    l.useDebugValue && l.useDebugValue(O ? O(A) : A);
   }
   function fe(A) {
-    var I = D(o++, 10), $ = K();
-    return I.__ = A, i.componentDidCatch || (i.componentDidCatch = function(Z, j) {
-      I.__ && I.__(Z, j), $[1](Z);
+    var O = D(o++, 10), $ = K();
+    return O.__ = A, i.componentDidCatch || (i.componentDidCatch = function(Z, q) {
+      O.__ && O.__(Z, q), $[1](Z);
     }), [$[0], function() {
       $[1](void 0);
     }];
@@ -1099,8 +1099,8 @@ var ya = { 7(n, t, e) {
   function _e() {
     var A = D(o++, 11);
     if (!A.__) {
-      for (var I = i.__v; I !== null && !I.__m && I.__ !== null; ) I = I.__;
-      var $ = I.__m || (I.__m = [0, 0]);
+      for (var O = i.__v; O !== null && !O.__m && O.__ !== null; ) O = O.__;
+      var $ = O.__m || (O.__m = [0, 0]);
       A.__ = "P" + $[0] + "-" + $[1]++;
     }
     return A.__;
@@ -1108,84 +1108,84 @@ var ya = { 7(n, t, e) {
   function ue() {
     for (var A; A = c.shift(); ) if (A.__P && A.__H) try {
       A.__H.__h.forEach(ye), A.__H.__h.forEach(Ne), A.__H.__h = [];
-    } catch (I) {
-      A.__H.__h = [], l.__e(I, A.__v);
+    } catch (O) {
+      A.__H.__h = [], l.__e(O, A.__v);
     }
   }
   l.__b = function(A) {
     i = null, m && m(A);
-  }, l.__ = function(A, I) {
-    A && I.__k && I.__k.__m && (A.__m = I.__k.__m), x && x(A, I);
+  }, l.__ = function(A, O) {
+    A && O.__k && O.__k.__m && (A.__m = O.__k.__m), x && x(A, O);
   }, l.__r = function(A) {
     v && v(A), o = 0;
-    var I = (i = A.__c).__H;
-    I && (r === i ? (I.__h = [], i.__h = [], I.__.forEach(function($) {
+    var O = (i = A.__c).__H;
+    O && (a === i ? (O.__h = [], i.__h = [], O.__.forEach(function($) {
       $.__N && ($.__ = $.__N), $.u = $.__N = void 0;
-    })) : (I.__h.forEach(ye), I.__h.forEach(Ne), I.__h = [], o = 0)), r = i;
+    })) : (O.__h.forEach(ye), O.__h.forEach(Ne), O.__h = [], o = 0)), a = i;
   }, l.diffed = function(A) {
     g && g(A);
-    var I = A.__c;
-    I && I.__H && (I.__H.__h.length && (c.push(I) !== 1 && s === l.requestAnimationFrame || ((s = l.requestAnimationFrame) || re)(ue)), I.__H.__.forEach(function($) {
+    var O = A.__c;
+    O && O.__H && (O.__H.__h.length && (c.push(O) !== 1 && s === l.requestAnimationFrame || ((s = l.requestAnimationFrame) || ae)(ue)), O.__H.__.forEach(function($) {
       $.u && ($.__H = $.u), $.u = void 0;
-    })), r = i = null;
-  }, l.__c = function(A, I) {
-    I.some(function($) {
+    })), a = i = null;
+  }, l.__c = function(A, O) {
+    O.some(function($) {
       try {
         $.__h.forEach(ye), $.__h = $.__h.filter(function(Z) {
           return !Z.__ || Ne(Z);
         });
       } catch (Z) {
-        I.some(function(j) {
-          j.__h && (j.__h = []);
-        }), I = [], l.__e(Z, $.__v);
+        O.some(function(q) {
+          q.__h && (q.__h = []);
+        }), O = [], l.__e(Z, $.__v);
       }
-    }), k && k(A, I);
+    }), k && k(A, O);
   }, l.unmount = function(A) {
     C && C(A);
-    var I, $ = A.__c;
+    var O, $ = A.__c;
     $ && $.__H && ($.__H.__.forEach(function(Z) {
       try {
         ye(Z);
-      } catch (j) {
-        I = j;
+      } catch (q) {
+        O = q;
       }
-    }), $.__H = void 0, I && l.__e(I, $.__v));
+    }), $.__H = void 0, O && l.__e(O, $.__v));
   };
   var le = typeof requestAnimationFrame == "function";
-  function re(A) {
-    var I, $ = function() {
-      clearTimeout(Z), le && cancelAnimationFrame(I), setTimeout(A);
+  function ae(A) {
+    var O, $ = function() {
+      clearTimeout(Z), le && cancelAnimationFrame(O), setTimeout(A);
     }, Z = setTimeout($, 35);
-    le && (I = requestAnimationFrame($));
+    le && (O = requestAnimationFrame($));
   }
   function ye(A) {
-    var I = i, $ = A.__c;
-    typeof $ == "function" && (A.__c = void 0, $()), i = I;
+    var O = i, $ = A.__c;
+    typeof $ == "function" && (A.__c = void 0, $()), i = O;
   }
   function Ne(A) {
-    var I = i;
-    A.__c = A.__(), i = I;
+    var O = i;
+    A.__c = A.__(), i = O;
   }
-  function ot(A, I) {
-    return !A || A.length !== I.length || I.some(function($, Z) {
+  function ot(A, O) {
+    return !A || A.length !== O.length || O.some(function($, Z) {
       return $ !== A[Z];
     });
   }
-  function it(A, I) {
-    return typeof I == "function" ? I(A) : I;
+  function it(A, O) {
+    return typeof O == "function" ? O(A) : O;
   }
 }, 292(n) {
   var t = [];
-  function e(r) {
-    for (var s = -1, d = 0; d < t.length; d++) if (t[d].identifier === r) {
+  function e(a) {
+    for (var s = -1, d = 0; d < t.length; d++) if (t[d].identifier === a) {
       s = d;
       break;
     }
     return s;
   }
-  function o(r, s) {
-    for (var d = {}, u = [], c = 0; c < r.length; c++) {
-      var l = r[c], m = s.base ? l[0] + s.base : l[0], v = d[m] || 0, g = "".concat(m, " ").concat(v);
+  function o(a, s) {
+    for (var d = {}, u = [], c = 0; c < a.length; c++) {
+      var l = a[c], m = s.base ? l[0] + s.base : l[0], v = d[m] || 0, g = "".concat(m, " ").concat(v);
       d[m] = v + 1;
       var k = e(g), C = { css: l[1], media: l[2], sourceMap: l[3], supports: l[4], layer: l[5] };
       if (k !== -1) t[k].references++, t[k].updater(C);
@@ -1197,17 +1197,17 @@ var ya = { 7(n, t, e) {
     }
     return u;
   }
-  function i(r, s) {
+  function i(a, s) {
     var d = s.domAPI(s);
-    return d.update(r), function(u) {
+    return d.update(a), function(u) {
       if (u) {
-        if (u.css === r.css && u.media === r.media && u.sourceMap === r.sourceMap && u.supports === r.supports && u.layer === r.layer) return;
-        d.update(r = u);
+        if (u.css === a.css && u.media === a.media && u.sourceMap === a.sourceMap && u.supports === a.supports && u.layer === a.layer) return;
+        d.update(a = u);
       } else d.remove();
     };
   }
-  n.exports = function(r, s) {
-    var d = o(r = r || [], s = s || {});
+  n.exports = function(a, s) {
+    var d = o(a = a || [], s = s || {});
     return function(u) {
       u = u || [];
       for (var c = 0; c < d.length; c++) {
@@ -1232,11 +1232,11 @@ var ya = { 7(n, t, e) {
     i && o.setAttribute("nonce", i);
   };
 }, 360(n) {
-  var t, e = (t = [], function(r, s) {
-    return t[r] = s, t.filter(Boolean).join(`
+  var t, e = (t = [], function(a, s) {
+    return t[a] = s, t.filter(Boolean).join(`
 `);
   });
-  function o(r, s, d, u) {
+  function o(a, s, d, u) {
     var c;
     if (d) c = "";
     else {
@@ -1244,18 +1244,18 @@ var ya = { 7(n, t, e) {
       var l = u.layer !== void 0;
       l && (c += "@layer".concat(u.layer.length > 0 ? " ".concat(u.layer) : "", " {")), c += u.css, l && (c += "}"), u.media && (c += "}"), u.supports && (c += "}");
     }
-    if (r.styleSheet) r.styleSheet.cssText = e(s, c);
+    if (a.styleSheet) a.styleSheet.cssText = e(s, c);
     else {
-      var m = document.createTextNode(c), v = r.childNodes;
-      v[s] && r.removeChild(v[s]), v.length ? r.insertBefore(m, v[s]) : r.appendChild(m);
+      var m = document.createTextNode(c), v = a.childNodes;
+      v[s] && a.removeChild(v[s]), v.length ? a.insertBefore(m, v[s]) : a.appendChild(m);
     }
   }
   var i = { singleton: null, singletonCounter: 0 };
-  n.exports = function(r) {
+  n.exports = function(a) {
     if (typeof document > "u") return { update: function() {
     }, remove: function() {
     } };
-    var s = i.singletonCounter++, d = i.singleton || (i.singleton = r.insertStyleElement(r));
+    var s = i.singletonCounter++, d = i.singleton || (i.singleton = a.insertStyleElement(a));
     return { update: function(u) {
       o(d, s, !1, u);
     }, remove: function(u) {
@@ -1267,52 +1267,52 @@ var ya = { 7(n, t, e) {
   const o = { headlines: { error: "An error has occurred", loginEmail: "Sign in or create account", loginEmailNoSignup: "Sign in", loginFinished: "Login successful", loginPasscode: "Enter passcode", loginPassword: "Enter password", registerAuthenticator: "Create a passkey", registerConfirm: "Create account?", registerPassword: "Set new password", otpSetUp: "Set up authenticator app", profileEmails: "Emails", profilePassword: "Password", profilePasskeys: "Passkeys", isPrimaryEmail: "Primary email address", setPrimaryEmail: "Set primary email address", createEmail: "Enter a new email", createUsername: "Enter a new username", emailVerified: "Verified", emailUnverified: "Unverified", emailDelete: "Delete", renamePasskey: "Rename passkey", deletePasskey: "Delete passkey", lastUsedAt: "Last used at", createdAt: "Created at", connectedAccounts: "Connected accounts", deleteAccount: "Delete account", accountNotFound: "Account not found", signIn: "Sign in", signUp: "Create account", selectLoginMethod: "Select login method", setupLoginMethod: "Set up login method", lastUsed: "Last seen", ipAddress: "IP address", revokeSession: "Revoke session", profileSessions: "Sessions", mfaSetUp: "Set up MFA", securityKeySetUp: "Add security key", securityKeyLogin: "Security key", otpLogin: "Authentication code", renameSecurityKey: "Rename security key", deleteSecurityKey: "Delete security key", securityKeys: "Security keys", authenticatorApp: "Authenticator app", authenticatorAppAlreadySetUp: "Authenticator app is set up", authenticatorAppNotSetUp: "Set up authenticator app", trustDevice: "Trust this browser?", deleteIdentity: "Delete connection" }, texts: { enterPasscode: "Enter the passcode sent to your email address.", enterPasscodeNoEmail: "Enter the passcode that was sent to your primary email address.", setupPasskey: "Sign in to your account easily and securely with a passkey. Note: Your biometric data is only stored on your devices and will never be shared with anyone.", createAccount: 'No account exists for "{emailAddress}". Do you want to create a new account?', otpEnterVerificationCode: "Enter the one-time password (OTP) obtained from your authenticator app below:", otpScanQRCode: "Scan the QR code using your authenticator app (such as Google Authenticator or any other TOTP app). Alternatively, you can manually enter the OTP secret key into the app.", otpSecretKey: "OTP secret key", passwordFormatHint: "Must be between {minLength} and {maxLength} characters long.", securityKeySetUp: "Use a dedicated security key via USB, Bluetooth, or NFC, or your mobile phone. Connect or activate your security key, then click the button below and follow the prompts to complete the registration.", setPrimaryEmail: "Set this email address to be used for contacting you.", isPrimaryEmail: "This email address will be used to contact you if necessary.", emailVerified: "This email address has been verified.", emailUnverified: "This email address has not been verified.", emailDelete: "If you delete this email address, it can no longer be used to sign in.", renamePasskey: "Set a name for the passkey.", deletePasskey: "Delete this passkey from your account.", deleteAccount: "Are you sure you want to delete this account? All data will be deleted immediately and cannot be recovered.", noAccountExists: 'No account exists for "{emailAddress}".', selectLoginMethodForFutureLogins: "Select one of the following login methods to use for future logins.", howDoYouWantToLogin: "How do you want to login?", mfaSetUp: "Protect your account with Multi-Factor Authentication (MFA). MFA adds an additional step to your login process, ensuring that even if your password or email account is compromised, your account stays secure.", securityKeyLogin: "Connect or activate your security key, then click the button below. Once ready, use it via USB, NFC, your mobile phone. Follow the prompts to complete the login process.", otpLogin: "Open your authenticator app to obtain the one-time password (OTP). Enter the code in the field below to complete your login.", renameSecurityKey: "Set a name for the security key.", deleteSecurityKey: "Delete this security key from your account.", authenticatorAppAlreadySetUp: "Your account is secured with an authenticator app that generates time-based one-time passwords (TOTP) for multi-factor authentication.", authenticatorAppNotSetUp: "Secure your account with an authenticator app that generates time-based one-time passwords (TOTP) for multi-factor authentication.", trustDevice: "If you trust this browser, you won’t need to enter your OTP (One-Time-Password) or use your security key for multi-factor authentication (MFA) the next time you log in." }, labels: { or: "or", no: "no", yes: "yes", email: "Email", continue: "Continue", copied: "copied", skip: "Skip", save: "Save", password: "Password", passkey: "Passkey", passcode: "Passcode", signInPassword: "Sign in with a password", signInPasscode: "Sign in with a passcode", forgotYourPassword: "Forgot your password?", back: "Back", signInPasskey: "Sign in with a passkey", registerAuthenticator: "Create a passkey", signIn: "Sign in", signUp: "Create account", sendNewPasscode: "Send new code", passwordRetryAfter: "Retry in {passwordRetryAfter}", passcodeResendAfter: "Request a new code in {passcodeResendAfter}", unverifiedEmail: "unverified", primaryEmail: "primary", setAsPrimaryEmail: "Set as primary", verify: "Verify", delete: "Delete", newEmailAddress: "New email address", newPassword: "New password", rename: "Rename", newPasskeyName: "New passkey name", addEmail: "Add email", createPasskey: "Create a passkey", webauthnUnsupported: "Passkeys are not supported by your browser", signInWith: "Continue with {provider}", deleteAccount: "Yes, delete this account.", emailOrUsername: "Email or username", username: "Username", optional: "optional", dontHaveAnAccount: "Don't have an account?", alreadyHaveAnAccount: "Already have an account?", changeUsername: "Change username", setUsername: "Set username", changePassword: "Change password", setPassword: "Set password", revoke: "Revoke", currentSession: "Current session", authenticatorApp: "Authenticator app", securityKey: "Security key", securityKeyUse: "Use security key", newSecurityKeyName: "New security key name", createSecurityKey: "Add a security key", authenticatorAppManage: "Manage authenticator app", authenticatorAppAdd: "Set up", configured: "configured", useAnotherMethod: "Use another method", lastUsed: "Last used", trustDevice: "Trust this browser", staySignedIn: "Stay signed in", connectAccount: "Connect account" }, errors: { somethingWentWrong: "A technical error has occurred. Please try again later.", requestTimeout: "The request timed out.", invalidPassword: "Wrong email or password.", invalidPasscode: "The passcode provided was not correct.", passcodeAttemptsReached: "The passcode was entered incorrectly too many times. Please request a new code.", tooManyRequests: "Too many requests have been made. Please wait to repeat the requested operation.", unauthorized: "Your session has expired. Please log in again.", invalidWebauthnCredential: "This passkey cannot be used anymore.", passcodeExpired: "The passcode has expired. Please request a new one.", userVerification: "User verification required. Please ensure your authenticator device is protected with a PIN or biometric.", emailAddressAlreadyExistsError: "The email address already exists.", maxNumOfEmailAddressesReached: "No further email addresses can be added.", thirdPartyAccessDenied: "Access denied. The request was cancelled by the user or the provider has denied access for other reasons.", thirdPartyMultipleAccounts: "Cannot identify account. The email address is used by multiple accounts.", thirdPartyUnverifiedEmail: "Email verification required. Please verify the used email address with your provider.", signupDisabled: "Account registration is disabled.", handlerNotFoundError: "The current step in your process is not supported by this application version. Please try again later or contact support if the issue persists." }, flowErrors: { technical_error: "A technical error has occurred. Please try again later.", flow_expired_error: "The session has expired, please click the button to restart.", value_invalid_error: "The entered value is invalid.", passcode_invalid: "The passcode provided was not correct.", passkey_invalid: "This passkey cannot be used anymore.", passcode_max_attempts_reached: "The passcode was entered incorrectly too many times. Please request a new code.", rate_limit_exceeded: "Too many requests have been made. Please wait to repeat the requested operation.", unknown_username_error: "The username is unknown.", unknown_email_error: "The email address is unknown.", username_already_exists: "The username is already taken.", invalid_username_error: "The username must contain only letters, numbers, and underscores.", email_already_exists: "The email is already taken.", not_found: "The requested resource was not found.", operation_not_permitted_error: "The operation is not permitted.", flow_discontinuity_error: "The process cannot be continued due to user settings or the provider's configuration.", form_data_invalid_error: "The submitted form data contains errors.", unauthorized: "Your session has expired. Please log in again.", value_missing_error: "The value is missing.", value_too_long_error: "Value is too long.", value_too_short_error: "The value is too short.", webauthn_credential_invalid_mfa_only: "This credential can be used as a second factor security key only.", webauthn_credential_already_exists: "The request either timed out, was canceled or the device is already registered. Please try again or try using another device.", platform_authenticator_required: "Your account is configured to use platform authenticators, but your current device or browser does not support this feature. Please try again with a compatible device or browser.", third_party_access_denied: "Access denied. The request was cancelled by the user or the provider has denied access for other reasons." } };
 }, 597(n, t, e) {
   e.d(t, { A: () => d });
-  var o = e(601), i = e.n(o), r = e(314), s = e.n(r)()(i());
+  var o = e(601), i = e.n(o), a = e(314), s = e.n(a)()(i());
   s.push([n.id, '.hanko_accordion{font-weight:var(--font-weight, 400);font-size:var(--font-size, 16px);font-family:var(--font-family, sans-serif);line-height:var(--line-height, 1.4rem);width:100%;overflow:hidden}.hanko_accordion .hanko_accordionItem{color:var(--color, #333333);margin:.25rem 0;overflow:hidden}.hanko_accordion .hanko_accordionItem.hanko_dropdown{margin:0}.hanko_accordion .hanko_accordionItem .hanko_label{border-radius:var(--border-radius, 8px);border-style:none;height:var(--item-height, 42px);background:var(--background-color, white);box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 1rem;margin:0;cursor:pointer;transition:all .35s}.hanko_accordion .hanko_accordionItem .hanko_label .hanko_labelText{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hanko_accordion .hanko_accordionItem .hanko_label .hanko_labelText .hanko_description{color:var(--color-shade-1, #8f9095)}.hanko_accordion .hanko_accordionItem .hanko_label.hanko_dropdown{margin:0;color:var(--link-color, #506cf0);justify-content:flex-start}.hanko_accordion .hanko_accordionItem .hanko_label:hover{color:var(--brand-contrast-color, white);background:var(--brand-color-shade-1, #6b84fb)}.hanko_accordion .hanko_accordionItem .hanko_label:hover .hanko_description{color:var(--brand-contrast-color, white)}.hanko_accordion .hanko_accordionItem .hanko_label:hover.hanko_dropdown{color:var(--link-color, #506cf0);background:none}.hanko_accordion .hanko_accordionItem .hanko_label:not(.hanko_dropdown)::after{content:"❯";width:1rem;text-align:center;transition:all .35s}.hanko_accordion .hanko_accordionItem .hanko_accordionInput{position:absolute;opacity:0;z-index:-1}.hanko_accordion .hanko_accordionItem .hanko_accordionInput:checked+.hanko_label{color:var(--brand-contrast-color, white);background:var(--brand-color, #506cf0)}.hanko_accordion .hanko_accordionItem .hanko_accordionInput:checked+.hanko_label .hanko_description{color:var(--brand-contrast-color, white)}.hanko_accordion .hanko_accordionItem .hanko_accordionInput:checked+.hanko_label.hanko_dropdown{color:var(--link-color, #506cf0);background:none}.hanko_accordion .hanko_accordionItem .hanko_accordionInput:checked+.hanko_label:not(.hanko_dropdown)::after{transform:rotate(90deg)}.hanko_accordion .hanko_accordionItem .hanko_accordionInput:checked+.hanko_label~.hanko_accordionContent{margin:.25rem 1rem;opacity:1;max-height:100vh}.hanko_accordion .hanko_accordionItem .hanko_accordionContent{max-height:0;margin:0 1rem;opacity:0;overflow:hidden;transition:all .35s}.hanko_accordion .hanko_accordionItem .hanko_accordionContent.hanko_dropdownContent{border-style:none}', ""]), s.locals = { accordion: "hanko_accordion", accordionItem: "hanko_accordionItem", dropdown: "hanko_dropdown", label: "hanko_label", labelText: "hanko_labelText", description: "hanko_description", accordionInput: "hanko_accordionInput", accordionContent: "hanko_accordionContent", dropdownContent: "hanko_dropdownContent" };
   const d = s;
 }, 217(n, t, e) {
   e.d(t, { A: () => d });
-  var o = e(601), i = e.n(o), r = e(314), s = e.n(r)()(i());
+  var o = e(601), i = e.n(o), a = e(314), s = e.n(a)()(i());
   s.push([n.id, ".hanko_errorBox{font-weight:var(--font-weight, 400);font-size:var(--font-size, 16px);font-family:var(--font-family, sans-serif);line-height:var(--line-height, 1.4rem);border-radius:var(--border-radius, 8px);border-style:var(--border-style, solid);border-width:var(--border-width, 1px);color:var(--error-color, #e82020);background:var(--background-color, white);margin:var(--item-margin, 0.5rem 0);display:flex;align-items:start;box-sizing:border-box;line-height:1.5rem;padding:.25em;gap:.2em}.hanko_errorBox>span{display:inline-flex}.hanko_errorBox>span:first-child{padding:.25em 0 .25em .19em}.hanko_errorBox[hidden]{display:none}.hanko_errorMessage{color:var(--error-color, #e82020)}", ""]), s.locals = { errorBox: "hanko_errorBox", errorMessage: "hanko_errorMessage" };
   const d = s;
 }, 681(n, t, e) {
   e.d(t, { A: () => d });
-  var o = e(601), i = e.n(o), r = e(314), s = e.n(r)()(i());
+  var o = e(601), i = e.n(o), a = e(314), s = e.n(a)()(i());
   s.push([n.id, '.hanko_form{display:flex;flex-grow:1}.hanko_form .hanko_ul{flex-grow:1;margin:var(--item-margin, 0.5rem 0);padding-inline-start:0;list-style-type:none;display:flex;flex-wrap:wrap;gap:1em}.hanko_form .hanko_li{display:flex;max-width:100%;flex-grow:1;flex-basis:min-content}.hanko_form .hanko_li.hanko_maxWidth{min-width:100%}.hanko_button{font-weight:var(--font-weight, 400);font-size:var(--font-size, 16px);font-family:var(--font-family, sans-serif);line-height:var(--line-height, 1.4rem);border-radius:var(--border-radius, 8px);border-style:var(--border-style, solid);border-width:var(--border-width, 1px);white-space:nowrap;width:100%;min-width:var(--button-min-width, 7em);min-height:var(--item-height, 42px);outline:none;cursor:pointer;transition:.1s ease-out;flex-grow:1;flex-shrink:1;display:inline-flex;position:relative}.hanko_button[data-bubble]:before{font-weight:var(--font-weight, 400);font-size:var(--font-size, 16px);font-family:var(--font-family, sans-serif);line-height:var(--line-height, 1.4rem);border-radius:var(--border-radius, 8px);border-style:var(--border-style, solid);border-width:var(--border-width, 1px);padding:2px 8px;font-size:9px;line-height:normal;content:attr(data-bubble);display:block;position:absolute;bottom:80%;left:80%;white-space:nowrap;width:max-content;text-align:center;background-color:inherit;color:var(--brand-color-shade-1, #6b84fb);border-color:var(--brand-color-shade-1, #6b84fb)}.hanko_button:disabled{cursor:default}.hanko_button.hanko_primary{color:var(--brand-contrast-color, white);background:var(--brand-color, #506cf0);border-color:var(--brand-color, #506cf0);justify-content:center}.hanko_button.hanko_primary:hover{color:var(--brand-contrast-color, white);background:var(--brand-color-shade-1, #6b84fb);border-color:var(--brand-color, #506cf0)}.hanko_button.hanko_primary:focus{color:var(--brand-contrast-color, white);background:var(--brand-color, #506cf0);border-color:var(--color, #333333)}.hanko_button.hanko_primary:disabled{color:var(--color-shade-1, #8f9095);background:var(--color-shade-2, #e5e6ef);border-color:var(--color-shade-2, #e5e6ef)}.hanko_button.hanko_secondary{color:var(--color, #333333);background:var(--background-color, white);border-color:var(--color-shade-1, #8f9095);justify-content:center}.hanko_button.hanko_secondary:hover{color:var(--color, #333333);background:var(--color-shade-2, #e5e6ef);border-color:var(--color, #333333)}.hanko_button.hanko_secondary:focus{color:var(--color, #333333);background:var(--background-color, white);border-color:var(--brand-color, #506cf0)}.hanko_button.hanko_secondary:disabled{color:var(--color-shade-1, #8f9095);background:var(--color-shade-2, #e5e6ef);border-color:var(--color-shade-1, #8f9095)}.hanko_button.hanko_dangerous{color:var(--error-color, #e82020);background:var(--background-color, white);border-color:var(--error-color, #e82020);flex-grow:0;width:auto}.hanko_caption{flex-wrap:wrap;display:flex;justify-content:space-between;align-items:baseline}.hanko_inputWrapper{flex-grow:1;position:relative;display:flex;min-width:var(--input-min-width, 14em);max-width:100%}.hanko_input{font-weight:var(--font-weight, 400);font-size:var(--font-size, 16px);font-family:var(--font-family, sans-serif);line-height:var(--line-height, 1.4rem);border-radius:var(--border-radius, 8px);border-style:var(--border-style, solid);border-width:var(--border-width, 1px);height:var(--item-height, 42px);color:var(--color, #333333);border-color:var(--color-shade-1, #8f9095);background:var(--background-color, white)}.hanko_input.hanko_error{border-color:var(--error-color, #e82020)}.hanko_input{padding:0 .5rem;outline:none;width:100%;box-sizing:border-box;transition:.1s ease-out}.hanko_input:-webkit-autofill,.hanko_input:-webkit-autofill:hover,.hanko_input:-webkit-autofill:focus{-webkit-text-fill-color:var(--color, #333333);-webkit-box-shadow:0 0 0 50px var(--background-color, white) inset}.hanko_input::-ms-reveal,.hanko_input::-ms-clear{display:none}.hanko_input::placeholder{color:var(--color-shade-1, #8f9095)}.hanko_input:focus{color:var(--color, #333333);border-color:var(--color, #333333)}.hanko_input:disabled{color:var(--color-shade-1, #8f9095);background:var(--color-shade-2, #e5e6ef);border-color:var(--color-shade-1, #8f9095)}.hanko_passcodeInputWrapper{flex-grow:1;min-width:var(--input-min-width, 14em);max-width:fit-content;position:relative;display:flex;justify-content:space-between}.hanko_passcodeInputWrapper .hanko_passcodeDigitWrapper{flex-grow:1;margin:0 .5rem 0 0}.hanko_passcodeInputWrapper .hanko_passcodeDigitWrapper:last-child{margin:0}.hanko_passcodeInputWrapper .hanko_passcodeDigitWrapper .hanko_input{text-align:center}.hanko_checkboxWrapper{font-weight:var(--font-weight, 400);font-size:var(--font-size, 16px);font-family:var(--font-family, sans-serif);line-height:var(--line-height, 1.4rem);color:var(--color, #333333);align-items:center;display:flex}.hanko_checkboxWrapper .hanko_label{color:inherit;padding-left:.5rem;cursor:pointer}.hanko_checkboxWrapper .hanko_label.hanko_disabled{cursor:default;color:var(--color-shade-1, #8f9095)}.hanko_checkboxWrapper .hanko_checkbox{border:currentColor solid 1px;border-radius:.15em;appearance:none;-webkit-appearance:none;width:1.1rem;height:1.1rem;margin:0;color:currentColor;background-color:var(--background-color, white);font:inherit;box-shadow:none;display:inline-flex;place-content:center;cursor:pointer}.hanko_checkboxWrapper .hanko_checkbox:checked{background-color:var(--color, #333333)}.hanko_checkboxWrapper .hanko_checkbox:disabled{cursor:default;background-color:var(--color-shade-2, #e5e6ef);border-color:var(--color-shade-1, #8f9095)}.hanko_checkboxWrapper .hanko_checkbox:checked:after{content:"✓";color:var(--background-color, white);position:absolute;line-height:1.1rem}.hanko_checkboxWrapper .hanko_checkbox:disabled:after{color:var(--color-shade-1, #8f9095)}', ""]), s.locals = { form: "hanko_form", ul: "hanko_ul", li: "hanko_li", maxWidth: "hanko_maxWidth", button: "hanko_button", primary: "hanko_primary", secondary: "hanko_secondary", dangerous: "hanko_dangerous", caption: "hanko_caption", inputWrapper: "hanko_inputWrapper", input: "hanko_input", error: "hanko_error", passcodeInputWrapper: "hanko_passcodeInputWrapper", passcodeDigitWrapper: "hanko_passcodeDigitWrapper", checkboxWrapper: "hanko_checkboxWrapper", label: "hanko_label", disabled: "hanko_disabled", checkbox: "hanko_checkbox" };
   const d = s;
 }, 547(n, t, e) {
   e.d(t, { A: () => d });
-  var o = e(601), i = e.n(o), r = e(314), s = e.n(r)()(i());
+  var o = e(601), i = e.n(o), a = e(314), s = e.n(a)()(i());
   s.push([n.id, ".hanko_headline{color:var(--color, #333333);font-family:var(--font-family, sans-serif);text-align:left;letter-spacing:0;font-style:normal;line-height:1.1}.hanko_headline.hanko_grade1{font-size:var(--headline1-font-size, 24px);font-weight:var(--headline1-font-weight, 600);margin:var(--headline1-margin, 0 0 0.5rem)}.hanko_headline.hanko_grade2{font-size:var(--headline2-font-size, 16px);font-weight:var(--headline2-font-weight, 600);margin:var(--headline2-margin, 1rem 0 0.5rem)}", ""]), s.locals = { headline: "hanko_headline", grade1: "hanko_grade1", grade2: "hanko_grade2" };
   const d = s;
 }, 313(n, t, e) {
   e.d(t, { A: () => d });
-  var o = e(601), i = e.n(o), r = e(314), s = e.n(r)()(i());
+  var o = e(601), i = e.n(o), a = e(314), s = e.n(a)()(i());
   s.push([n.id, ".hanko_icon,.hanko_loadingSpinnerWrapper .hanko_loadingSpinner,.hanko_loadingSpinnerWrapperIcon .hanko_loadingSpinner,.hanko_exclamationMark,.hanko_checkmark{display:inline-block;fill:var(--brand-contrast-color, white);width:18px}.hanko_icon.hanko_secondary,.hanko_loadingSpinnerWrapper .hanko_secondary.hanko_loadingSpinner,.hanko_loadingSpinnerWrapperIcon .hanko_secondary.hanko_loadingSpinner,.hanko_secondary.hanko_exclamationMark,.hanko_secondary.hanko_checkmark{fill:var(--color, #333333)}.hanko_icon.hanko_disabled,.hanko_loadingSpinnerWrapper .hanko_disabled.hanko_loadingSpinner,.hanko_loadingSpinnerWrapperIcon .hanko_disabled.hanko_loadingSpinner,.hanko_disabled.hanko_exclamationMark,.hanko_disabled.hanko_checkmark{fill:var(--color-shade-1, #8f9095)}.hanko_checkmark{fill:var(--brand-color, #506cf0)}.hanko_checkmark.hanko_secondary{fill:var(--color-shade-1, #8f9095)}.hanko_checkmark.hanko_fadeOut{animation:hanko_fadeOut ease-out 1.5s forwards !important}@keyframes hanko_fadeOut{0%{opacity:1}100%{opacity:0}}.hanko_exclamationMark{fill:var(--error-color, #e82020)}.hanko_loadingSpinnerWrapperIcon{width:100%;column-gap:10px;margin-left:10px}.hanko_loadingSpinnerWrapper,.hanko_loadingSpinnerWrapperIcon{display:inline-flex;align-items:center;height:100%;margin:0 5px;justify-content:inherit;flex-wrap:inherit}.hanko_loadingSpinnerWrapper.hanko_centerContent,.hanko_centerContent.hanko_loadingSpinnerWrapperIcon{justify-content:center}.hanko_loadingSpinnerWrapper.hanko_maxWidth,.hanko_maxWidth.hanko_loadingSpinnerWrapperIcon{width:100%}.hanko_loadingSpinnerWrapper .hanko_loadingSpinner,.hanko_loadingSpinnerWrapperIcon .hanko_loadingSpinner{fill:var(--brand-color, #506cf0);animation:hanko_spin 500ms ease-in-out infinite}.hanko_loadingSpinnerWrapper.hanko_secondary,.hanko_secondary.hanko_loadingSpinnerWrapperIcon{fill:var(--color-shade-1, #8f9095)}@keyframes hanko_spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}.hanko_googleIcon.hanko_disabled{fill:var(--color-shade-1, #8f9095)}.hanko_googleIcon.hanko_blue{fill:#4285f4}.hanko_googleIcon.hanko_green{fill:#34a853}.hanko_googleIcon.hanko_yellow{fill:#fbbc05}.hanko_googleIcon.hanko_red{fill:#ea4335}.hanko_microsoftIcon.hanko_disabled{fill:var(--color-shade-1, #8f9095)}.hanko_microsoftIcon.hanko_blue{fill:#00a4ef}.hanko_microsoftIcon.hanko_green{fill:#7fba00}.hanko_microsoftIcon.hanko_yellow{fill:#ffb900}.hanko_microsoftIcon.hanko_red{fill:#f25022}.hanko_facebookIcon.hanko_outline{fill:#0866ff}.hanko_facebookIcon.hanko_disabledOutline{fill:var(--color-shade-1, #8f9095)}.hanko_facebookIcon.hanko_letter{fill:#fff}.hanko_facebookIcon.hanko_disabledLetter{fill:var(--color-shade-2, #e5e6ef)}", ""]), s.locals = { icon: "hanko_icon", loadingSpinnerWrapper: "hanko_loadingSpinnerWrapper", loadingSpinner: "hanko_loadingSpinner", loadingSpinnerWrapperIcon: "hanko_loadingSpinnerWrapperIcon", exclamationMark: "hanko_exclamationMark", checkmark: "hanko_checkmark", secondary: "hanko_secondary", disabled: "hanko_disabled", fadeOut: "hanko_fadeOut", centerContent: "hanko_centerContent", maxWidth: "hanko_maxWidth", spin: "hanko_spin", googleIcon: "hanko_googleIcon", blue: "hanko_blue", green: "hanko_green", yellow: "hanko_yellow", red: "hanko_red", microsoftIcon: "hanko_microsoftIcon", facebookIcon: "hanko_facebookIcon", outline: "hanko_outline", disabledOutline: "hanko_disabledOutline", letter: "hanko_letter", disabledLetter: "hanko_disabledLetter" };
   const d = s;
 }, 579(n, t, e) {
   e.d(t, { A: () => d });
-  var o = e(601), i = e.n(o), r = e(314), s = e.n(r)()(i());
+  var o = e(601), i = e.n(o), a = e(314), s = e.n(a)()(i());
   s.push([n.id, ".hanko_link{font-weight:var(--font-weight, 400);font-size:var(--font-size, 16px);font-family:var(--font-family, sans-serif);line-height:var(--line-height, 1.4rem);color:var(--link-color, #506cf0);text-decoration:var(--link-text-decoration, none);cursor:pointer;background:none !important;border:none;padding:0 !important;transition:all .1s}.hanko_link:hover{text-decoration:var(--link-text-decoration-hover, underline)}.hanko_link:disabled{color:var(--color, #333333) !important;pointer-events:none;cursor:default}.hanko_link.hanko_danger{color:var(--error-color, #e82020)}.hanko_linkWrapper{display:inline-flex;flex-direction:row;justify-content:space-between;align-items:center;overflow:hidden}.hanko_linkWrapper.hanko_reverse{flex-direction:row-reverse}", ""]), s.locals = { link: "hanko_link", danger: "hanko_danger", linkWrapper: "hanko_linkWrapper", reverse: "hanko_reverse" };
   const d = s;
 }, 8(n, t, e) {
   e.d(t, { A: () => d });
-  var o = e(601), i = e.n(o), r = e(314), s = e.n(r)()(i());
+  var o = e(601), i = e.n(o), a = e(314), s = e.n(a)()(i());
   s.push([n.id, ".hanko_otpCreationDetails{font-weight:var(--font-weight, 400);font-size:var(--font-size, 16px);font-family:var(--font-family, sans-serif);line-height:var(--line-height, 1.4rem);color:var(--color, #333333);margin:var(--item-margin, 0.5rem 0);display:flex;justify-content:center;align-items:center;flex-direction:column;font-size:smaller}", ""]), s.locals = { otpCreationDetails: "hanko_otpCreationDetails" };
   const d = s;
 }, 193(n, t, e) {
   e.d(t, { A: () => d });
-  var o = e(601), i = e.n(o), r = e(314), s = e.n(r)()(i());
+  var o = e(601), i = e.n(o), a = e(314), s = e.n(a)()(i());
   s.push([n.id, ".hanko_paragraph{font-weight:var(--font-weight, 400);font-size:var(--font-size, 16px);font-family:var(--font-family, sans-serif);line-height:var(--line-height, 1.4rem);color:var(--color, #333333);margin:var(--item-margin, 0.5rem 0);text-align:left;word-break:break-word}.hanko_paragraph.hanko_center{align-items:center}.hanko_paragraph.hanko_column{display:flex;flex-direction:column;width:100%}", ""]), s.locals = { paragraph: "hanko_paragraph", center: "hanko_center", column: "hanko_column" };
   const d = s;
 }, 751(n, t, e) {
   e.d(t, { A: () => d });
-  var o = e(601), i = e.n(o), r = e(314), s = e.n(r)()(i());
+  var o = e(601), i = e.n(o), a = e(314), s = e.n(a)()(i());
   s.push([n.id, ".hanko_spacer{height:1em}.hanko_divider{font-weight:var(--font-weight, 400);font-size:var(--font-size, 16px);font-family:var(--font-family, sans-serif);line-height:var(--line-height, 1.4rem);display:flex;visibility:var(--divider-visibility, visible);color:var(--color-shade-1, #8f9095);margin:var(--item-margin, 0.5rem 0);padding:.5em 0}.hanko_divider .hanko_line{border-bottom-style:var(--border-style, solid);border-bottom-width:var(--border-width, 1px);color:inherit;font:inherit;width:100%}.hanko_divider .hanko_text{font:inherit;color:inherit;background:var(--background-color, white);padding:var(--divider-padding, 0 42px);line-height:.1em}", ""]), s.locals = { spacer: "hanko_spacer", divider: "hanko_divider", line: "hanko_line", text: "hanko_text" };
   const d = s;
 }, 890(n, t, e) {
   e.d(t, { A: () => d });
-  var o = e(601), i = e.n(o), r = e(314), s = e.n(r)()(i());
+  var o = e(601), i = e.n(o), a = e(314), s = e.n(a)()(i());
   s.push([n.id, ".hanko_container{background-color:var(--background-color, white);padding:var(--container-padding, 30px);max-width:var(--container-max-width, 410px);display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:center;align-content:flex-start;box-sizing:border-box}.hanko_content{box-sizing:border-box;flex:0 1 auto;width:100%;height:100%}.hanko_footer{padding:.5rem 0 0;box-sizing:border-box;width:100%}.hanko_footer :nth-child(1){float:left}.hanko_footer :nth-child(2){float:right}.hanko_clipboardContainer{display:flex}.hanko_clipboardIcon{display:flex;margin:auto;cursor:pointer}", ""]), s.locals = { container: "hanko_container", content: "hanko_content", footer: "hanko_footer", clipboardContainer: "hanko_clipboardContainer", clipboardIcon: "hanko_clipboardIcon" };
   const d = s;
 }, 314(n) {
@@ -1320,19 +1320,19 @@ var ya = { 7(n, t, e) {
     var e = [];
     return e.toString = function() {
       return this.map(function(o) {
-        var i = "", r = o[5] !== void 0;
-        return o[4] && (i += "@supports (".concat(o[4], ") {")), o[2] && (i += "@media ".concat(o[2], " {")), r && (i += "@layer".concat(o[5].length > 0 ? " ".concat(o[5]) : "", " {")), i += t(o), r && (i += "}"), o[2] && (i += "}"), o[4] && (i += "}"), i;
+        var i = "", a = o[5] !== void 0;
+        return o[4] && (i += "@supports (".concat(o[4], ") {")), o[2] && (i += "@media ".concat(o[2], " {")), a && (i += "@layer".concat(o[5].length > 0 ? " ".concat(o[5]) : "", " {")), i += t(o), a && (i += "}"), o[2] && (i += "}"), o[4] && (i += "}"), i;
       }).join("");
-    }, e.i = function(o, i, r, s, d) {
+    }, e.i = function(o, i, a, s, d) {
       typeof o == "string" && (o = [[null, o, void 0]]);
       var u = {};
-      if (r) for (var c = 0; c < this.length; c++) {
+      if (a) for (var c = 0; c < this.length; c++) {
         var l = this[c][0];
         l != null && (u[l] = !0);
       }
       for (var m = 0; m < o.length; m++) {
         var v = [].concat(o[m]);
-        r && u[v[0]] || (d !== void 0 && (v[5] === void 0 || (v[1] = "@layer".concat(v[5].length > 0 ? " ".concat(v[5]) : "", " {").concat(v[1], "}")), v[5] = d), i && (v[2] && (v[1] = "@media ".concat(v[2], " {").concat(v[1], "}")), v[2] = i), s && (v[4] ? (v[1] = "@supports (".concat(v[4], ") {").concat(v[1], "}"), v[4] = s) : v[4] = "".concat(s)), e.push(v));
+        a && u[v[0]] || (d !== void 0 && (v[5] === void 0 || (v[1] = "@layer".concat(v[5].length > 0 ? " ".concat(v[5]) : "", " {").concat(v[1], "}")), v[5] = d), i && (v[2] && (v[1] = "@media ".concat(v[2], " {").concat(v[1], "}")), v[2] = i), s && (v[4] ? (v[1] = "@supports (".concat(v[4], ") {").concat(v[1], "}"), v[4] = s) : v[4] = "".concat(s)), e.push(v));
       }
     }, e;
   };
@@ -1347,11 +1347,11 @@ var ya = { 7(n, t, e) {
     function i() {
       for (var d = "", u = 0; u < arguments.length; u++) {
         var c = arguments[u];
-        c && (d = s(d, r(c)));
+        c && (d = s(d, a(c)));
       }
       return d;
     }
-    function r(d) {
+    function a(d) {
       if (typeof d == "string" || typeof d == "number") return d;
       if (typeof d != "object") return "";
       if (Array.isArray(d)) return i.apply(null, d);
@@ -1368,28 +1368,28 @@ var ya = { 7(n, t, e) {
     }).apply(t, [])) === void 0 || (n.exports = e);
   })();
 } }, Ao = {};
-function ee(n) {
+function te(n) {
   var t = Ao[n];
   if (t !== void 0) return t.exports;
   var e = Ao[n] = { id: n, exports: {} };
-  return ya[n].call(e.exports, e, e.exports, ee), e.exports;
+  return fr[n].call(e.exports, e, e.exports, te), e.exports;
 }
-ee.n = (n) => {
+te.n = (n) => {
   var t = n && n.__esModule ? () => n.default : () => n;
-  return ee.d(t, { a: t }), t;
-}, ee.d = (n, t) => {
-  for (var e in t) ee.o(t, e) && !ee.o(n, e) && Object.defineProperty(n, e, { enumerable: !0, get: t[e] });
-}, ee.o = (n, t) => Object.prototype.hasOwnProperty.call(n, t), ee.r = (n) => {
+  return te.d(t, { a: t }), t;
+}, te.d = (n, t) => {
+  for (var e in t) te.o(t, e) && !te.o(n, e) && Object.defineProperty(n, e, { enumerable: !0, get: t[e] });
+}, te.o = (n, t) => Object.prototype.hasOwnProperty.call(n, t), te.r = (n) => {
   typeof Symbol < "u" && Symbol.toStringTag && Object.defineProperty(n, Symbol.toStringTag, { value: "Module" }), Object.defineProperty(n, "__esModule", { value: !0 });
-}, ee.nc = void 0;
-var jn = {};
-ee.r(jn), ee.d(jn, { apple: () => nr, checkmark: () => or, copy: () => ir, customProvider: () => ar, discord: () => rr, exclamation: () => sr, facebook: () => cr, github: () => lr, google: () => dr, linkedin: () => ur, mail: () => hr, microsoft: () => pr, passkey: () => mr, password: () => fr, qrCodeScanner: () => gr, securityKey: () => vr, spinner: () => _r });
-var b = ee(616), ba = 0;
-function a(n, t, e, o, i, r) {
+}, te.nc = void 0;
+var qn = {};
+te.r(qn), te.d(qn, { apple: () => Gr, checkmark: () => Xr, copy: () => ea, customProvider: () => ta, discord: () => na, exclamation: () => oa, facebook: () => ia, github: () => ra, google: () => aa, linkedin: () => sa, mail: () => ca, microsoft: () => la, passkey: () => da, password: () => ua, qrCodeScanner: () => ha, securityKey: () => pa, spinner: () => ma });
+var b = te(616), gr = 0;
+function r(n, t, e, o, i, a) {
   t || (t = {});
   var s, d, u = t;
   if ("ref" in u) for (d in u = {}, t) d == "ref" ? s = t[d] : u[d] = t[d];
-  var c = { type: n, props: u, key: e, ref: s, __k: null, __: null, __b: 0, __e: null, __c: null, constructor: void 0, __v: --ba, __i: -1, __u: 0, __source: i, __self: r };
+  var c = { type: n, props: u, key: e, ref: s, __k: null, __: null, __b: 0, __e: null, __c: null, constructor: void 0, __v: --gr, __i: -1, __u: 0, __source: i, __self: a };
   if (typeof n == "function" && (s = n.defaultProps)) for (d in s) u[d] === void 0 && (u[d] = s[d]);
   return b.options.vnode && b.options.vnode(c), c;
 }
@@ -1402,35 +1402,35 @@ function vn() {
     return n;
   }, vn.apply(this, arguments);
 }
-var wa = ["context", "children"];
-function ka(n) {
+var vr = ["context", "children"];
+function _r(n) {
   this.getChildContext = function() {
     return n.context;
   };
   var t = n.children, e = function(o, i) {
     if (o == null) return {};
-    var r, s, d = {}, u = Object.keys(o);
-    for (s = 0; s < u.length; s++) i.indexOf(r = u[s]) >= 0 || (d[r] = o[r]);
+    var a, s, d = {}, u = Object.keys(o);
+    for (s = 0; s < u.length; s++) i.indexOf(a = u[s]) >= 0 || (d[a] = o[a]);
     return d;
-  }(n, wa);
+  }(n, vr);
   return (0, b.cloneElement)(t, e);
 }
-function Sa() {
+function yr() {
   var n = new CustomEvent("_preact", { detail: {}, bubbles: !0, cancelable: !0 });
-  this.dispatchEvent(n), this._vdom = (0, b.h)(ka, vn({}, this._props, { context: n.detail.context }), _i(this, this._vdomComponent)), (this.hasAttribute("hydrate") ? b.hydrate : b.render)(this._vdom, this._root);
+  this.dispatchEvent(n), this._vdom = (0, b.h)(_r, vn({}, this._props, { context: n.detail.context }), mi(this, this._vdomComponent)), (this.hasAttribute("hydrate") ? b.hydrate : b.render)(this._vdom, this._root);
 }
-function vi(n) {
+function pi(n) {
   return n.replace(/-(\w)/g, function(t, e) {
     return e ? e.toUpperCase() : "";
   });
 }
-function Ca(n, t, e) {
+function br(n, t, e) {
   if (this._vdom) {
     var o = {};
-    o[n] = e = e ?? void 0, o[vi(n)] = e, this._vdom = (0, b.cloneElement)(this._vdom, o), (0, b.render)(this._vdom, this._root);
+    o[n] = e = e ?? void 0, o[pi(n)] = e, this._vdom = (0, b.cloneElement)(this._vdom, o), (0, b.render)(this._vdom, this._root);
   }
 }
-function xa() {
+function wr() {
   (0, b.render)(this._vdom = null, this._root);
 }
 function Po(n, t) {
@@ -1441,20 +1441,20 @@ function Po(n, t) {
     }, o.addEventListener("_preact", e._listener))) : e.ref.removeEventListener("_preact", e._listener);
   } }));
 }
-function _i(n, t) {
+function mi(n, t) {
   if (n.nodeType === 3) return n.data;
   if (n.nodeType !== 1) return null;
-  var e = [], o = {}, i = 0, r = n.attributes, s = n.childNodes;
-  for (i = r.length; i--; ) r[i].name !== "slot" && (o[r[i].name] = r[i].value, o[vi(r[i].name)] = r[i].value);
+  var e = [], o = {}, i = 0, a = n.attributes, s = n.childNodes;
+  for (i = a.length; i--; ) a[i].name !== "slot" && (o[a[i].name] = a[i].value, o[pi(a[i].name)] = a[i].value);
   for (i = s.length; i--; ) {
-    var d = _i(s[i], null), u = s[i].slot;
+    var d = mi(s[i], null), u = s[i].slot;
     u ? o[u] = (0, b.h)(Po, { name: u }, d) : e[i] = d;
   }
   var c = t ? (0, b.h)(Po, null, e) : e;
   return (0, b.h)(t || n.nodeName.toLowerCase(), o, c);
 }
-var J = ee(7), f = ee(78);
-function yi(n, t) {
+var J = te(7), f = te(78);
+function fi(n, t) {
   for (var e in t) n[e] = t[e];
   return n;
 }
@@ -1464,40 +1464,40 @@ function Eo(n, t) {
   return !1;
 }
 f.useLayoutEffect;
-function Oo(n, t) {
+function Io(n, t) {
   this.props = n, this.context = t;
 }
-(Oo.prototype = new b.Component()).isPureReactComponent = !0, Oo.prototype.shouldComponentUpdate = function(n, t) {
+(Io.prototype = new b.Component()).isPureReactComponent = !0, Io.prototype.shouldComponentUpdate = function(n, t) {
   return Eo(this.props, n) || Eo(this.state, t);
 };
-var Io = b.options.__b;
+var Oo = b.options.__b;
 b.options.__b = function(n) {
-  n.type && n.type.__f && n.ref && (n.props.ref = n.ref, n.ref = null), Io && Io(n);
+  n.type && n.type.__f && n.ref && (n.props.ref = n.ref, n.ref = null), Oo && Oo(n);
 };
-var Aa = typeof Symbol < "u" && Symbol.for && Symbol.for("react.forward_ref") || 3911, Pa = (b.toChildArray, b.options.__e);
+var kr = typeof Symbol < "u" && Symbol.for && Symbol.for("react.forward_ref") || 3911, Sr = (b.toChildArray, b.options.__e);
 b.options.__e = function(n, t, e, o) {
   if (n.then) {
-    for (var i, r = t; r = r.__; ) if ((i = r.__c) && i.__c) return t.__e == null && (t.__e = e.__e, t.__k = e.__k), i.__c(n, t);
+    for (var i, a = t; a = a.__; ) if ((i = a.__c) && i.__c) return t.__e == null && (t.__e = e.__e, t.__k = e.__k), i.__c(n, t);
   }
-  Pa(n, t, e, o);
+  Sr(n, t, e, o);
 };
 var To = b.options.unmount;
-function bi(n, t, e) {
+function gi(n, t, e) {
   return n && (n.__c && n.__c.__H && (n.__c.__H.__.forEach(function(o) {
     typeof o.__c == "function" && o.__c();
-  }), n.__c.__H = null), (n = yi({}, n)).__c != null && (n.__c.__P === e && (n.__c.__P = t), n.__c.__e = !0, n.__c = null), n.__k = n.__k && n.__k.map(function(o) {
-    return bi(o, t, e);
+  }), n.__c.__H = null), (n = fi({}, n)).__c != null && (n.__c.__P === e && (n.__c.__P = t), n.__c.__e = !0, n.__c = null), n.__k = n.__k && n.__k.map(function(o) {
+    return gi(o, t, e);
   })), n;
 }
-function wi(n, t, e) {
+function vi(n, t, e) {
   return n && e && (n.__v = null, n.__k = n.__k && n.__k.map(function(o) {
-    return wi(o, t, e);
+    return vi(o, t, e);
   }), n.__c && n.__c.__P === t && (n.__e && e.appendChild(n.__e), n.__c.__e = !0, n.__c.__P = e)), n;
 }
 function Ln() {
   this.__u = 0, this.o = null, this.__b = null;
 }
-function ki(n) {
+function _i(n) {
   var t = n.__.__c;
   return t && t.__a && t.__a(n);
 }
@@ -1510,15 +1510,15 @@ b.options.unmount = function(n) {
 }, (Ln.prototype = new b.Component()).__c = function(n, t) {
   var e = t.__c, o = this;
   o.o == null && (o.o = []), o.o.push(e);
-  var i = ki(o.__v), r = !1, s = function() {
-    r || (r = !0, e.__R = null, i ? i(d) : d());
+  var i = _i(o.__v), a = !1, s = function() {
+    a || (a = !0, e.__R = null, i ? i(d) : d());
   };
   e.__R = s;
   var d = function() {
     if (!--o.__u) {
       if (o.state.__a) {
         var u = o.state.__a;
-        o.__v.__k[0] = wi(u, u.__c.__P, u.__c.__O);
+        o.__v.__k[0] = vi(u, u.__c.__P, u.__c.__O);
       }
       var c;
       for (o.setState({ __a: o.__b = null }); c = o.o.pop(); ) c.forceUpdate();
@@ -1531,7 +1531,7 @@ b.options.unmount = function(n) {
   if (this.__b) {
     if (this.__v.__k) {
       var e = document.createElement("div"), o = this.__v.__k[0].__c;
-      this.__v.__k[0] = bi(this.__b, e, o.__O = o.__P);
+      this.__v.__k[0] = gi(this.__b, e, o.__O = o.__P);
     }
     this.__b = null;
   }
@@ -1546,12 +1546,12 @@ var Uo = function(n, t, e) {
   }
 };
 (Yt.prototype = new b.Component()).__a = function(n) {
-  var t = this, e = ki(t.__v), o = t.l.get(n);
+  var t = this, e = _i(t.__v), o = t.l.get(n);
   return o[0]++, function(i) {
-    var r = function() {
+    var a = function() {
       t.props.revealOrder ? (o.push(i), Uo(t, n, o)) : i();
     };
-    e ? e(r) : r();
+    e ? e(a) : a();
   };
 }, Yt.prototype.render = function(n) {
   this.i = null, this.l = /* @__PURE__ */ new Map();
@@ -1565,7 +1565,7 @@ var Uo = function(n, t, e) {
     Uo(n, e, t);
   });
 };
-var Ea = typeof Symbol < "u" && Symbol.for && Symbol.for("react.element") || 60103, Oa = /^(?:accent|alignment|arabic|baseline|cap|clip(?!PathU)|color|dominant|fill|flood|font|glyph(?!R)|horiz|image(!S)|letter|lighting|marker(?!H|W|U)|overline|paint|pointer|shape|stop|strikethrough|stroke|text(?!L)|transform|underline|unicode|units|v|vector|vert|word|writing|x(?!C))[A-Z]/, Ia = /^on(Ani|Tra|Tou|BeforeInp|Compo)/, Ta = /[A-Z0-9]/g, Ua = typeof document < "u", Da = function(n) {
+var Cr = typeof Symbol < "u" && Symbol.for && Symbol.for("react.element") || 60103, xr = /^(?:accent|alignment|arabic|baseline|cap|clip(?!PathU)|color|dominant|fill|flood|font|glyph(?!R)|horiz|image(!S)|letter|lighting|marker(?!H|W|U)|overline|paint|pointer|shape|stop|strikethrough|stroke|text(?!L)|transform|underline|unicode|units|v|vector|vert|word|writing|x(?!C))[A-Z]/, Ar = /^on(Ani|Tra|Tou|BeforeInp|Compo)/, Pr = /[A-Z0-9]/g, Er = typeof document < "u", Ir = function(n) {
   return (typeof Symbol < "u" && typeof Symbol() == "symbol" ? /fil|che|rad/ : /fil|che|ra/).test(n);
 };
 b.Component.prototype.isReactComponent = {}, ["componentWillMount", "componentWillReceiveProps", "componentWillUpdate"].forEach(function(n) {
@@ -1576,59 +1576,59 @@ b.Component.prototype.isReactComponent = {}, ["componentWillMount", "componentWi
   } });
 });
 var Do = b.options.event;
-function $a() {
+function Or() {
 }
-function La() {
+function Tr() {
   return this.cancelBubble;
 }
-function Na() {
+function Ur() {
   return this.defaultPrevented;
 }
 b.options.event = function(n) {
-  return Do && (n = Do(n)), n.persist = $a, n.isPropagationStopped = La, n.isDefaultPrevented = Na, n.nativeEvent = n;
+  return Do && (n = Do(n)), n.persist = Or, n.isPropagationStopped = Tr, n.isDefaultPrevented = Ur, n.nativeEvent = n;
 };
-var Ma = { enumerable: !1, configurable: !0, get: function() {
+var Dr = { enumerable: !1, configurable: !0, get: function() {
   return this.class;
 } }, $o = b.options.vnode;
 b.options.vnode = function(n) {
   typeof n.type == "string" && function(t) {
-    var e = t.props, o = t.type, i = {}, r = o.indexOf("-") === -1;
+    var e = t.props, o = t.type, i = {}, a = o.indexOf("-") === -1;
     for (var s in e) {
       var d = e[s];
-      if (!(s === "value" && "defaultValue" in e && d == null || Ua && s === "children" && o === "noscript" || s === "class" || s === "className")) {
+      if (!(s === "value" && "defaultValue" in e && d == null || Er && s === "children" && o === "noscript" || s === "class" || s === "className")) {
         var u = s.toLowerCase();
-        s === "defaultValue" && "value" in e && e.value == null ? s = "value" : s === "download" && d === !0 ? d = "" : u === "translate" && d === "no" ? d = !1 : u[0] === "o" && u[1] === "n" ? u === "ondoubleclick" ? s = "ondblclick" : u !== "onchange" || o !== "input" && o !== "textarea" || Da(e.type) ? u === "onfocus" ? s = "onfocusin" : u === "onblur" ? s = "onfocusout" : Ia.test(s) && (s = u) : u = s = "oninput" : r && Oa.test(s) ? s = s.replace(Ta, "-$&").toLowerCase() : d === null && (d = void 0), u === "oninput" && i[s = u] && (s = "oninputCapture"), i[s] = d;
+        s === "defaultValue" && "value" in e && e.value == null ? s = "value" : s === "download" && d === !0 ? d = "" : u === "translate" && d === "no" ? d = !1 : u[0] === "o" && u[1] === "n" ? u === "ondoubleclick" ? s = "ondblclick" : u !== "onchange" || o !== "input" && o !== "textarea" || Ir(e.type) ? u === "onfocus" ? s = "onfocusin" : u === "onblur" ? s = "onfocusout" : Ar.test(s) && (s = u) : u = s = "oninput" : a && xr.test(s) ? s = s.replace(Pr, "-$&").toLowerCase() : d === null && (d = void 0), u === "oninput" && i[s = u] && (s = "oninputCapture"), i[s] = d;
       }
     }
     o == "select" && i.multiple && Array.isArray(i.value) && (i.value = (0, b.toChildArray)(e.children).forEach(function(c) {
       c.props.selected = i.value.indexOf(c.props.value) != -1;
     })), o == "select" && i.defaultValue != null && (i.value = (0, b.toChildArray)(e.children).forEach(function(c) {
       c.props.selected = i.multiple ? i.defaultValue.indexOf(c.props.value) != -1 : i.defaultValue == c.props.value;
-    })), e.class && !e.className ? (i.class = e.class, Object.defineProperty(i, "className", Ma)) : (e.className && !e.class || e.class && e.className) && (i.class = i.className = e.className), t.props = i;
-  }(n), n.$$typeof = Ea, $o && $o(n);
+    })), e.class && !e.className ? (i.class = e.class, Object.defineProperty(i, "className", Dr)) : (e.className && !e.class || e.class && e.className) && (i.class = i.className = e.className), t.props = i;
+  }(n), n.$$typeof = Cr, $o && $o(n);
 };
 var Lo = b.options.__r;
 b.options.__r = function(n) {
   Lo && Lo(n), n.__c;
 };
 var No = b.options.diffed;
-function qe() {
-  return qe = Object.assign ? Object.assign.bind() : function(n) {
+function je() {
+  return je = Object.assign ? Object.assign.bind() : function(n) {
     for (var t = 1; t < arguments.length; t++) {
       var e = arguments[t];
       for (var o in e) ({}).hasOwnProperty.call(e, o) && (n[o] = e[o]);
     }
     return n;
-  }, qe.apply(null, arguments);
+  }, je.apply(null, arguments);
 }
 b.options.diffed = function(n) {
   No && No(n);
   var t = n.props, e = n.__e;
   e != null && n.type === "textarea" && "value" in t && t.value !== e.value && (e.value = t.value == null ? "" : t.value);
 }, f.useCallback, f.useContext, f.useDebugValue, f.useEffect, f.useId, f.useImperativeHandle, f.useLayoutEffect, f.useMemo, f.useReducer, f.useRef, f.useState, b.Fragment, f.useState, f.useId, f.useReducer, f.useEffect, f.useLayoutEffect, f.useRef, f.useImperativeHandle, f.useMemo, f.useCallback, f.useContext, f.useDebugValue, b.createElement, b.createContext, b.createRef, b.Fragment, b.Component;
-class Ra {
+class $r {
   static throttle(t, e, o = {}) {
-    const { leading: i = !0, trailing: r = !0 } = o;
+    const { leading: i = !0, trailing: a = !0 } = o;
     let s, d, u, c = 0;
     const l = () => {
       c = i === !1 ? 0 : Date.now(), u = null, t.apply(s, d);
@@ -1637,19 +1637,19 @@ class Ra {
       const v = Date.now();
       c || i !== !1 || (c = v);
       const g = e - (v - c);
-      s = this, d = m, g <= 0 || g > e ? (u && (window.clearTimeout(u), u = null), c = v, t.apply(s, d)) : u || r === !1 || (u = window.setTimeout(l, g));
+      s = this, d = m, g <= 0 || g > e ? (u && (window.clearTimeout(u), u = null), c = v, t.apply(s, d)) : u || a === !1 || (u = window.setTimeout(l, g));
     };
   }
 }
-const Qn = "hanko-session-created", Gn = "hanko-session-expired", Xn = "hanko-user-logged-out", eo = "hanko-user-deleted", Si = "hanko-after-state-change", Ci = "hanko-before-state-change";
-class xi extends CustomEvent {
+const Qn = "hanko-session-created", Gn = "hanko-session-expired", Xn = "hanko-user-logged-out", eo = "hanko-user-deleted", yi = "hanko-after-state-change", bi = "hanko-before-state-change";
+class wi extends CustomEvent {
   constructor(t, e) {
     super(t, { detail: e });
   }
 }
 class bn {
   constructor() {
-    this.throttleLimit = 1e3, this._addEventListener = document.addEventListener.bind(document), this._removeEventListener = document.removeEventListener.bind(document), this._throttle = Ra.throttle;
+    this.throttleLimit = 1e3, this._addEventListener = document.addEventListener.bind(document), this._removeEventListener = document.removeEventListener.bind(document), this._throttle = $r.throttle;
   }
   wrapCallback(t, e) {
     const o = (i) => {
@@ -1658,8 +1658,8 @@ class bn {
     return e ? this._throttle(o, this.throttleLimit, { leading: !0, trailing: !1 }) : o;
   }
   addEventListenerWithType({ type: t, callback: e, once: o = !1, throttle: i = !1 }) {
-    const r = this.wrapCallback(e, i);
-    return this._addEventListener(t, r, { once: o }), () => this._removeEventListener(t, r);
+    const a = this.wrapCallback(e, i);
+    return this._addEventListener(t, a, { once: o }), () => this._removeEventListener(t, a);
   }
   static mapAddEventListenerParams(t, { once: e, callback: o }, i) {
     return { type: t, callback: o, once: e, throttle: i };
@@ -1680,18 +1680,18 @@ class bn {
     return this.addEventListener(eo, { callback: t, once: e });
   }
   onAfterStateChange(t, e) {
-    return this.addEventListener(Si, { callback: t, once: e }, !1);
+    return this.addEventListener(yi, { callback: t, once: e }, !1);
   }
   onBeforeStateChange(t, e) {
-    return this.addEventListener(Ci, { callback: t, once: e }, !1);
+    return this.addEventListener(bi, { callback: t, once: e }, !1);
   }
 }
-class Ai {
+class ki {
   constructor() {
     this._dispatchEvent = document.dispatchEvent.bind(document);
   }
   dispatch(t, e) {
-    this._dispatchEvent(new xi(t, e));
+    this._dispatchEvent(new wi(t, e));
   }
   dispatchSessionCreatedEvent(t) {
     this.dispatch(Qn, t);
@@ -1706,10 +1706,10 @@ class Ai {
     this.dispatch(eo, null);
   }
   dispatchAfterStateChangeEvent(t) {
-    this.dispatch(Si, t);
+    this.dispatch(yi, t);
   }
   dispatchBeforeStateChangeEvent(t) {
-    this.dispatch(Ci, t);
+    this.dispatch(bi, t);
   }
 }
 class ut extends Error {
@@ -1740,18 +1740,18 @@ function Qt(n) {
   return n;
 }
 var Nn = function n(t, e) {
-  function o(i, r, s) {
+  function o(i, a, s) {
     if (typeof document < "u") {
       typeof (s = Qt({}, e, s)).expires == "number" && (s.expires = new Date(Date.now() + 864e5 * s.expires)), s.expires && (s.expires = s.expires.toUTCString()), i = encodeURIComponent(i).replace(/%(2[346B]|5E|60|7C)/g, decodeURIComponent).replace(/[()]/g, escape);
       var d = "";
       for (var u in s) s[u] && (d += "; " + u, s[u] !== !0 && (d += "=" + s[u].split(";")[0]));
-      return document.cookie = i + "=" + t.write(r, i) + d;
+      return document.cookie = i + "=" + t.write(a, i) + d;
     }
   }
   return Object.create({ set: o, get: function(i) {
     if (typeof document < "u" && (!arguments.length || i)) {
-      for (var r = document.cookie ? document.cookie.split("; ") : [], s = {}, d = 0; d < r.length; d++) {
-        var u = r[d].split("="), c = u.slice(1).join("=");
+      for (var a = document.cookie ? document.cookie.split("; ") : [], s = {}, d = 0; d < a.length; d++) {
+        var u = a[d].split("="), c = u.slice(1).join("=");
         try {
           var l = decodeURIComponent(u[0]);
           if (s[l] = t.read(c, l), i === l) break;
@@ -1760,8 +1760,8 @@ var Nn = function n(t, e) {
       }
       return i ? s[i] : s;
     }
-  }, remove: function(i, r) {
-    o(i, "", Qt({}, r, { expires: -1 }));
+  }, remove: function(i, a) {
+    o(i, "", Qt({}, a, { expires: -1 }));
   }, withAttributes: function(i) {
     return n(this.converter, Qt({}, this.attributes, i));
   }, withConverter: function(i) {
@@ -1772,7 +1772,7 @@ var Nn = function n(t, e) {
 }, write: function(n) {
   return encodeURIComponent(n).replace(/%(2[346BF]|3[AC-F]|40|5[BDE]|60|7[BCD])/g, decodeURIComponent);
 } }, { path: "/" });
-class Pi {
+class Si {
   constructor(t) {
     var e, o;
     this.authCookieName = void 0, this.authCookieDomain = void 0, this.authCookieSameSite = void 0, this.authCookieName = (e = t.cookieName) != null ? e : "hanko", this.authCookieDomain = t.cookieDomain, this.authCookieSameSite = (o = t.cookieSameSite) != null ? o : "lax";
@@ -1783,7 +1783,7 @@ class Pi {
   setAuthCookie(t, e) {
     const o = { secure: !0, sameSite: this.authCookieSameSite };
     this.authCookieDomain !== void 0 && (o.domain = this.authCookieDomain);
-    const i = qe({}, o, e);
+    const i = je({}, o, e);
     if ((i.sameSite === "none" || i.sameSite === "None") && i.secure === !1) throw new Ke(new Error("Secure attribute must be set when SameSite=None"));
     Nn.set(this.authCookieName, t, i);
   }
@@ -1791,7 +1791,7 @@ class Pi {
     Nn.remove(this.authCookieName);
   }
 }
-class za {
+class Lr {
   constructor(t) {
     this.keyName = void 0, this.keyName = t.keyName;
   }
@@ -1805,7 +1805,7 @@ class za {
     sessionStorage.removeItem(this.keyName);
   }
 }
-class qa {
+class Nr {
   constructor(t) {
     this._xhr = void 0, this._xhr = t;
   }
@@ -1813,9 +1813,9 @@ class qa {
     return this._xhr.getResponseHeader(t);
   }
 }
-class ja {
+class Mr {
   constructor(t) {
-    this.headers = void 0, this.ok = void 0, this.status = void 0, this.statusText = void 0, this.url = void 0, this._decodedJSON = void 0, this.xhr = void 0, this.headers = new qa(t), this.ok = t.status >= 200 && t.status <= 299, this.status = t.status, this.statusText = t.statusText, this.url = t.responseURL, this.xhr = t;
+    this.headers = void 0, this.ok = void 0, this.status = void 0, this.statusText = void 0, this.url = void 0, this._decodedJSON = void 0, this.xhr = void 0, this.headers = new Nr(t), this.ok = t.status >= 200 && t.status <= 299, this.status = t.status, this.statusText = t.statusText, this.url = t.responseURL, this.xhr = t;
   }
   json() {
     return this._decodedJSON || (this._decodedJSON = JSON.parse(this.xhr.response)), this._decodedJSON;
@@ -1828,13 +1828,13 @@ class ja {
 class to {
   constructor(t, e) {
     var o;
-    this.timeout = void 0, this.api = void 0, this.dispatcher = void 0, this.cookie = void 0, this.sessionTokenStorage = void 0, this.lang = void 0, this.sessionTokenLocation = void 0, this.api = t, this.timeout = (o = e.timeout) != null ? o : 13e3, this.dispatcher = new Ai(), this.cookie = new Pi(qe({}, e)), this.sessionTokenStorage = new za({ keyName: e.cookieName }), this.lang = e.lang, this.sessionTokenLocation = e.sessionTokenLocation;
+    this.timeout = void 0, this.api = void 0, this.dispatcher = void 0, this.cookie = void 0, this.sessionTokenStorage = void 0, this.lang = void 0, this.sessionTokenLocation = void 0, this.api = t, this.timeout = (o = e.timeout) != null ? o : 13e3, this.dispatcher = new ki(), this.cookie = new Si(je({}, e)), this.sessionTokenStorage = new Lr({ keyName: e.cookieName }), this.lang = e.lang, this.sessionTokenLocation = e.sessionTokenLocation;
   }
   _fetch(t, e, o = new XMLHttpRequest()) {
-    const i = this, r = this.api + t, s = this.timeout, d = this.getAuthToken(), u = this.lang;
+    const i = this, a = this.api + t, s = this.timeout, d = this.getAuthToken(), u = this.lang;
     return new Promise(function(c, l) {
-      o.open(e.method, r, !0), o.setRequestHeader("Accept", "application/json"), o.setRequestHeader("Content-Type", "application/json"), o.setRequestHeader("X-Language", u), d && o.setRequestHeader("Authorization", `Bearer ${d}`), o.timeout = s, o.withCredentials = !0, o.onload = () => {
-        i.processHeaders(o), c(new ja(o));
+      o.open(e.method, a, !0), o.setRequestHeader("Accept", "application/json"), o.setRequestHeader("Content-Type", "application/json"), o.setRequestHeader("X-Language", u), d && o.setRequestHeader("Authorization", `Bearer ${d}`), o.timeout = s, o.withCredentials = !0, o.onload = () => {
+        i.processHeaders(o), c(new Mr(o));
       }, o.onerror = () => {
         l(new Ke());
       }, o.ontimeout = () => {
@@ -1845,11 +1845,11 @@ class to {
   processHeaders(t) {
     let e = "", o = 0, i = "";
     if (t.getAllResponseHeaders().split(`\r
-`).forEach((r) => {
-      const s = r.toLowerCase();
+`).forEach((a) => {
+      const s = a.toLowerCase();
       s.startsWith("x-auth-token") ? e = t.getResponseHeader("X-Auth-Token") : s.startsWith("x-session-lifetime") ? o = parseInt(t.getResponseHeader("X-Session-Lifetime"), 10) : s.startsWith("x-session-retention") && (i = t.getResponseHeader("X-Session-Retention"));
     }), e) {
-      const r = new RegExp("^https://"), s = !!this.api.match(r) && !!window.location.href.match(r), d = i === "session" ? void 0 : new Date((/* @__PURE__ */ new Date()).getTime() + 1e3 * o);
+      const a = new RegExp("^https://"), s = !!this.api.match(a) && !!window.location.href.match(a), d = i === "session" ? void 0 : new Date((/* @__PURE__ */ new Date()).getTime() + 1e3 * o);
       this.setAuthToken(e, { secure: s, expires: d });
     }
   }
@@ -1902,7 +1902,7 @@ class oo extends no {
     return await t.json();
   }
 }
-class Ha {
+class Rr {
   constructor(t) {
     this.storageKey = void 0, this.defaultState = { expiration: 0, lastCheck: 0 }, this.storageKey = t;
   }
@@ -1914,7 +1914,7 @@ class Ha {
     window.localStorage.setItem(this.storageKey, JSON.stringify(t || this.defaultState));
   }
 }
-class Fa {
+class zr {
   constructor(t, e) {
     this.onActivityCallback = void 0, this.onInactivityCallback = void 0, this.handleFocus = () => {
       this.onActivityCallback();
@@ -1925,7 +1925,7 @@ class Fa {
     }, this.hasFocus = () => document.hasFocus(), this.onActivityCallback = t, this.onInactivityCallback = e, window.addEventListener("focus", this.handleFocus), window.addEventListener("blur", this.handleBlur), document.addEventListener("visibilitychange", this.handleVisibilityChange);
   }
 }
-class Ka {
+class jr {
   constructor(t, e, o) {
     this.intervalID = null, this.timeoutID = null, this.checkInterval = void 0, this.checkSession = void 0, this.onSessionExpired = void 0, this.checkInterval = t, this.checkSession = e, this.onSessionExpired = o;
   }
@@ -1940,15 +1940,15 @@ class Ka {
     const i = this.calcTimeToNextCheck(t);
     this.sessionExpiresSoon(e) ? this.scheduleSessionExpiry(i) : this.timeoutID = setTimeout(async function() {
       try {
-        let r = await o.checkSession();
-        if (r.is_valid) {
-          if (o.sessionExpiresSoon(r.expiration)) return void o.scheduleSessionExpiry(r.expiration - Date.now());
+        let a = await o.checkSession();
+        if (a.is_valid) {
+          if (o.sessionExpiresSoon(a.expiration)) return void o.scheduleSessionExpiry(a.expiration - Date.now());
           o.intervalID = setInterval(async function() {
-            r = await o.checkSession(), r.is_valid ? o.sessionExpiresSoon(r.expiration) && o.scheduleSessionExpiry(r.expiration - Date.now()) : o.stop();
+            a = await o.checkSession(), a.is_valid ? o.sessionExpiresSoon(a.expiration) && o.scheduleSessionExpiry(a.expiration - Date.now()) : o.stop();
           }, o.checkInterval);
         } else o.stop();
-      } catch (r) {
-        console.log(r);
+      } catch (a) {
+        console.log(a);
       }
     }, i);
   }
@@ -1966,10 +1966,10 @@ class Ka {
     return this.checkInterval >= e ? this.checkInterval - e % this.checkInterval : 0;
   }
 }
-class Wa {
+class qr {
   constructor(t = "hanko_session", e, o, i) {
-    this.channel = void 0, this.onSessionExpired = void 0, this.onSessionCreated = void 0, this.onLeadershipRequested = void 0, this.handleMessage = (r) => {
-      const s = r.data;
+    this.channel = void 0, this.onSessionExpired = void 0, this.onSessionCreated = void 0, this.onLeadershipRequested = void 0, this.handleMessage = (a) => {
+      const s = a.data;
       switch (s.action) {
         case "sessionExpired":
           this.onSessionExpired(s);
@@ -1986,9 +1986,9 @@ class Wa {
     this.channel.postMessage(t);
   }
 }
-class Ei extends Ai {
+class Ci extends ki {
   constructor(t, e) {
-    super(), this.listener = new bn(), this.checkInterval = 3e4, this.client = void 0, this.sessionState = void 0, this.windowActivityManager = void 0, this.scheduler = void 0, this.sessionChannel = void 0, this.isLoggedIn = void 0, this.client = new oo(t, e), e.sessionCheckInterval && (this.checkInterval = e.sessionCheckInterval < 3e3 ? 3e3 : e.sessionCheckInterval), this.sessionState = new Ha(`${e.cookieName}_session_state`), this.sessionChannel = new Wa(this.getSessionCheckChannelName(e.sessionTokenLocation, e.sessionCheckChannelName), () => this.onChannelSessionExpired(), (r) => this.onChannelSessionCreated(r), () => this.onChannelLeadershipRequested()), this.scheduler = new Ka(this.checkInterval, () => this.checkSession(), () => this.onSessionExpired()), this.windowActivityManager = new Fa(() => this.startSessionCheck(), () => this.scheduler.stop());
+    super(), this.listener = new bn(), this.checkInterval = 3e4, this.client = void 0, this.sessionState = void 0, this.windowActivityManager = void 0, this.scheduler = void 0, this.sessionChannel = void 0, this.isLoggedIn = void 0, this.client = new oo(t, e), e.sessionCheckInterval && (this.checkInterval = e.sessionCheckInterval < 3e3 ? 3e3 : e.sessionCheckInterval), this.sessionState = new Rr(`${e.cookieName}_session_state`), this.sessionChannel = new qr(this.getSessionCheckChannelName(e.sessionTokenLocation, e.sessionCheckChannelName), () => this.onChannelSessionExpired(), (a) => this.onChannelSessionCreated(a), () => this.onChannelLeadershipRequested()), this.scheduler = new jr(this.checkInterval, () => this.checkSession(), () => this.onSessionExpired()), this.windowActivityManager = new zr(() => this.startSessionCheck(), () => this.scheduler.stop());
     const o = Date.now(), { expiration: i } = this.sessionState.load();
     this.isLoggedIn = o < i, this.initializeEventListeners(), this.startSessionCheck();
   }
@@ -2006,8 +2006,8 @@ class Ei extends Ai {
     this.isLoggedIn && this.scheduler.start(t, e);
   }
   async checkSession() {
-    const t = Date.now(), { is_valid: e, claims: o, expiration_time: i } = await this.client.validate(), r = i ? Date.parse(i) : 0;
-    return !e && this.isLoggedIn && this.dispatchSessionExpiredEvent(), e ? (this.isLoggedIn = !0, this.sessionState.save({ lastCheck: t, expiration: r })) : (this.isLoggedIn = !1, this.sessionState.save(null), this.sessionChannel.post({ action: "sessionExpired" })), { is_valid: e, claims: o, expiration: r };
+    const t = Date.now(), { is_valid: e, claims: o, expiration_time: i } = await this.client.validate(), a = i ? Date.parse(i) : 0;
+    return !e && this.isLoggedIn && this.dispatchSessionExpiredEvent(), e ? (this.isLoggedIn = !0, this.sessionState.save({ lastCheck: t, expiration: a })) : (this.isLoggedIn = !1, this.sessionState.save(null), this.sessionChannel.post({ action: "sessionExpired" })), { is_valid: e, claims: o, expiration: a };
   }
   onSessionExpired() {
     this.isLoggedIn && (this.isLoggedIn = !1, this.sessionState.save(null), this.sessionChannel.post({ action: "sessionExpired" }), this.dispatchSessionExpiredEvent());
@@ -2042,12 +2042,12 @@ class ft {
     return !(!window.PublicKeyCredential || !window.PublicKeyCredential.isConditionalMediationAvailable) && window.PublicKeyCredential.isConditionalMediationAvailable();
   }
 }
-function Oi(n) {
-  const t = "==".slice(0, (4 - n.length % 4) % 4), e = n.replace(/-/g, "+").replace(/_/g, "/") + t, o = atob(e), i = new ArrayBuffer(o.length), r = new Uint8Array(i);
-  for (let s = 0; s < o.length; s++) r[s] = o.charCodeAt(s);
+function xi(n) {
+  const t = "==".slice(0, (4 - n.length % 4) % 4), e = n.replace(/-/g, "+").replace(/_/g, "/") + t, o = atob(e), i = new ArrayBuffer(o.length), a = new Uint8Array(i);
+  for (let s = 0; s < o.length; s++) a[s] = o.charCodeAt(s);
   return i;
 }
-function Ii(n) {
+function Ai(n) {
   const t = new Uint8Array(n);
   let e = "";
   for (const o of t) e += String.fromCharCode(o);
@@ -2060,13 +2060,13 @@ function _t(n, t, e) {
   if (t instanceof Array) return e.map((o) => _t(n, t[0], o));
   if (t instanceof Object) {
     const o = {};
-    for (const [i, r] of Object.entries(t)) {
-      if (r.derive) {
-        const s = r.derive(e);
+    for (const [i, a] of Object.entries(t)) {
+      if (a.derive) {
+        const s = a.derive(e);
         s !== void 0 && (e[i] = s);
       }
-      if (i in e) o[i] = e[i] != null ? _t(n, r.schema, e[i]) : null;
-      else if (r.required) throw new Error(`Missing key: ${i}`);
+      if (i in e) o[i] = e[i] != null ? _t(n, a.schema, e[i]) : null;
+      else if (a.required) throw new Error(`Missing key: ${i}`);
     }
     return o;
   }
@@ -2077,19 +2077,19 @@ function Hn(n, t) {
 function me(n) {
   return { required: !0, schema: n };
 }
-function we(n) {
+function ke(n) {
   return { required: !1, schema: n };
 }
-var Ti = { type: me(ce), id: me(Me), transports: we(ce) }, Ui = { appid: we(ce), appidExclude: we(ce), credProps: we(ce) }, Di = { appid: we(ce), appidExclude: we(ce), credProps: we(ce) }, Va = { publicKey: me({ rp: me(ce), user: me({ id: me(Me), name: me(ce), displayName: me(ce) }), challenge: me(Me), pubKeyCredParams: me(ce), timeout: we(ce), excludeCredentials: we([Ti]), authenticatorSelection: we(ce), attestation: we(ce), extensions: we(Ui) }), signal: we(ce) }, Ba = { type: me(ce), id: me(ce), rawId: me(Me), authenticatorAttachment: we(ce), response: me({ clientDataJSON: me(Me), attestationObject: me(Me), transports: Hn(ce, (n) => {
+var Pi = { type: me(ce), id: me(Me), transports: ke(ce) }, Ei = { appid: ke(ce), appidExclude: ke(ce), credProps: ke(ce) }, Ii = { appid: ke(ce), appidExclude: ke(ce), credProps: ke(ce) }, Hr = { publicKey: me({ rp: me(ce), user: me({ id: me(Me), name: me(ce), displayName: me(ce) }), challenge: me(Me), pubKeyCredParams: me(ce), timeout: ke(ce), excludeCredentials: ke([Pi]), authenticatorSelection: ke(ce), attestation: ke(ce), extensions: ke(Ei) }), signal: ke(ce) }, Fr = { type: me(ce), id: me(ce), rawId: me(Me), authenticatorAttachment: ke(ce), response: me({ clientDataJSON: me(Me), attestationObject: me(Me), transports: Hn(ce, (n) => {
   var t;
   return ((t = n.getTransports) == null ? void 0 : t.call(n)) || [];
-}) }), clientExtensionResults: Hn(Di, (n) => n.getClientExtensionResults()) }, Za = { mediation: we(ce), publicKey: me({ challenge: me(Me), timeout: we(ce), rpId: we(ce), allowCredentials: we([Ti]), userVerification: we(ce), extensions: we(Ui) }), signal: we(ce) }, Ja = { type: me(ce), id: me(ce), rawId: me(Me), authenticatorAttachment: we(ce), response: me({ clientDataJSON: me(Me), authenticatorData: me(Me), signature: me(Me), userHandle: me(Me) }), clientExtensionResults: Hn(Di, (n) => n.getClientExtensionResults()) };
+}) }), clientExtensionResults: Hn(Ii, (n) => n.getClientExtensionResults()) }, Kr = { mediation: ke(ce), publicKey: me({ challenge: me(Me), timeout: ke(ce), rpId: ke(ce), allowCredentials: ke([Pi]), userVerification: ke(ce), extensions: ke(Ei) }), signal: ke(ce) }, Wr = { type: me(ce), id: me(ce), rawId: me(Me), authenticatorAttachment: ke(ce), response: me({ clientDataJSON: me(Me), authenticatorData: me(Me), signature: me(Me), userHandle: me(Me) }), clientExtensionResults: Hn(Ii, (n) => n.getClientExtensionResults()) };
 async function Mo(n) {
   const t = await navigator.credentials.get(function(e) {
-    return _t(Oi, Za, e);
+    return _t(xi, Kr, e);
   }(n));
   return function(e) {
-    return _t(Ii, Ja, e);
+    return _t(Ai, Wr, e);
   }(t);
 }
 class Ze {
@@ -2103,7 +2103,7 @@ class Ze {
     return this.abortController.abort(), this.abortController = new AbortController(), this.abortController.signal;
   }
   async getWebauthnCredential(t) {
-    return await Mo(qe({}, t, { signal: this.createAbortSignal() }));
+    return await Mo(je({}, t, { signal: this.createAbortSignal() }));
   }
   async getConditionalWebauthnCredential(t) {
     return await Mo({ publicKey: t, mediation: "conditional", signal: this.createAbortSignal() });
@@ -2111,10 +2111,10 @@ class Ze {
   async createWebauthnCredential(t) {
     return await async function(e) {
       return o = await navigator.credentials.create(function(i) {
-        return _t(Oi, Va, i);
-      }(e)), _t(Ii, Ba, o);
+        return _t(xi, Hr, i);
+      }(e)), _t(Ai, Fr, o);
       var o;
-    }(qe({}, t, { signal: this.createAbortSignal() }));
+    }(je({}, t, { signal: this.createAbortSignal() }));
   }
 }
 Ze.instance = null;
@@ -2129,13 +2129,13 @@ const io = "hanko_pkce_code_verifier", kn = () => {
   return n;
 }, Sn = (n) => {
   typeof window < "u" && window.sessionStorage && window.sessionStorage.setItem(io, n);
-}, $i = () => typeof window < "u" && window.sessionStorage ? window.sessionStorage.getItem(io) : null, nt = () => {
+}, Oi = () => typeof window < "u" && window.sessionStorage ? window.sessionStorage.getItem(io) : null, nt = () => {
   typeof window < "u" && window.sessionStorage && window.sessionStorage.removeItem(io);
 };
 async function Ro(n, t, e, o = "webauthn_credential_already_exists", i = "Webauthn credential already exists") {
   try {
-    const r = await t.createWebauthnCredential(e);
-    return await n.actions.webauthn_verify_attestation_response.run({ public_key: r });
+    const a = await t.createWebauthnCredential(e);
+    return await n.actions.webauthn_verify_attestation_response.run({ public_key: a });
   } catch {
     const s = await n.actions.back.run();
     return s.error = { code: o, message: i }, s;
@@ -2151,31 +2151,31 @@ const zo = { preflight: async (n) => await n.actions.register_client_capabilitie
     return n.error && (o.error = n.error), o;
   }
 }, onboarding_verify_passkey_attestation: async (n) => Ro(n, Ze.getInstance(), n.payload.creation_options), webauthn_credential_verification: async (n) => Ro(n, Ze.getInstance(), n.payload.creation_options), async thirdparty(n) {
-  const t = new URLSearchParams(window.location.search), e = t.get("hanko_token"), o = t.get("error"), i = (r) => {
-    r.forEach((d) => t.delete(d));
+  const t = new URLSearchParams(window.location.search), e = t.get("hanko_token"), o = t.get("error"), i = (a) => {
+    a.forEach((d) => t.delete(d));
     const s = t.toString() ? `?${t.toString()}` : "";
     history.replaceState(null, null, `${window.location.pathname}${s}`);
   };
   if ((e == null ? void 0 : e.length) > 0) {
     i(["hanko_token"]);
-    const r = $i();
+    const a = Oi();
     try {
-      return await n.actions.exchange_token.run({ token: e, code_verifier: r || void 0 });
+      return await n.actions.exchange_token.run({ token: e, code_verifier: a || void 0 });
     } finally {
       nt();
     }
   }
   if ((o == null ? void 0 : o.length) > 0) {
-    const r = o === "access_denied" ? "third_party_access_denied" : "technical_error", s = t.get("error_description");
+    const a = o === "access_denied" ? "third_party_access_denied" : "technical_error", s = t.get("error_description");
     i(["error", "error_description"]);
     const d = await n.actions.back.run(null, { dispatchAfterStateChangeEvent: !1 });
-    return d.error = { code: r, message: s }, d.dispatchAfterStateChangeEvent(), d;
+    return d.error = { code: a, message: s }, d.dispatchAfterStateChangeEvent(), d;
   }
   return n.isCached ? await n.actions.back.run() : (n.saveToLocalStorage(), window.location.assign(n.payload.redirect_url), n);
 }, success: async (n) => {
   const { claims: t } = n.payload, e = Date.parse(t.expiration) - Date.now();
   return n.removeFromLocalStorage(), n.hanko.relay.dispatchSessionCreatedEvent({ claims: t, expirationSeconds: e }), n;
-}, account_deleted: async (n) => (n.removeFromLocalStorage(), n.hanko.relay.dispatchUserDeletedEvent(), n) }, qo = { login_init: async (n) => {
+}, account_deleted: async (n) => (n.removeFromLocalStorage(), n.hanko.relay.dispatchUserDeletedEvent(), n) }, jo = { login_init: async (n) => {
   (async function() {
     const t = Ze.getInstance();
     if (n.payload.request_options) try {
@@ -2192,12 +2192,12 @@ class ze {
       const l = zo[this.name];
       this.autoStep = () => l(this);
     }
-    if (this.name in qo) {
-      const l = qo[this.name];
+    if (this.name in jo) {
+      const l = jo[this.name];
       this.passkeyAutofillActivation = () => l(this);
     }
-    const { dispatchAfterStateChangeEvent: r = !0, excludeAutoSteps: s = null, previousAction: d = null, isCached: u = !1, cacheKey: c = "hanko-flow-state" } = i;
-    this.excludeAutoSteps = s, this.previousAction = d, this.isCached = u, this.cacheKey = c, r && this.dispatchAfterStateChangeEvent();
+    const { dispatchAfterStateChangeEvent: a = !0, excludeAutoSteps: s = null, previousAction: d = null, isCached: u = !1, cacheKey: c = "hanko-flow-state" } = i;
+    this.excludeAutoSteps = s, this.previousAction = d, this.isCached = u, this.cacheKey = c, a && this.dispatchAfterStateChangeEvent();
   }
   buildActionMap(t) {
     const e = {};
@@ -2205,8 +2205,8 @@ class ze {
       e[o] = new Ft(t[o], this);
     }), new Proxy(e, { get: (o, i) => {
       if (i in o) return o[i];
-      const r = typeof i == "string" ? i : i.toString();
-      return Ft.createDisabled(r, this);
+      const a = typeof i == "string" ? i : i.toString();
+      return Ft.createDisabled(a, this);
     } });
   }
   dispatchAfterStateChangeEvent() {
@@ -2216,20 +2216,20 @@ class ze {
     return { flow_name: this.flowName, name: this.name, error: this.error, payload: this.payload, csrf_token: this.csrfToken, status: this.status, previous_action: this.previousAction, actions: Object.fromEntries(Object.entries(this.actions).map(([t, e]) => [t, { action: e.name, href: e.href, inputs: e.inputs, description: null }])) };
   }
   saveToLocalStorage() {
-    localStorage.setItem(this.cacheKey, JSON.stringify(qe({}, this.serialize(), { is_cached: !0 })));
+    localStorage.setItem(this.cacheKey, JSON.stringify(je({}, this.serialize(), { is_cached: !0 })));
   }
   removeFromLocalStorage() {
     localStorage.removeItem(this.cacheKey);
   }
   static async initializeFlowState(t, e, o, i = {}) {
-    let r = new ze(t, e, o, i);
-    if (r.excludeAutoSteps != "all") for (; r && r.autoStep && ((s = r.excludeAutoSteps) == null || !s.includes(r.name)); ) {
+    let a = new ze(t, e, o, i);
+    if (a.excludeAutoSteps != "all") for (; a && a.autoStep && ((s = a.excludeAutoSteps) == null || !s.includes(a.name)); ) {
       var s;
-      const d = await r.autoStep();
-      if (d.name == r.name) return d;
-      r = d;
+      const d = await a.autoStep();
+      if (d.name == a.name) return d;
+      a = d;
     }
-    return r;
+    return a;
   }
   static readFromLocalStorage(t) {
     const e = localStorage.getItem(t);
@@ -2240,16 +2240,16 @@ class ze {
     }
   }
   static async create(t, e, o = {}) {
-    const { cacheKey: i = "hanko-flow-state", loadFromCache: r = !0 } = o;
-    if (r) {
+    const { cacheKey: i = "hanko-flow-state", loadFromCache: a = !0 } = o;
+    if (a) {
       const d = ze.readFromLocalStorage(i);
-      if (d) return ze.deserialize(t, d, qe({}, o, { cacheKey: i }));
+      if (d) return ze.deserialize(t, d, je({}, o, { cacheKey: i }));
     }
     const s = await ze.fetchState(t, `/${e}`);
-    return ze.initializeFlowState(t, e, s, qe({}, o, { cacheKey: i }));
+    return ze.initializeFlowState(t, e, s, je({}, o, { cacheKey: i }));
   }
   static async deserialize(t, e, o = {}) {
-    return ze.initializeFlowState(t, e.flow_name, e, qe({}, o, { previousAction: e.previous_action, isCached: e.is_cached }));
+    return ze.initializeFlowState(t, e.flow_name, e, je({}, o, { previousAction: e.previous_action, isCached: e.is_cached }));
   }
   static async fetchState(t, e, o) {
     try {
@@ -2270,18 +2270,18 @@ class Ft {
     return new Ft({ action: t, href: "", inputs: {}, description: "Disabled action" }, e, !1);
   }
   async run(t = null, e = {}) {
-    const { name: o, hanko: i, flowName: r, csrfToken: s, invokedAction: d, excludeAutoSteps: u, cacheKey: c } = this.parentState, { dispatchAfterStateChangeEvent: l = !0 } = e;
+    const { name: o, hanko: i, flowName: a, csrfToken: s, invokedAction: d, excludeAutoSteps: u, cacheKey: c } = this.parentState, { dispatchAfterStateChangeEvent: l = !0 } = e;
     if (!this.enabled) throw new Error(`Action '${this.name}' is not enabled in state '${o}'`);
     if (d) throw new Error(`An action '${d.name}' has already been invoked on state '${d.relatedStateName}'. No further actions can be run.`);
     this.parentState.invokedAction = { name: this.name, relatedStateName: o }, i.relay.dispatchBeforeStateChangeEvent({ state: this.parentState });
-    const m = { input_data: qe({}, Object.keys(this.inputs).reduce((g, k) => {
+    const m = { input_data: je({}, Object.keys(this.inputs).reduce((g, k) => {
       const C = this.inputs[k];
       return C.value !== void 0 && (g[k] = C.value), g;
     }, {}), t), csrf_token: s }, v = await ze.fetchState(i, this.href, m);
-    return this.parentState.removeFromLocalStorage(), ze.initializeFlowState(i, r, v, { dispatchAfterStateChangeEvent: l, excludeAutoSteps: u, previousAction: d, cacheKey: c });
+    return this.parentState.removeFromLocalStorage(), ze.initializeFlowState(i, a, v, { dispatchAfterStateChangeEvent: l, excludeAutoSteps: u, previousAction: d, cacheKey: c });
   }
 }
-class Li extends no {
+class Ti extends no {
   async getCurrent() {
     const t = await this.client.get("/me");
     if (t.status === 401) throw this.client.dispatcher.dispatchSessionExpiredEvent(), new mt();
@@ -2302,11 +2302,11 @@ class Li extends no {
     if (this.client.sessionTokenStorage.removeSessionToken(), this.client.cookie.removeAuthCookie(), this.client.dispatcher.dispatchUserLoggedOutEvent(), t.status !== 401 && !t.ok) throw new Ke();
   }
 }
-class Ni extends bn {
+class Ui extends bn {
   constructor(t, e) {
     super(), this.session = void 0, this.user = void 0, this.cookie = void 0, this.client = void 0, this.relay = void 0;
-    const o = qe({ timeout: 13e3, cookieName: "hanko", localStorageKey: "hanko", sessionCheckInterval: 3e4, sessionCheckChannelName: "hanko-session-check" }, e);
-    this.client = new to(t, o), this.session = new oo(t, o), this.user = new Li(t, o), this.relay = new Ei(t, o), this.cookie = new Pi(o);
+    const o = je({ timeout: 13e3, cookieName: "hanko", localStorageKey: "hanko", sessionCheckInterval: 3e4, sessionCheckChannelName: "hanko-session-check" }, e);
+    this.client = new to(t, o), this.session = new oo(t, o), this.user = new Ti(t, o), this.relay = new Ci(t, o), this.cookie = new Si(o);
   }
   setLang(t) {
     this.client.lang = t;
@@ -2330,47 +2330,47 @@ class Ni extends bn {
     return this.user.logout();
   }
 }
-var Ya = ee(292), Je = ee.n(Ya), Qa = ee(360), Ye = ee.n(Qa), Ga = ee(884), Qe = ee.n(Ga), Xa = ee(88), Ge = ee.n(Xa), an = ee(890), xt = {};
+var Vr = te(292), Je = te.n(Vr), Br = te(360), Ye = te.n(Br), Zr = te(884), Qe = te.n(Zr), Jr = te(88), Ge = te.n(Jr), rn = te(890), xt = {};
 xt.setAttributes = Qe(), xt.insert = (n) => {
   window._hankoStyle = n;
-}, xt.domAPI = Ye(), xt.insertStyleElement = Ge(), Je()(an.A, xt);
-const Kt = an.A && an.A.locals ? an.A.locals : void 0, er = function(n) {
+}, xt.domAPI = Ye(), xt.insertStyleElement = Ge(), Je()(rn.A, xt);
+const Kt = rn.A && rn.A.locals ? rn.A.locals : void 0, Yr = function(n) {
   function t(e) {
-    var o = yi({}, e);
+    var o = fi({}, e);
     return delete o.ref, n(o, e.ref || null);
   }
-  return t.$$typeof = Aa, t.render = n, t.prototype.isReactComponent = t.__f = !0, t.displayName = "ForwardRef(" + (n.displayName || n.name) + ")", t;
+  return t.$$typeof = kr, t.render = n, t.prototype.isReactComponent = t.__f = !0, t.displayName = "ForwardRef(" + (n.displayName || n.name) + ")", t;
 }((n, t) => {
-  const { lang: e, hanko: o, setHanko: i } = (0, f.useContext)($e), { setLang: r } = (0, f.useContext)(J.TranslateContext);
+  const { lang: e, hanko: o, setHanko: i } = (0, f.useContext)($e), { setLang: a } = (0, f.useContext)(J.TranslateContext);
   return (0, f.useEffect)(() => {
-    r(e.replace(/[-]/, "")), i((s) => (s.setLang(e), s));
-  }, [o, e, i, r]), a("section", { part: "container", className: Kt.container, ref: t, children: n.children });
+    a(e.replace(/[-]/, "")), i((s) => (s.setLang(e), s));
+  }, [o, e, i, a]), r("section", { part: "container", className: Kt.container, ref: t, children: n.children });
 });
-var rn = ee(313), At = {};
+var an = te(313), At = {};
 At.setAttributes = Qe(), At.insert = (n) => {
   window._hankoStyle = n;
-}, At.domAPI = Ye(), At.insertStyleElement = Ge(), Je()(rn.A, At);
-const U = rn.A && rn.A.locals ? rn.A.locals : void 0;
-var tr = ee(452), Q = ee.n(tr);
-const nr = ({ size: n, secondary: t, disabled: e }) => a("svg", { id: "icon-apple", xmlns: "http://www.w3.org/2000/svg", width: n, height: n, viewBox: "20.5 16 15 19", className: Q()(U.icon, t && U.secondary, e && U.disabled), children: a("path", { d: "M28.2226562,20.3846154 C29.0546875,20.3846154 30.0976562,19.8048315 30.71875,19.0317864 C31.28125,18.3312142 31.6914062,17.352829 31.6914062,16.3744437 C31.6914062,16.2415766 31.6796875,16.1087095 31.65625,16 C30.7304687,16.0362365 29.6171875,16.640178 28.9492187,17.4494596 C28.421875,18.06548 27.9414062,19.0317864 27.9414062,20.0222505 C27.9414062,20.1671964 27.9648438,20.3121424 27.9765625,20.3604577 C28.0351562,20.3725366 28.1289062,20.3846154 28.2226562,20.3846154 Z M25.2929688,35 C26.4296875,35 26.9335938,34.214876 28.3515625,34.214876 C29.7929688,34.214876 30.109375,34.9758423 31.375,34.9758423 C32.6171875,34.9758423 33.4492188,33.792117 34.234375,32.6325493 C35.1132812,31.3038779 35.4765625,29.9993643 35.5,29.9389701 C35.4179688,29.9148125 33.0390625,28.9122695 33.0390625,26.0979021 C33.0390625,23.6579784 34.9140625,22.5588048 35.0195312,22.474253 C33.7773438,20.6382708 31.890625,20.5899555 31.375,20.5899555 C29.9804688,20.5899555 28.84375,21.4596313 28.1289062,21.4596313 C27.3554688,21.4596313 26.3359375,20.6382708 25.1289062,20.6382708 C22.8320312,20.6382708 20.5,22.5950413 20.5,26.2911634 C20.5,28.5861411 21.3671875,31.013986 22.4335938,32.5842339 C23.3476562,33.9129053 24.1445312,35 25.2929688,35 Z" }) }), or = ({ secondary: n, size: t, fadeOut: e, disabled: o }) => a("svg", { id: "icon-checkmark", xmlns: "http://www.w3.org/2000/svg", viewBox: "4 4 40 40", width: t, height: t, className: Q()(U.checkmark, n && U.secondary, e && U.fadeOut, o && U.disabled), children: a("path", { d: "M21.05 33.1 35.2 18.95l-2.3-2.25-11.85 11.85-6-6-2.25 2.25ZM24 44q-4.1 0-7.75-1.575-3.65-1.575-6.375-4.3-2.725-2.725-4.3-6.375Q4 28.1 4 24q0-4.15 1.575-7.8 1.575-3.65 4.3-6.35 2.725-2.7 6.375-4.275Q19.9 4 24 4q4.15 0 7.8 1.575 3.65 1.575 6.35 4.275 2.7 2.7 4.275 6.35Q44 19.85 44 24q0 4.1-1.575 7.75-1.575 3.65-4.275 6.375t-6.35 4.3Q28.15 44 24 44Zm0-3q7.1 0 12.05-4.975Q41 31.05 41 24q0-7.1-4.95-12.05Q31.1 7 24 7q-7.05 0-12.025 4.95Q7 16.9 7 24q0 7.05 4.975 12.025Q16.95 41 24 41Zm0-17Z" }) }), ir = ({ size: n, secondary: t, disabled: e }) => a("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 -960 960 960", width: n, height: n, className: Q()(U.icon, t && U.secondary, e && U.disabled), children: a("path", { d: "M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z" }) }), ar = ({ size: n, secondary: t, disabled: e }) => a("svg", { id: "icon-custom-provider", xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", width: n, height: n, className: Q()(U.icon, t && U.secondary, e && U.disabled), children: [a("path", { d: "M0 0h24v24H0z", fill: "none" }), a("path", { d: "M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" })] }), rr = ({ size: n, secondary: t, disabled: e }) => a("svg", { id: "icon-discord", fill: "#fff", xmlns: "http://www.w3.org/2000/svg", width: n, height: n, viewBox: "0 0 127.14 96.36", className: Q()(U.icon, t && U.secondary, e && U.disabled), children: a("path", { d: "M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z" }) }), sr = ({ size: n, secondary: t, disabled: e }) => a("svg", { id: "icon-exclamation", xmlns: "http://www.w3.org/2000/svg", viewBox: "5 2 13 20", width: n, height: n, className: Q()(U.exclamationMark, t && U.secondary, e && U.disabled), children: a("path", { d: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" }) }), cr = ({ size: n, secondary: t, disabled: e }) => a("svg", { width: n, height: n, viewBox: "0 0 666.66668 666.66717", xmlns: "http://www.w3.org/2000/svg", children: [a("defs", { id: "defs13", children: a("clipPath", { clipPathUnits: "userSpaceOnUse", id: "clipPath25", children: a("path", { d: "M 0,700 H 700 V 0 H 0 Z", id: "path23" }) }) }), a("g", { id: "g17", transform: "matrix(1.3333333,0,0,-1.3333333,-133.33333,799.99999)", children: a("g", { id: "g19", children: a("g", { id: "g21", clipPath: "url(#clipPath25)", children: [a("g", { id: "g27", transform: "translate(600,350)", children: a("path", { className: Q()(U.facebookIcon, e ? U.disabledOutline : U.outline), d: "m 0,0 c 0,138.071 -111.929,250 -250,250 -138.071,0 -250,-111.929 -250,-250 0,-117.245 80.715,-215.622 189.606,-242.638 v 166.242 h -51.552 V 0 h 51.552 v 32.919 c 0,85.092 38.508,124.532 122.048,124.532 15.838,0 43.167,-3.105 54.347,-6.211 V 81.986 c -5.901,0.621 -16.149,0.932 -28.882,0.932 -40.993,0 -56.832,-15.528 -56.832,-55.9 V 0 h 81.659 l -14.028,-76.396 h -67.631 V -248.169 C -95.927,-233.218 0,-127.818 0,0", id: "path29" }) }), a("g", { id: "g31", transform: "translate(447.9175,273.6036)", children: a("path", { className: Q()(U.facebookIcon, e ? U.disabledLetter : U.letter), d: "M 0,0 14.029,76.396 H -67.63 v 27.019 c 0,40.372 15.838,55.899 56.831,55.899 12.733,0 22.981,-0.31 28.882,-0.931 v 69.253 c -11.18,3.106 -38.509,6.212 -54.347,6.212 -83.539,0 -122.048,-39.441 -122.048,-124.533 V 76.396 h -51.552 V 0 h 51.552 v -166.242 c 19.343,-4.798 39.568,-7.362 60.394,-7.362 10.254,0 20.358,0.632 30.288,1.831 L -67.63,0 Z", id: "path33" }) })] }) }) })] }), lr = ({ size: n, secondary: t, disabled: e }) => a("svg", { id: "icon-github", xmlns: "http://www.w3.org/2000/svg", fill: "#fff", viewBox: "0 0 97.63 96", width: n, height: n, className: Q()(U.icon, t && U.secondary, e && U.disabled), children: [a("path", { d: "M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z" }), " "] }), dr = ({ size: n, disabled: t }) => a("svg", { id: "icon-google", xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", width: n, height: n, className: U.googleIcon, children: [a("path", { className: Q()(U.googleIcon, t ? U.disabled : U.blue), d: "M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" }), a("path", { className: Q()(U.googleIcon, t ? U.disabled : U.green), d: "M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" }), a("path", { className: Q()(U.googleIcon, t ? U.disabled : U.yellow), d: "M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" }), a("path", { className: Q()(U.googleIcon, t ? U.disabled : U.red), d: "M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" }), a("path", { d: "M1 1h22v22H1z", fill: "none" })] }), ur = ({ size: n, secondary: t, disabled: e }) => a("svg", { id: "icon-linkedin", fill: "#fff", xmlns: "http://www.w3.org/2000/svg", width: n, viewBox: "0 0 24 24", height: n, className: Q()(U.icon, t && U.secondary, e && U.disabled), children: a("path", { d: "M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z" }) }), hr = ({ size: n, secondary: t, disabled: e }) => a("svg", { id: "icon-mail", xmlns: "http://www.w3.org/2000/svg", width: n, height: n, viewBox: "0 -960 960 960", className: Q()(U.icon, t && U.secondary, e && U.disabled), children: a("path", { d: "M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z" }) }), pr = ({ size: n, disabled: t }) => a("svg", { id: "icon-microsoft", xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", width: n, height: n, className: U.microsoftIcon, children: [a("rect", { className: Q()(U.microsoftIcon, t ? U.disabled : U.blue), x: "1", y: "1", width: "9", height: "9" }), a("rect", { className: Q()(U.microsoftIcon, t ? U.disabled : U.green), x: "1", y: "11", width: "9", height: "9" }), a("rect", { className: Q()(U.microsoftIcon, t ? U.disabled : U.yellow), x: "11", y: "1", width: "9", height: "9" }), a("rect", { className: Q()(U.microsoftIcon, t ? U.disabled : U.red), x: "11", y: "11", width: "9", height: "9" })] }), mr = ({ size: n, secondary: t, disabled: e }) => a("svg", { id: "icon-passkey", xmlns: "http://www.w3.org/2000/svg", viewBox: "3 1.5 19.5 19", width: n, height: n, className: Q()(U.icon, t && U.secondary, e && U.disabled), children: a("g", { id: "icon-passkey-all", children: [a("circle", { id: "icon-passkey-head", cx: "10.5", cy: "6", r: "4.5" }), a("path", { id: "icon-passkey-key", d: "M22.5,10.5a3.5,3.5,0,1,0-5,3.15V19L19,20.5,21.5,18,20,16.5,21.5,15l-1.24-1.24A3.5,3.5,0,0,0,22.5,10.5Zm-3.5,0a1,1,0,1,1,1-1A1,1,0,0,1,19,10.5Z" }), a("path", { id: "icon-passkey-body", d: "M14.44,12.52A6,6,0,0,0,12,12H9a6,6,0,0,0-6,6v2H16V14.49A5.16,5.16,0,0,1,14.44,12.52Z" })] }) }), fr = ({ size: n, secondary: t, disabled: e }) => a("svg", { id: "icon-password", xmlns: "http://www.w3.org/2000/svg", width: n, height: n, viewBox: "0 -960 960 960", className: Q()(U.icon, t && U.secondary, e && U.disabled), children: a("path", { d: "M80-200v-80h800v80H80Zm46-242-52-30 34-60H40v-60h68l-34-58 52-30 34 58 34-58 52 30-34 58h68v60h-68l34 60-52 30-34-60-34 60Zm320 0-52-30 34-60h-68v-60h68l-34-58 52-30 34 58 34-58 52 30-34 58h68v60h-68l34 60-52 30-34-60-34 60Zm320 0-52-30 34-60h-68v-60h68l-34-58 52-30 34 58 34-58 52 30-34 58h68v60h-68l34 60-52 30-34-60-34 60Z" }) }), gr = ({ size: n, secondary: t, disabled: e }) => a("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 -960 960 960", width: n, height: n, className: Q()(U.icon, t && U.secondary, e && U.disabled), children: a("path", { d: "M80-680v-200h200v80H160v120H80Zm0 600v-200h80v120h120v80H80Zm600 0v-80h120v-120h80v200H680Zm120-600v-120H680v-80h200v200h-80ZM700-260h60v60h-60v-60Zm0-120h60v60h-60v-60Zm-60 60h60v60h-60v-60Zm-60 60h60v60h-60v-60Zm-60-60h60v60h-60v-60Zm120-120h60v60h-60v-60Zm-60 60h60v60h-60v-60Zm-60-60h60v60h-60v-60Zm240-320v240H520v-240h240ZM440-440v240H200v-240h240Zm0-320v240H200v-240h240Zm-60 500v-120H260v120h120Zm0-320v-120H260v120h120Zm320 0v-120H580v120h120Z" }) }), vr = ({ size: n, secondary: t, disabled: e }) => a("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 -960 960 960", width: n, height: n, className: Q()(U.icon, t && U.secondary, e && U.disabled), children: a("path", { d: "M280-240q-100 0-170-70T40-480q0-100 70-170t170-70q66 0 121 33t87 87h432v240h-80v120H600v-120H488q-32 54-87 87t-121 33Zm0-80q66 0 106-40.5t48-79.5h246v120h80v-120h80v-80H434q-8-39-48-79.5T280-640q-66 0-113 47t-47 113q0 66 47 113t113 47Zm0-80q33 0 56.5-23.5T360-480q0-33-23.5-56.5T280-560q-33 0-56.5 23.5T200-480q0 33 23.5 56.5T280-400Zm0-80Z" }) }), _r = ({ size: n, disabled: t }) => a("svg", { id: "icon-spinner", xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", width: n, height: n, className: Q()(U.loadingSpinner, t && U.disabled), children: [a("path", { d: "M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z", opacity: ".25" }), a("path", { d: "M10.72,19.9a8,8,0,0,1-6.5-9.79A7.77,7.77,0,0,1,10.4,4.16a8,8,0,0,1,9.49,6.52A1.54,1.54,0,0,0,21.38,12h.13a1.37,1.37,0,0,0,1.38-1.54,11,11,0,1,0-12.7,12.39A1.54,1.54,0,0,0,12,21.34h0A1.47,1.47,0,0,0,10.72,19.9Z" })] }), Wt = ({ name: n, secondary: t, size: e = 18, fadeOut: o, disabled: i }) => a(jn[n], { size: e, secondary: t, fadeOut: o, disabled: i }), ao = ({ children: n, isLoading: t, isSuccess: e, fadeOut: o, secondary: i, hasIcon: r, maxWidth: s }) => a(b.Fragment, { children: a("div", t ? { className: Q()(U.loadingSpinnerWrapper, U.centerContent, s && U.maxWidth), children: a(Wt, { name: "spinner", secondary: i }) } : e ? { className: Q()(U.loadingSpinnerWrapper, U.centerContent, s && U.maxWidth), children: a(Wt, { name: "checkmark", secondary: i, fadeOut: o }) } : { className: r ? U.loadingSpinnerWrapperIcon : U.loadingSpinnerWrapper, children: n }) }), yr = () => a(ao, { isLoading: !0 }), Ee = (n) => {
+}, At.domAPI = Ye(), At.insertStyleElement = Ge(), Je()(an.A, At);
+const U = an.A && an.A.locals ? an.A.locals : void 0;
+var Qr = te(452), Q = te.n(Qr);
+const Gr = ({ size: n, secondary: t, disabled: e }) => r("svg", { id: "icon-apple", xmlns: "http://www.w3.org/2000/svg", width: n, height: n, viewBox: "20.5 16 15 19", className: Q()(U.icon, t && U.secondary, e && U.disabled), children: r("path", { d: "M28.2226562,20.3846154 C29.0546875,20.3846154 30.0976562,19.8048315 30.71875,19.0317864 C31.28125,18.3312142 31.6914062,17.352829 31.6914062,16.3744437 C31.6914062,16.2415766 31.6796875,16.1087095 31.65625,16 C30.7304687,16.0362365 29.6171875,16.640178 28.9492187,17.4494596 C28.421875,18.06548 27.9414062,19.0317864 27.9414062,20.0222505 C27.9414062,20.1671964 27.9648438,20.3121424 27.9765625,20.3604577 C28.0351562,20.3725366 28.1289062,20.3846154 28.2226562,20.3846154 Z M25.2929688,35 C26.4296875,35 26.9335938,34.214876 28.3515625,34.214876 C29.7929688,34.214876 30.109375,34.9758423 31.375,34.9758423 C32.6171875,34.9758423 33.4492188,33.792117 34.234375,32.6325493 C35.1132812,31.3038779 35.4765625,29.9993643 35.5,29.9389701 C35.4179688,29.9148125 33.0390625,28.9122695 33.0390625,26.0979021 C33.0390625,23.6579784 34.9140625,22.5588048 35.0195312,22.474253 C33.7773438,20.6382708 31.890625,20.5899555 31.375,20.5899555 C29.9804688,20.5899555 28.84375,21.4596313 28.1289062,21.4596313 C27.3554688,21.4596313 26.3359375,20.6382708 25.1289062,20.6382708 C22.8320312,20.6382708 20.5,22.5950413 20.5,26.2911634 C20.5,28.5861411 21.3671875,31.013986 22.4335938,32.5842339 C23.3476562,33.9129053 24.1445312,35 25.2929688,35 Z" }) }), Xr = ({ secondary: n, size: t, fadeOut: e, disabled: o }) => r("svg", { id: "icon-checkmark", xmlns: "http://www.w3.org/2000/svg", viewBox: "4 4 40 40", width: t, height: t, className: Q()(U.checkmark, n && U.secondary, e && U.fadeOut, o && U.disabled), children: r("path", { d: "M21.05 33.1 35.2 18.95l-2.3-2.25-11.85 11.85-6-6-2.25 2.25ZM24 44q-4.1 0-7.75-1.575-3.65-1.575-6.375-4.3-2.725-2.725-4.3-6.375Q4 28.1 4 24q0-4.15 1.575-7.8 1.575-3.65 4.3-6.35 2.725-2.7 6.375-4.275Q19.9 4 24 4q4.15 0 7.8 1.575 3.65 1.575 6.35 4.275 2.7 2.7 4.275 6.35Q44 19.85 44 24q0 4.1-1.575 7.75-1.575 3.65-4.275 6.375t-6.35 4.3Q28.15 44 24 44Zm0-3q7.1 0 12.05-4.975Q41 31.05 41 24q0-7.1-4.95-12.05Q31.1 7 24 7q-7.05 0-12.025 4.95Q7 16.9 7 24q0 7.05 4.975 12.025Q16.95 41 24 41Zm0-17Z" }) }), ea = ({ size: n, secondary: t, disabled: e }) => r("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 -960 960 960", width: n, height: n, className: Q()(U.icon, t && U.secondary, e && U.disabled), children: r("path", { d: "M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z" }) }), ta = ({ size: n, secondary: t, disabled: e }) => r("svg", { id: "icon-custom-provider", xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", width: n, height: n, className: Q()(U.icon, t && U.secondary, e && U.disabled), children: [r("path", { d: "M0 0h24v24H0z", fill: "none" }), r("path", { d: "M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" })] }), na = ({ size: n, secondary: t, disabled: e }) => r("svg", { id: "icon-discord", fill: "#fff", xmlns: "http://www.w3.org/2000/svg", width: n, height: n, viewBox: "0 0 127.14 96.36", className: Q()(U.icon, t && U.secondary, e && U.disabled), children: r("path", { d: "M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z" }) }), oa = ({ size: n, secondary: t, disabled: e }) => r("svg", { id: "icon-exclamation", xmlns: "http://www.w3.org/2000/svg", viewBox: "5 2 13 20", width: n, height: n, className: Q()(U.exclamationMark, t && U.secondary, e && U.disabled), children: r("path", { d: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" }) }), ia = ({ size: n, secondary: t, disabled: e }) => r("svg", { width: n, height: n, viewBox: "0 0 666.66668 666.66717", xmlns: "http://www.w3.org/2000/svg", children: [r("defs", { id: "defs13", children: r("clipPath", { clipPathUnits: "userSpaceOnUse", id: "clipPath25", children: r("path", { d: "M 0,700 H 700 V 0 H 0 Z", id: "path23" }) }) }), r("g", { id: "g17", transform: "matrix(1.3333333,0,0,-1.3333333,-133.33333,799.99999)", children: r("g", { id: "g19", children: r("g", { id: "g21", clipPath: "url(#clipPath25)", children: [r("g", { id: "g27", transform: "translate(600,350)", children: r("path", { className: Q()(U.facebookIcon, e ? U.disabledOutline : U.outline), d: "m 0,0 c 0,138.071 -111.929,250 -250,250 -138.071,0 -250,-111.929 -250,-250 0,-117.245 80.715,-215.622 189.606,-242.638 v 166.242 h -51.552 V 0 h 51.552 v 32.919 c 0,85.092 38.508,124.532 122.048,124.532 15.838,0 43.167,-3.105 54.347,-6.211 V 81.986 c -5.901,0.621 -16.149,0.932 -28.882,0.932 -40.993,0 -56.832,-15.528 -56.832,-55.9 V 0 h 81.659 l -14.028,-76.396 h -67.631 V -248.169 C -95.927,-233.218 0,-127.818 0,0", id: "path29" }) }), r("g", { id: "g31", transform: "translate(447.9175,273.6036)", children: r("path", { className: Q()(U.facebookIcon, e ? U.disabledLetter : U.letter), d: "M 0,0 14.029,76.396 H -67.63 v 27.019 c 0,40.372 15.838,55.899 56.831,55.899 12.733,0 22.981,-0.31 28.882,-0.931 v 69.253 c -11.18,3.106 -38.509,6.212 -54.347,6.212 -83.539,0 -122.048,-39.441 -122.048,-124.533 V 76.396 h -51.552 V 0 h 51.552 v -166.242 c 19.343,-4.798 39.568,-7.362 60.394,-7.362 10.254,0 20.358,0.632 30.288,1.831 L -67.63,0 Z", id: "path33" }) })] }) }) })] }), ra = ({ size: n, secondary: t, disabled: e }) => r("svg", { id: "icon-github", xmlns: "http://www.w3.org/2000/svg", fill: "#fff", viewBox: "0 0 97.63 96", width: n, height: n, className: Q()(U.icon, t && U.secondary, e && U.disabled), children: [r("path", { d: "M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z" }), " "] }), aa = ({ size: n, disabled: t }) => r("svg", { id: "icon-google", xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", width: n, height: n, className: U.googleIcon, children: [r("path", { className: Q()(U.googleIcon, t ? U.disabled : U.blue), d: "M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" }), r("path", { className: Q()(U.googleIcon, t ? U.disabled : U.green), d: "M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" }), r("path", { className: Q()(U.googleIcon, t ? U.disabled : U.yellow), d: "M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" }), r("path", { className: Q()(U.googleIcon, t ? U.disabled : U.red), d: "M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" }), r("path", { d: "M1 1h22v22H1z", fill: "none" })] }), sa = ({ size: n, secondary: t, disabled: e }) => r("svg", { id: "icon-linkedin", fill: "#fff", xmlns: "http://www.w3.org/2000/svg", width: n, viewBox: "0 0 24 24", height: n, className: Q()(U.icon, t && U.secondary, e && U.disabled), children: r("path", { d: "M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z" }) }), ca = ({ size: n, secondary: t, disabled: e }) => r("svg", { id: "icon-mail", xmlns: "http://www.w3.org/2000/svg", width: n, height: n, viewBox: "0 -960 960 960", className: Q()(U.icon, t && U.secondary, e && U.disabled), children: r("path", { d: "M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z" }) }), la = ({ size: n, disabled: t }) => r("svg", { id: "icon-microsoft", xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", width: n, height: n, className: U.microsoftIcon, children: [r("rect", { className: Q()(U.microsoftIcon, t ? U.disabled : U.blue), x: "1", y: "1", width: "9", height: "9" }), r("rect", { className: Q()(U.microsoftIcon, t ? U.disabled : U.green), x: "1", y: "11", width: "9", height: "9" }), r("rect", { className: Q()(U.microsoftIcon, t ? U.disabled : U.yellow), x: "11", y: "1", width: "9", height: "9" }), r("rect", { className: Q()(U.microsoftIcon, t ? U.disabled : U.red), x: "11", y: "11", width: "9", height: "9" })] }), da = ({ size: n, secondary: t, disabled: e }) => r("svg", { id: "icon-passkey", xmlns: "http://www.w3.org/2000/svg", viewBox: "3 1.5 19.5 19", width: n, height: n, className: Q()(U.icon, t && U.secondary, e && U.disabled), children: r("g", { id: "icon-passkey-all", children: [r("circle", { id: "icon-passkey-head", cx: "10.5", cy: "6", r: "4.5" }), r("path", { id: "icon-passkey-key", d: "M22.5,10.5a3.5,3.5,0,1,0-5,3.15V19L19,20.5,21.5,18,20,16.5,21.5,15l-1.24-1.24A3.5,3.5,0,0,0,22.5,10.5Zm-3.5,0a1,1,0,1,1,1-1A1,1,0,0,1,19,10.5Z" }), r("path", { id: "icon-passkey-body", d: "M14.44,12.52A6,6,0,0,0,12,12H9a6,6,0,0,0-6,6v2H16V14.49A5.16,5.16,0,0,1,14.44,12.52Z" })] }) }), ua = ({ size: n, secondary: t, disabled: e }) => r("svg", { id: "icon-password", xmlns: "http://www.w3.org/2000/svg", width: n, height: n, viewBox: "0 -960 960 960", className: Q()(U.icon, t && U.secondary, e && U.disabled), children: r("path", { d: "M80-200v-80h800v80H80Zm46-242-52-30 34-60H40v-60h68l-34-58 52-30 34 58 34-58 52 30-34 58h68v60h-68l34 60-52 30-34-60-34 60Zm320 0-52-30 34-60h-68v-60h68l-34-58 52-30 34 58 34-58 52 30-34 58h68v60h-68l34 60-52 30-34-60-34 60Zm320 0-52-30 34-60h-68v-60h68l-34-58 52-30 34 58 34-58 52 30-34 58h68v60h-68l34 60-52 30-34-60-34 60Z" }) }), ha = ({ size: n, secondary: t, disabled: e }) => r("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 -960 960 960", width: n, height: n, className: Q()(U.icon, t && U.secondary, e && U.disabled), children: r("path", { d: "M80-680v-200h200v80H160v120H80Zm0 600v-200h80v120h120v80H80Zm600 0v-80h120v-120h80v200H680Zm120-600v-120H680v-80h200v200h-80ZM700-260h60v60h-60v-60Zm0-120h60v60h-60v-60Zm-60 60h60v60h-60v-60Zm-60 60h60v60h-60v-60Zm-60-60h60v60h-60v-60Zm120-120h60v60h-60v-60Zm-60 60h60v60h-60v-60Zm-60-60h60v60h-60v-60Zm240-320v240H520v-240h240ZM440-440v240H200v-240h240Zm0-320v240H200v-240h240Zm-60 500v-120H260v120h120Zm0-320v-120H260v120h120Zm320 0v-120H580v120h120Z" }) }), pa = ({ size: n, secondary: t, disabled: e }) => r("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 -960 960 960", width: n, height: n, className: Q()(U.icon, t && U.secondary, e && U.disabled), children: r("path", { d: "M280-240q-100 0-170-70T40-480q0-100 70-170t170-70q66 0 121 33t87 87h432v240h-80v120H600v-120H488q-32 54-87 87t-121 33Zm0-80q66 0 106-40.5t48-79.5h246v120h80v-120h80v-80H434q-8-39-48-79.5T280-640q-66 0-113 47t-47 113q0 66 47 113t113 47Zm0-80q33 0 56.5-23.5T360-480q0-33-23.5-56.5T280-560q-33 0-56.5 23.5T200-480q0 33 23.5 56.5T280-400Zm0-80Z" }) }), ma = ({ size: n, disabled: t }) => r("svg", { id: "icon-spinner", xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", width: n, height: n, className: Q()(U.loadingSpinner, t && U.disabled), children: [r("path", { d: "M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z", opacity: ".25" }), r("path", { d: "M10.72,19.9a8,8,0,0,1-6.5-9.79A7.77,7.77,0,0,1,10.4,4.16a8,8,0,0,1,9.49,6.52A1.54,1.54,0,0,0,21.38,12h.13a1.37,1.37,0,0,0,1.38-1.54,11,11,0,1,0-12.7,12.39A1.54,1.54,0,0,0,12,21.34h0A1.47,1.47,0,0,0,10.72,19.9Z" })] }), Wt = ({ name: n, secondary: t, size: e = 18, fadeOut: o, disabled: i }) => r(qn[n], { size: e, secondary: t, fadeOut: o, disabled: i }), ro = ({ children: n, isLoading: t, isSuccess: e, fadeOut: o, secondary: i, hasIcon: a, maxWidth: s }) => r(b.Fragment, { children: r("div", t ? { className: Q()(U.loadingSpinnerWrapper, U.centerContent, s && U.maxWidth), children: r(Wt, { name: "spinner", secondary: i }) } : e ? { className: Q()(U.loadingSpinnerWrapper, U.centerContent, s && U.maxWidth), children: r(Wt, { name: "checkmark", secondary: i, fadeOut: o }) } : { className: a ? U.loadingSpinnerWrapperIcon : U.loadingSpinnerWrapper, children: n }) }), fa = () => r(ro, { isLoading: !0 }), Ee = (n) => {
   const [t, e] = (0, f.useState)(n);
   return (0, f.useEffect)(() => {
     n && e(n);
   }, [n]), { flowState: t };
 };
-var sn = ee(681), Pt = {};
+var sn = te(681), Pt = {};
 Pt.setAttributes = Qe(), Pt.insert = (n) => {
   window._hankoStyle = n;
 }, Pt.domAPI = Ye(), Pt.insertStyleElement = Ge(), Je()(sn.A, Pt);
-const Ce = sn.A && sn.A.locals ? sn.A.locals : void 0, Mi = (n, t, e) => {
-  const { hanko: o, setUIState: i, isOwnFlow: r } = (0, f.useContext)($e);
+const xe = sn.A && sn.A.locals ? sn.A.locals : void 0, Di = (n, t, e) => {
+  const { hanko: o, setUIState: i, isOwnFlow: a } = (0, f.useContext)($e);
   (0, f.useEffect)(() => o.onBeforeStateChange(({ state: s }) => {
-    n && r(s) && (i((d) => Object.assign(Object.assign({}, d), { isDisabled: !0, error: void 0 })), t(s.invokedAction.name == n.name));
-  }), [n, o, r, t, i]), (0, f.useEffect)(() => o.onAfterStateChange(({ state: s }) => {
+    n && a(s) && (i((d) => Object.assign(Object.assign({}, d), { isDisabled: !0, error: void 0 })), t(s.invokedAction.name == n.name));
+  }), [n, o, a, t, i]), (0, f.useEffect)(() => o.onAfterStateChange(({ state: s }) => {
     var d;
-    n && r(s) && (e(((d = s.previousAction) === null || d === void 0 ? void 0 : d.name) == n.name), t(!1));
-  }), [o, e, t, n, r]);
-}, Ri = (0, b.createContext)({}), te = ({ onSubmit: n, children: t, hidden: e = !1, maxWidth: o, flowAction: i }) => a(Ri.Provider, { value: { flowAction: i }, children: i && i.enabled && !e ? a("form", { onSubmit: n || ((r) => function(s, d, u, c) {
+    n && a(s) && (e(((d = s.previousAction) === null || d === void 0 ? void 0 : d.name) == n.name), t(!1));
+  }), [o, e, t, n, a]);
+}, $i = (0, b.createContext)({}), oe = ({ onSubmit: n, children: t, hidden: e = !1, maxWidth: o, flowAction: i }) => r($i.Provider, { value: { flowAction: i }, children: i && i.enabled && !e ? r("form", { onSubmit: n || ((a) => function(s, d, u, c) {
   return new (u || (u = Promise))(function(l, m) {
     function v(C) {
       try {
@@ -2395,26 +2395,26 @@ const Ce = sn.A && sn.A.locals ? sn.A.locals : void 0, Mi = (n, t, e) => {
     k((c = c.apply(s, [])).next());
   });
 }(void 0, void 0, void 0, function* () {
-  return r.preventDefault(), yield i.run();
-})), className: Ce.form, children: a("ul", { className: Ce.ul, children: (0, b.toChildArray)(t).map((r, s) => a("li", { part: "form-item", className: Q()(Ce.li, o ? Ce.maxWidth : null), children: r }, s)) }) }) : null }), ne = (n) => {
-  var { title: t, children: e, secondary: o, dangerous: i, autofocus: r, showLastUsed: s, onClick: d, icon: u, showSuccessIcon: c } = n, l = function(O, M) {
+  return a.preventDefault(), yield i.run();
+})), className: xe.form, children: r("ul", { className: xe.ul, children: (0, b.toChildArray)(t).map((a, s) => r("li", { part: "form-item", className: Q()(xe.li, o ? xe.maxWidth : null), children: a }, s)) }) }) : null }), ie = (n) => {
+  var { title: t, children: e, secondary: o, dangerous: i, autofocus: a, showLastUsed: s, onClick: d, icon: u, showSuccessIcon: c } = n, l = function(I, M) {
     var z = {};
-    for (var F in O) Object.prototype.hasOwnProperty.call(O, F) && M.indexOf(F) < 0 && (z[F] = O[F]);
-    if (O != null && typeof Object.getOwnPropertySymbols == "function") {
+    for (var F in I) Object.prototype.hasOwnProperty.call(I, F) && M.indexOf(F) < 0 && (z[F] = I[F]);
+    if (I != null && typeof Object.getOwnPropertySymbols == "function") {
       var V = 0;
-      for (F = Object.getOwnPropertySymbols(O); V < F.length; V++) M.indexOf(F[V]) < 0 && Object.prototype.propertyIsEnumerable.call(O, F[V]) && (z[F[V]] = O[F[V]]);
+      for (F = Object.getOwnPropertySymbols(I); V < F.length; V++) M.indexOf(F[V]) < 0 && Object.prototype.propertyIsEnumerable.call(I, F[V]) && (z[F[V]] = I[F[V]]);
     }
     return z;
   }(n, ["title", "children", "secondary", "dangerous", "autofocus", "showLastUsed", "onClick", "icon", "showSuccessIcon"]);
-  const m = (0, f.useRef)(null), { uiState: v } = (0, f.useContext)($e), { t: g } = (0, f.useContext)(J.TranslateContext), [k, C] = (0, f.useState)(!1), [x, D] = (0, f.useState)(!1), { flowAction: K } = (0, f.useContext)(Ri);
-  Mi(K, C, D), (0, f.useEffect)(() => {
-    const { current: O } = m;
-    O && r && O.focus();
-  }, [r]);
+  const m = (0, f.useRef)(null), { uiState: v } = (0, f.useContext)($e), { t: g } = (0, f.useContext)(J.TranslateContext), [k, C] = (0, f.useState)(!1), [x, D] = (0, f.useState)(!1), { flowAction: K } = (0, f.useContext)($i);
+  Di(K, C, D), (0, f.useEffect)(() => {
+    const { current: I } = m;
+    I && a && I.focus();
+  }, [a]);
   const w = (0, f.useMemo)(() => c && (x || l.isSuccess), [x, l, c]), E = (0, f.useMemo)(() => v.isDisabled || l.disabled, [l, v]);
-  return a("button", { part: i ? "button dangerous-button" : o ? "button secondary-button" : "button primary-button", title: t, ref: m, type: "submit", disabled: E, onClick: d, className: Q()(Ce.button, i ? Ce.dangerous : o ? Ce.secondary : Ce.primary), "data-bubble": s ? g("labels.lastUsed") : void 0, children: a(ao, { isLoading: k, isSuccess: w, secondary: !0, hasIcon: !!u, maxWidth: !0, children: [u ? a(Wt, { name: u, secondary: o, disabled: E }) : null, a("div", { className: Ce.caption, children: a("span", { children: e }) })] }) });
+  return r("button", { part: i ? "button dangerous-button" : o ? "button secondary-button" : "button primary-button", title: t, ref: m, type: "submit", disabled: E, onClick: d, className: Q()(xe.button, i ? xe.dangerous : o ? xe.secondary : xe.primary), "data-bubble": s ? g("labels.lastUsed") : void 0, children: r(ro, { isLoading: k, isSuccess: w, secondary: !0, hasIcon: !!u, maxWidth: !0, children: [u ? r(Wt, { name: u, secondary: o, disabled: E }) : null, r("div", { className: xe.caption, children: r("span", { children: e }) })] }) });
 }, Le = (n) => {
-  var t, e, o, i, r, { label: s } = n, d = function(g, k) {
+  var t, e, o, i, a, { label: s } = n, d = function(g, k) {
     var C = {};
     for (var x in g) Object.prototype.hasOwnProperty.call(g, x) && k.indexOf(x) < 0 && (C[x] = g[x]);
     if (g != null && typeof Object.getOwnPropertySymbols == "function") {
@@ -2432,20 +2432,20 @@ const Ce = sn.A && sn.A.locals ? sn.A.locals : void 0, Mi = (n, t, e) => {
     var g;
     return d.markOptional && !(!((g = d.flowInput) === null || g === void 0) && g.required) ? `${d.placeholder} (${l("labels.optional")})` : d.placeholder;
   }, [d.markOptional, d.placeholder, d.flowInput, l]);
-  return a("div", { className: Ce.inputWrapper, children: a("input", Object.assign({ part: "input text-input", required: (t = d.flowInput) === null || t === void 0 ? void 0 : t.required, maxLength: (e = d.flowInput) === null || e === void 0 ? void 0 : e.max_length, minLength: (o = d.flowInput) === null || o === void 0 ? void 0 : o.min_length, hidden: (i = d.flowInput) === null || i === void 0 ? void 0 : i.hidden }, d, { ref: u, "aria-label": v, placeholder: v, className: Q()(Ce.input, !!(!((r = d.flowInput) === null || r === void 0) && r.error) && d.markError && Ce.error), disabled: m })) });
-}, ke = ({ children: n }) => a("section", { className: Kt.content, children: n });
-var cn = ee(751), Et = {};
+  return r("div", { className: xe.inputWrapper, children: r("input", Object.assign({ part: "input text-input", required: (t = d.flowInput) === null || t === void 0 ? void 0 : t.required, maxLength: (e = d.flowInput) === null || e === void 0 ? void 0 : e.max_length, minLength: (o = d.flowInput) === null || o === void 0 ? void 0 : o.min_length, hidden: (i = d.flowInput) === null || i === void 0 ? void 0 : i.hidden }, d, { ref: u, "aria-label": v, placeholder: v, className: Q()(xe.input, !!(!((a = d.flowInput) === null || a === void 0) && a.error) && d.markError && xe.error), disabled: m })) });
+}, Se = ({ children: n }) => r("section", { className: Kt.content, children: n });
+var cn = te(751), Et = {};
 Et.setAttributes = Qe(), Et.insert = (n) => {
   window._hankoStyle = n;
 }, Et.domAPI = Ye(), Et.insertStyleElement = Ge(), Je()(cn.A, Et);
-const Mt = cn.A && cn.A.locals ? cn.A.locals : void 0, ro = ({ children: n, hidden: t }) => t ? null : a("section", { part: "divider", className: Mt.divider, children: [a("div", { part: "divider-line", className: Mt.line }), n ? a("div", { part: "divider-text", class: Mt.text, children: n }) : null, a("div", { part: "divider-line", className: Mt.line })] });
-var ln = ee(217), Ot = {};
-Ot.setAttributes = Qe(), Ot.insert = (n) => {
+const Mt = cn.A && cn.A.locals ? cn.A.locals : void 0, ao = ({ children: n, hidden: t }) => t ? null : r("section", { part: "divider", className: Mt.divider, children: [r("div", { part: "divider-line", className: Mt.line }), n ? r("div", { part: "divider-text", class: Mt.text, children: n }) : null, r("div", { part: "divider-line", className: Mt.line })] });
+var ln = te(217), It = {};
+It.setAttributes = Qe(), It.insert = (n) => {
   window._hankoStyle = n;
-}, Ot.domAPI = Ye(), Ot.insertStyleElement = Ge(), Je()(ln.A, Ot);
-const zi = ln.A && ln.A.locals ? ln.A.locals : void 0, Se = ({ state: n, error: t, flowError: e }) => {
+}, It.domAPI = Ye(), It.insertStyleElement = Ge(), Je()(ln.A, It);
+const Li = ln.A && ln.A.locals ? ln.A.locals : void 0, Ce = ({ state: n, error: t, flowError: e }) => {
   var o, i;
-  const { t: r } = (0, f.useContext)(J.TranslateContext), { uiState: s, setUIState: d } = (0, f.useContext)($e);
+  const { t: a } = (0, f.useContext)(J.TranslateContext), { uiState: s, setUIState: d } = (0, f.useContext)($e);
   return (0, f.useEffect)(() => {
     var u, c;
     if (((u = n == null ? void 0 : n.error) === null || u === void 0 ? void 0 : u.code) == "form_data_invalid_error") for (const l of Object.values(n == null ? void 0 : n.actions)) {
@@ -2454,102 +2454,102 @@ const zi = ln.A && ln.A.locals ? ln.A.locals : void 0, Se = ({ state: n, error: 
       m || d(Object.assign(Object.assign({}, s), { error: n.error }));
     }
     else n != null && n.error && d(Object.assign(Object.assign({}, s), { error: n == null ? void 0 : n.error }));
-  }, [n]), a("section", { part: "error", className: zi.errorBox, hidden: !(!((o = s.error) === null || o === void 0) && o.code) && !(e != null && e.code) && !t, children: [a("span", { children: a(Wt, { name: "exclamation", size: 15 }) }), a("span", { id: "errorMessage", part: "error-text", children: r(t ? `errors.${t.code}` : `flowErrors.${((i = s.error) === null || i === void 0 ? void 0 : i.code) || (e == null ? void 0 : e.code)}`) })] });
+  }, [n]), r("section", { part: "error", className: Li.errorBox, hidden: !(!((o = s.error) === null || o === void 0) && o.code) && !(e != null && e.code) && !t, children: [r("span", { children: r(Wt, { name: "exclamation", size: 15 }) }), r("span", { id: "errorMessage", part: "error-text", children: a(t ? `errors.${t.code}` : `flowErrors.${((i = s.error) === null || i === void 0 ? void 0 : i.code) || (e == null ? void 0 : e.code)}`) })] });
 };
-var dn = ee(547), It = {};
-It.setAttributes = Qe(), It.insert = (n) => {
+var dn = te(547), Ot = {};
+Ot.setAttributes = Qe(), Ot.insert = (n) => {
   window._hankoStyle = n;
-}, It.domAPI = Ye(), It.insertStyleElement = Ge(), Je()(dn.A, It);
-const _n = dn.A && dn.A.locals ? dn.A.locals : void 0, de = ({ children: n }) => a("h1", { part: "headline1", className: Q()(_n.headline, _n.grade1), children: n });
-var un = ee(579), Tt = {};
+}, Ot.domAPI = Ye(), Ot.insertStyleElement = Ge(), Je()(dn.A, Ot);
+const _n = dn.A && dn.A.locals ? dn.A.locals : void 0, de = ({ children: n }) => r("h1", { part: "headline1", className: Q()(_n.headline, _n.grade1), children: n });
+var un = te(579), Tt = {};
 Tt.setAttributes = Qe(), Tt.insert = (n) => {
   window._hankoStyle = n;
 }, Tt.domAPI = Ye(), Tt.insertStyleElement = Ge(), Je()(un.A, Tt);
 const Gt = un.A && un.A.locals ? un.A.locals : void 0, Fn = (n) => {
-  var { loadingSpinnerPosition: t, dangerous: e = !1, onClick: o, flowAction: i } = n, r = function(M, z) {
+  var { loadingSpinnerPosition: t, dangerous: e = !1, onClick: o, flowAction: i } = n, a = function(M, z) {
     var F = {};
     for (var V in M) Object.prototype.hasOwnProperty.call(M, V) && z.indexOf(V) < 0 && (F[V] = M[V]);
     if (M != null && typeof Object.getOwnPropertySymbols == "function") {
-      var X = 0;
-      for (V = Object.getOwnPropertySymbols(M); X < V.length; X++) z.indexOf(V[X]) < 0 && Object.prototype.propertyIsEnumerable.call(M, V[X]) && (F[V[X]] = M[V[X]]);
+      var ee = 0;
+      for (V = Object.getOwnPropertySymbols(M); ee < V.length; ee++) z.indexOf(V[ee]) < 0 && Object.prototype.propertyIsEnumerable.call(M, V[ee]) && (F[V[ee]] = M[V[ee]]);
     }
     return F;
   }(n, ["loadingSpinnerPosition", "dangerous", "onClick", "flowAction"]);
   const { t: s } = (0, f.useContext)(J.TranslateContext), { uiState: d } = (0, f.useContext)($e), [u, c] = (0, f.useState)(), [l, m] = (0, f.useState)(!1), [v, g] = (0, f.useState)(!1);
   let k;
-  o || (o = (M) => function(z, F, V, X) {
+  o || (o = (M) => function(z, F, V, ee) {
     return new (V || (V = Promise))(function(N, fe) {
-      function _e(re) {
+      function _e(ae) {
         try {
-          le(X.next(re));
+          le(ee.next(ae));
         } catch (ye) {
           fe(ye);
         }
       }
-      function ue(re) {
+      function ue(ae) {
         try {
-          le(X.throw(re));
+          le(ee.throw(ae));
         } catch (ye) {
           fe(ye);
         }
       }
-      function le(re) {
+      function le(ae) {
         var ye;
-        re.done ? N(re.value) : (ye = re.value, ye instanceof V ? ye : new V(function(Ne) {
+        ae.done ? N(ae.value) : (ye = ae.value, ye instanceof V ? ye : new V(function(Ne) {
           Ne(ye);
         })).then(_e, ue);
       }
-      le((X = X.apply(z, [])).next());
+      le((ee = ee.apply(z, [])).next());
     });
   }(void 0, void 0, void 0, function* () {
     return M.preventDefault(), yield i == null ? void 0 : i.run();
-  })), Mi(i, m, g);
+  })), Di(i, m, g);
   const C = (M) => {
     M.preventDefault(), c(!0);
   }, x = (M) => {
     M.preventDefault(), c(!1);
-  }, D = (0, f.useMemo)(() => l || r.isLoading, [l, r]), K = (0, f.useMemo)(() => v || r.isSuccess, [v, r]), w = (0, f.useMemo)(() => i && !i.enabled || r.hidden, [i, r]), E = (0, f.useCallback)((M) => {
+  }, D = (0, f.useMemo)(() => l || a.isLoading, [l, a]), K = (0, f.useMemo)(() => v || a.isSuccess, [v, a]), w = (0, f.useMemo)(() => i && !i.enabled || a.hidden, [i, a]), E = (0, f.useCallback)((M) => {
     M.preventDefault(), c(!1), o(M);
-  }, [o]), O = (0, f.useCallback)(() => w ? null : a(b.Fragment, { children: [u ? a(b.Fragment, { children: [a(Fn, { onClick: E, children: s("labels.yes") }), " / ", a(Fn, { onClick: x, children: s("labels.no") }), " "] }) : null, a("button", Object.assign({}, r, { onClick: e ? C : o, disabled: u || r.disabled || d.isDisabled, part: "link", className: Q()(Gt.link, e ? Gt.danger : null), children: r.children }))] }), [w, d, u, e, o, E, r, s]);
-  return a(b.Fragment, { children: a("span", { className: Q()(Gt.linkWrapper, t === "right" ? Gt.reverse : null), onMouseEnter: () => {
+  }, [o]), I = (0, f.useCallback)(() => w ? null : r(b.Fragment, { children: [u ? r(b.Fragment, { children: [r(Fn, { onClick: E, children: s("labels.yes") }), " / ", r(Fn, { onClick: x, children: s("labels.no") }), " "] }) : null, r("button", Object.assign({}, a, { onClick: e ? C : o, disabled: u || a.disabled || d.isDisabled, part: "link", className: Q()(Gt.link, e ? Gt.danger : null), children: a.children }))] }), [w, d, u, e, o, E, a, s]);
+  return r(b.Fragment, { children: r("span", { className: Q()(Gt.linkWrapper, t === "right" ? Gt.reverse : null), onMouseEnter: () => {
     k && window.clearTimeout(k);
   }, onMouseLeave: () => {
     k = window.setTimeout(() => {
       c(!1);
     }, 1e3);
-  }, children: a(b.Fragment, u || !D && !K ? { children: O() } : { children: [a(ao, { isLoading: D, isSuccess: K, secondary: r.secondary, fadeOut: !0 }), O()] }) }) });
-}, G = Fn, Te = ({ children: n, hidden: t = !1 }) => t ? null : a("section", { className: Kt.footer, children: n }), so = (n) => {
-  var { label: t } = n, e = function(r, s) {
+  }, children: r(b.Fragment, u || !D && !K ? { children: I() } : { children: [r(ro, { isLoading: D, isSuccess: K, secondary: a.secondary, fadeOut: !0 }), I()] }) }) });
+}, G = Fn, Te = ({ children: n, hidden: t = !1 }) => t ? null : r("section", { className: Kt.footer, children: n }), so = (n) => {
+  var { label: t } = n, e = function(a, s) {
     var d = {};
-    for (var u in r) Object.prototype.hasOwnProperty.call(r, u) && s.indexOf(u) < 0 && (d[u] = r[u]);
-    if (r != null && typeof Object.getOwnPropertySymbols == "function") {
+    for (var u in a) Object.prototype.hasOwnProperty.call(a, u) && s.indexOf(u) < 0 && (d[u] = a[u]);
+    if (a != null && typeof Object.getOwnPropertySymbols == "function") {
       var c = 0;
-      for (u = Object.getOwnPropertySymbols(r); c < u.length; c++) s.indexOf(u[c]) < 0 && Object.prototype.propertyIsEnumerable.call(r, u[c]) && (d[u[c]] = r[u[c]]);
+      for (u = Object.getOwnPropertySymbols(a); c < u.length; c++) s.indexOf(u[c]) < 0 && Object.prototype.propertyIsEnumerable.call(a, u[c]) && (d[u[c]] = a[u[c]]);
     }
     return d;
   }(n, ["label"]);
   const { uiState: o } = (0, f.useContext)($e), i = (0, f.useMemo)(() => o.isDisabled || e.disabled, [e, o]);
-  return a("div", { className: Ce.inputWrapper, children: a("label", { className: Ce.checkboxWrapper, children: [a("input", Object.assign({ part: "input checkbox-input", type: "checkbox", "aria-label": t, className: Ce.checkbox }, e)), a("span", { className: Q()(Ce.label, i ? Ce.disabled : null), children: t })] }) });
-}, Cn = () => a("section", { className: Mt.spacer });
-var hn = ee(193), Ut = {};
+  return r("div", { className: xe.inputWrapper, children: r("label", { className: xe.checkboxWrapper, children: [r("input", Object.assign({ part: "input checkbox-input", type: "checkbox", "aria-label": t, className: xe.checkbox }, e)), r("span", { className: Q()(xe.label, i ? xe.disabled : null), children: t })] }) });
+}, Cn = () => r("section", { className: Mt.spacer });
+var hn = te(193), Ut = {};
 Ut.setAttributes = Qe(), Ut.insert = (n) => {
   window._hankoStyle = n;
 }, Ut.domAPI = Ye(), Ut.insertStyleElement = Ge(), Je()(hn.A, Ut);
-const Mn = hn.A && hn.A.locals ? hn.A.locals : void 0, W = ({ children: n, hidden: t, center: e }) => t ? null : a("p", { part: "paragraph", className: Q()(Mn.paragraph, e && Mn.center, e && Mn.column), children: n });
+const Mn = hn.A && hn.A.locals ? hn.A.locals : void 0, W = ({ children: n, hidden: t, center: e }) => t ? null : r("p", { part: "paragraph", className: Q()(Mn.paragraph, e && Mn.center, e && Mn.column), children: n });
 var Xt = function(n, t, e, o) {
-  return new (e || (e = Promise))(function(i, r) {
+  return new (e || (e = Promise))(function(i, a) {
     function s(c) {
       try {
         u(o.next(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function d(c) {
       try {
         u(o.throw(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function u(c) {
@@ -2561,9 +2561,9 @@ var Xt = function(n, t, e, o) {
     u((o = o.apply(n, [])).next());
   });
 };
-const br = (n) => {
+const ga = (n) => {
   var t;
-  const { t: e } = (0, f.useContext)(J.TranslateContext), { init: o, initialComponentName: i, uiState: r, setUIState: s, hidePasskeyButtonOnLogin: d, lastLogin: u } = (0, f.useContext)($e), [c, l] = (0, f.useState)(!1), [m, v] = (0, f.useState)(null), [g, k] = (0, f.useState)(null), { flowState: C } = Ee(n.state), x = ft.supported(), [D, K] = (0, f.useState)(void 0), [w, E] = (0, f.useState)(null), [O, M] = (0, f.useState)(!1), z = (N) => {
+  const { t: e } = (0, f.useContext)(J.TranslateContext), { init: o, initialComponentName: i, uiState: a, setUIState: s, hidePasskeyButtonOnLogin: d, lastLogin: u } = (0, f.useContext)($e), [c, l] = (0, f.useState)(!1), [m, v] = (0, f.useState)(null), [g, k] = (0, f.useState)(null), { flowState: C } = Ee(n.state), x = ft.supported(), [D, K] = (0, f.useState)(void 0), [w, E] = (0, f.useState)(null), [I, M] = (0, f.useState)(!1), z = (N) => {
     if (N.preventDefault(), N.target instanceof HTMLInputElement) {
       const { value: fe } = N.target;
       k(fe), F(fe);
@@ -2580,28 +2580,28 @@ const br = (n) => {
       case "identifier":
         N.match(/^[^@]+@[^@]+\.[^@]+$/) ? fe() : _e();
     }
-  }, V = (0, f.useMemo)(() => (!!C.actions.webauthn_generate_request_options.enabled || !!C.actions.thirdparty_oauth.enabled) && C.actions.continue_with_login_identifier.enabled, [C.actions]), X = C.actions.continue_with_login_identifier.inputs;
+  }, V = (0, f.useMemo)(() => (!!C.actions.webauthn_generate_request_options.enabled || !!C.actions.thirdparty_oauth.enabled) && C.actions.continue_with_login_identifier.enabled, [C.actions]), ee = C.actions.continue_with_login_identifier.inputs;
   return (0, f.useEffect)(() => {
     const N = C.actions.continue_with_login_identifier.inputs;
-    N != null && N.email ? (v("email"), k(r.email)) : N != null && N.username ? (v("username"), k(r.username)) : (v("identifier"), k(r.email || r.username));
-  }, [C, r.email, r.username]), a(b.Fragment, { children: [a(ke, { children: [a(de, { children: e("headlines.signIn") }), a(Se, { state: C, error: D }), X ? a(b.Fragment, { children: [a(te, { flowAction: C.actions.continue_with_login_identifier, onSubmit: (N) => Xt(void 0, void 0, void 0, function* () {
+    N != null && N.email ? (v("email"), k(a.email)) : N != null && N.username ? (v("username"), k(a.username)) : (v("identifier"), k(a.email || a.username));
+  }, [C, a.email, a.username]), r(b.Fragment, { children: [r(Se, { children: [r(de, { children: e("headlines.signIn") }), r(Ce, { state: C, error: D }), ee ? r(b.Fragment, { children: [r(oe, { flowAction: C.actions.continue_with_login_identifier, onSubmit: (N) => Xt(void 0, void 0, void 0, function* () {
     return N.preventDefault(), F(g), C.actions.continue_with_login_identifier.run({ [m]: g });
-  }), maxWidth: !0, children: [X.email ? a(Le, { type: "email", autoComplete: "username webauthn", autoCorrect: "off", flowInput: X.email, onInput: z, value: g, placeholder: e("labels.email"), pattern: "^[^@]+@[^@]+\\.[^@]+$" }) : X.username ? a(Le, { type: "text", autoComplete: "username webauthn", autoCorrect: "off", flowInput: X.username, onInput: z, value: g, placeholder: e("labels.username") }) : a(Le, { type: "text", autoComplete: "username webauthn", autoCorrect: "off", flowInput: X.identifier, onInput: z, value: g, placeholder: e("labels.emailOrUsername") }), a(ne, { children: e("labels.continue") })] }), a(ro, { hidden: !V, children: e("labels.or") })] }) : null, C.actions.thirdparty_oauth.enabled ? (t = C.actions.thirdparty_oauth.inputs.provider.allowed_values) === null || t === void 0 ? void 0 : t.map((N) => a(te, { flowAction: C.actions.thirdparty_oauth, onSubmit: (fe) => ((_e, ue) => Xt(void 0, void 0, void 0, function* () {
+  }), maxWidth: !0, children: [ee.email ? r(Le, { type: "email", autoComplete: "username webauthn", autoCorrect: "off", flowInput: ee.email, onInput: z, value: g, placeholder: e("labels.email"), pattern: "^[^@]+@[^@]+\\.[^@]+$" }) : ee.username ? r(Le, { type: "text", autoComplete: "username webauthn", autoCorrect: "off", flowInput: ee.username, onInput: z, value: g, placeholder: e("labels.username") }) : r(Le, { type: "text", autoComplete: "username webauthn", autoCorrect: "off", flowInput: ee.identifier, onInput: z, value: g, placeholder: e("labels.emailOrUsername") }), r(ie, { children: e("labels.continue") })] }), r(ao, { hidden: !V, children: e("labels.or") })] }) : null, C.actions.thirdparty_oauth.enabled ? (t = C.actions.thirdparty_oauth.inputs.provider.allowed_values) === null || t === void 0 ? void 0 : t.map((N) => r(oe, { flowAction: C.actions.thirdparty_oauth, onSubmit: (fe) => ((_e, ue) => Xt(void 0, void 0, void 0, function* () {
     _e.preventDefault(), E(ue);
     const le = kn();
     Sn(le);
     try {
-      const re = yield C.actions.thirdparty_oauth.run({ provider: ue, redirect_to: window.location.toString(), code_verifier: le });
-      return re.error && (nt(), E(null)), re;
-    } catch (re) {
-      throw nt(), E(null), re;
+      const ae = yield C.actions.thirdparty_oauth.run({ provider: ue, redirect_to: window.location.toString(), code_verifier: le });
+      return ae.error && (nt(), E(null)), ae;
+    } catch (ae) {
+      throw nt(), E(null), ae;
     }
-  }))(fe, N.value), children: a(ne, { isLoading: N.value == w, secondary: !0, icon: N.value.startsWith("custom_") ? "customProvider" : N.value, showLastUsed: (u == null ? void 0 : u.login_method) == "third_party" && (u == null ? void 0 : u.third_party_provider) == N.value, children: e("labels.signInWith", { provider: N.name }) }) }, N.value)) : null, C.actions.webauthn_generate_request_options.enabled && !d ? a(te, { flowAction: C.actions.webauthn_generate_request_options, children: a(ne, { secondary: !0, title: x ? null : e("labels.webauthnUnsupported"), disabled: !x, children: e("labels.signInPasskey") }) }) : null, C.actions.remember_me.enabled && a(b.Fragment, { children: [a(Cn, {}), a(so, { required: !1, type: "checkbox", label: e("labels.staySignedIn"), checked: O, onChange: (N) => Xt(void 0, void 0, void 0, function* () {
-    return M((fe) => !fe), C.actions.remember_me.run({ remember_me: !O });
-  }) })] })] }), a(Te, { hidden: i !== "auth", children: a(W, { center: !0, children: [a("span", { children: e("labels.dontHaveAnAccount") }), a(G, { onClick: (N) => Xt(void 0, void 0, void 0, function* () {
+  }))(fe, N.value), children: r(ie, { isLoading: N.value == w, secondary: !0, icon: N.value.startsWith("custom_") ? "customProvider" : N.value, showLastUsed: (u == null ? void 0 : u.login_method) == "third_party" && (u == null ? void 0 : u.third_party_provider) == N.value, children: e("labels.signInWith", { provider: N.name }) }) }, N.value)) : null, C.actions.webauthn_generate_request_options.enabled && !d ? r(oe, { flowAction: C.actions.webauthn_generate_request_options, children: r(ie, { secondary: !0, title: x ? null : e("labels.webauthnUnsupported"), disabled: !x, children: e("labels.signInPasskey") }) }) : null, C.actions.remember_me.enabled && r(b.Fragment, { children: [r(Cn, {}), r(so, { required: !1, type: "checkbox", label: e("labels.staySignedIn"), checked: I, onChange: (N) => Xt(void 0, void 0, void 0, function* () {
+    return M((fe) => !fe), C.actions.remember_me.run({ remember_me: !I });
+  }) })] })] }), r(Te, { hidden: i !== "auth", children: r(W, { center: !0, children: [r("span", { children: e("labels.dontHaveAnAccount") }), r(G, { onClick: (N) => Xt(void 0, void 0, void 0, function* () {
     N.preventDefault(), l(!0), o("registration");
   }), loadingSpinnerPosition: "left", isLoading: c, children: e("labels.signUp") })] }) })] });
-}, wr = (n) => {
+}, va = (n) => {
   var { index: t, focus: e, digit: o = "" } = n, i = function(c, l) {
     var m = {};
     for (var v in c) Object.prototype.hasOwnProperty.call(c, v) && l.indexOf(v) < 0 && (m[v] = c[v]);
@@ -2611,20 +2611,20 @@ const br = (n) => {
     }
     return m;
   }(n, ["index", "focus", "digit"]);
-  const r = (0, f.useRef)(null), { uiState: s } = (0, f.useContext)($e), d = () => {
-    const { current: c } = r;
+  const a = (0, f.useRef)(null), { uiState: s } = (0, f.useContext)($e), d = () => {
+    const { current: c } = a;
     c && (c.focus(), c.select());
   }, u = (0, f.useMemo)(() => s.isDisabled || i.disabled, [i, s]);
   return (0, f.useEffect)(() => {
     t === 0 && d();
   }, [t, i.disabled]), (0, f.useMemo)(() => {
     e && d();
-  }, [e]), a("div", { className: Ce.passcodeDigitWrapper, children: a("input", Object.assign({}, i, { part: "input passcode-input", "aria-label": `${i.name}-digit-${t + 1}`, name: i.name + t.toString(10), type: "text", inputMode: "numeric", maxLength: 1, ref: r, value: o.charAt(0), required: !0, className: Ce.input, disabled: u })) });
+  }, [e]), r("div", { className: xe.passcodeDigitWrapper, children: r("input", Object.assign({}, i, { part: "input passcode-input", "aria-label": `${i.name}-digit-${t + 1}`, name: i.name + t.toString(10), type: "text", inputMode: "numeric", maxLength: 1, ref: a, value: o.charAt(0), required: !0, className: xe.input, disabled: u })) });
 }, co = ({ passcodeDigits: n = [], numberOfInputs: t = 6, onInput: e, disabled: o = !1 }) => {
-  const [i, r] = (0, f.useState)(0), s = () => n.slice(), d = () => {
-    i < t - 1 && r(i + 1);
+  const [i, a] = (0, f.useState)(0), s = () => n.slice(), d = () => {
+    i < t - 1 && a(i + 1);
   }, u = () => {
-    i > 0 && r(i - 1);
+    i > 0 && a(i - 1);
   }, c = (g) => {
     const k = s();
     k[i] = g.charAt(0), e(k);
@@ -2633,32 +2633,32 @@ const br = (n) => {
     const k = g.clipboardData.getData("text/plain").slice(0, t - i).split(""), C = s();
     let x = i;
     for (let D = 0; D < t; ++D) D >= i && k.length > 0 && (C[D] = k.shift(), x++);
-    r(x), e(C);
+    a(x), e(C);
   }, m = (g) => {
     g.key === "Backspace" ? (g.preventDefault(), c(""), u()) : g.key === "Delete" ? (g.preventDefault(), c("")) : g.key === "ArrowLeft" ? (g.preventDefault(), u()) : g.key === "ArrowRight" ? (g.preventDefault(), d()) : g.key !== " " && g.key !== "Spacebar" && g.key !== "Space" || g.preventDefault();
   }, v = (g) => {
     g.target instanceof HTMLInputElement && c(g.target.value), d();
   };
   return (0, f.useEffect)(() => {
-    n.length === 0 && r(0);
-  }, [n]), a("div", { className: Ce.passcodeInputWrapper, children: Array.from(Array(t)).map((g, k) => a(wr, { name: "passcode", index: k, focus: i === k, digit: n[k], onKeyDown: m, onInput: v, onPaste: l, onFocus: () => ((C) => {
-    r(C);
+    n.length === 0 && a(0);
+  }, [n]), r("div", { className: xe.passcodeInputWrapper, children: Array.from(Array(t)).map((g, k) => r(va, { name: "passcode", index: k, focus: i === k, digit: n[k], onKeyDown: m, onInput: v, onPaste: l, onFocus: () => ((C) => {
+    a(C);
   })(k), disabled: o }, k)) });
 };
-var jo = function(n, t, e, o) {
-  return new (e || (e = Promise))(function(i, r) {
+var qo = function(n, t, e, o) {
+  return new (e || (e = Promise))(function(i, a) {
     function s(c) {
       try {
         u(o.next(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function d(c) {
       try {
         u(o.throw(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function u(c) {
@@ -2670,17 +2670,17 @@ var jo = function(n, t, e, o) {
     u((o = o.apply(n, [])).next());
   });
 };
-const kr = (n) => {
-  const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state), { uiState: o, setUIState: i } = (0, f.useContext)($e), [r, s] = (0, f.useState)(), [d, u] = (0, f.useState)(e.payload.resend_after), [c, l] = (0, f.useState)([]), m = (0, f.useMemo)(() => {
+const _a = (n) => {
+  const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state), { uiState: o, setUIState: i } = (0, f.useContext)($e), [a, s] = (0, f.useState)(), [d, u] = (0, f.useState)(e.payload.resend_after), [c, l] = (0, f.useState)([]), m = (0, f.useMemo)(() => {
     var g;
     return ((g = e.error) === null || g === void 0 ? void 0 : g.code) === "passcode_max_attempts_reached";
-  }, [e]), v = (0, f.useCallback)((g) => jo(void 0, void 0, void 0, function* () {
+  }, [e]), v = (0, f.useCallback)((g) => qo(void 0, void 0, void 0, function* () {
     return yield e.actions.verify_passcode.run({ code: g });
   }), [e]);
   return (0, f.useEffect)(() => {
-    const g = r > 0 && setInterval(() => s(r - 1), 1e3);
+    const g = a > 0 && setInterval(() => s(a - 1), 1e3);
     return () => clearInterval(g);
-  }, [r]), (0, f.useEffect)(() => {
+  }, [a]), (0, f.useEffect)(() => {
     const g = d > 0 && setInterval(() => {
       u(d - 1);
     }, 1e3);
@@ -2690,29 +2690,29 @@ const kr = (n) => {
     d == 0 && ((g = e.error) === null || g === void 0 ? void 0 : g.code) == "rate_limit_exceeded" && i((k) => Object.assign(Object.assign({}, k), { error: null }));
   }, [d]), (0, f.useEffect)(() => {
     l([]), e.payload.resend_after >= 0 && u(e.payload.resend_after);
-  }, [e]), a(b.Fragment, { children: [a(ke, { children: [a(de, { children: t("headlines.loginPasscode") }), a(Se, { state: e }), a(W, { children: o.email ? t("texts.enterPasscode") : t("texts.enterPasscodeNoEmail") }), a(W, { hidden: !o.email, children: a("b", { children: o.email }) }), a(te, { flowAction: e.actions.verify_passcode, onSubmit: (g) => jo(void 0, void 0, void 0, function* () {
+  }, [e]), r(b.Fragment, { children: [r(Se, { children: [r(de, { children: t("headlines.loginPasscode") }), r(Ce, { state: e }), r(W, { children: o.email ? t("texts.enterPasscode") : t("texts.enterPasscodeNoEmail") }), r(W, { hidden: !o.email, children: r("b", { children: o.email }) }), r(oe, { flowAction: e.actions.verify_passcode, onSubmit: (g) => qo(void 0, void 0, void 0, function* () {
     return g.preventDefault(), v(c.join(""));
-  }), children: [a(co, { onInput: (g) => {
+  }), children: [r(co, { onInput: (g) => {
     if (l(g), g.filter((k) => k !== "").length === 6) return v(g.join(""));
-  }, passcodeDigits: c, numberOfInputs: 6, disabled: r <= 0 || m }), a(ne, { disabled: r <= 0 || m, children: t("labels.continue") })] })] }), a(Te, { children: [a(G, { flowAction: e.actions.back, loadingSpinnerPosition: "right", children: t("labels.back") }), a(G, { disabled: d > 0, flowAction: e.actions.resend_passcode, loadingSpinnerPosition: "left", children: d > 0 ? t("labels.passcodeResendAfter", { passcodeResendAfter: d }) : t("labels.sendNewPasscode") })] })] });
-}, Sr = (n) => {
+  }, passcodeDigits: c, numberOfInputs: 6, disabled: a <= 0 || m }), r(ie, { disabled: a <= 0 || m, children: t("labels.continue") })] })] }), r(Te, { children: [r(G, { flowAction: e.actions.back, loadingSpinnerPosition: "right", children: t("labels.back") }), r(G, { disabled: d > 0, flowAction: e.actions.resend_passcode, loadingSpinnerPosition: "left", children: d > 0 ? t("labels.passcodeResendAfter", { passcodeResendAfter: d }) : t("labels.sendNewPasscode") })] })] });
+}, ya = (n) => {
   const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state);
-  return a(b.Fragment, { children: [a(ke, { children: [a(de, { children: t("headlines.registerAuthenticator") }), a(Se, { state: e }), a(W, { children: t("texts.setupPasskey") }), a(te, { flowAction: e.actions.webauthn_generate_creation_options, children: a(ne, { autofocus: !0, icon: "passkey", children: t("labels.registerAuthenticator") }) })] }), a(Te, { hidden: !e.actions.skip.enabled && !e.actions.back.enabled, children: [a(G, { loadingSpinnerPosition: "right", flowAction: e.actions.back, children: t("labels.back") }), a(G, { loadingSpinnerPosition: "left", flowAction: e.actions.skip, children: t("labels.skip") })] })] });
+  return r(b.Fragment, { children: [r(Se, { children: [r(de, { children: t("headlines.registerAuthenticator") }), r(Ce, { state: e }), r(W, { children: t("texts.setupPasskey") }), r(oe, { flowAction: e.actions.webauthn_generate_creation_options, children: r(ie, { autofocus: !0, icon: "passkey", children: t("labels.registerAuthenticator") }) })] }), r(Te, { hidden: !e.actions.skip.enabled && !e.actions.back.enabled, children: [r(G, { loadingSpinnerPosition: "right", flowAction: e.actions.back, children: t("labels.back") }), r(G, { loadingSpinnerPosition: "left", flowAction: e.actions.skip, children: t("labels.skip") })] })] });
 };
 var Ho = function(n, t, e, o) {
-  return new (e || (e = Promise))(function(i, r) {
+  return new (e || (e = Promise))(function(i, a) {
     function s(c) {
       try {
         u(o.next(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function d(c) {
       try {
         u(o.throw(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function u(c) {
@@ -2724,31 +2724,31 @@ var Ho = function(n, t, e, o) {
     u((o = o.apply(n, [])).next());
   });
 };
-const Cr = (n) => {
-  const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state), [o, i] = (0, f.useState)(), [r, s] = (0, f.useState)(), d = (0, f.useMemo)(() => a(G, { flowAction: e.actions.continue_to_passcode_confirmation_recovery, loadingSpinnerPosition: "left", children: t("labels.forgotYourPassword") }), [e, t]), u = (0, f.useMemo)(() => a(G, { flowAction: e.actions.continue_to_login_method_chooser, loadingSpinnerPosition: "left", children: "Choose another method" }), [e]);
+const ba = (n) => {
+  const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state), [o, i] = (0, f.useState)(), [a, s] = (0, f.useState)(), d = (0, f.useMemo)(() => r(G, { flowAction: e.actions.continue_to_passcode_confirmation_recovery, loadingSpinnerPosition: "left", children: t("labels.forgotYourPassword") }), [e, t]), u = (0, f.useMemo)(() => r(G, { flowAction: e.actions.continue_to_login_method_chooser, loadingSpinnerPosition: "left", children: "Choose another method" }), [e]);
   return (0, f.useEffect)(() => {
-    const c = r > 0 && setInterval(() => s(r - 1), 1e3);
+    const c = a > 0 && setInterval(() => s(a - 1), 1e3);
     return () => clearInterval(c);
-  }, [r]), a(b.Fragment, { children: [a(ke, { children: [a(de, { children: t("headlines.loginPassword") }), a(Se, { state: e }), a(te, { flowAction: e.actions.password_login, onSubmit: (c) => Ho(void 0, void 0, void 0, function* () {
+  }, [a]), r(b.Fragment, { children: [r(Se, { children: [r(de, { children: t("headlines.loginPassword") }), r(Ce, { state: e }), r(oe, { flowAction: e.actions.password_login, onSubmit: (c) => Ho(void 0, void 0, void 0, function* () {
     return c.preventDefault(), e.actions.password_login.run({ password: o });
-  }), children: [a(Le, { type: "password", flowInput: e.actions.password_login.inputs.password, autocomplete: "current-password", placeholder: t("labels.password"), onInput: (c) => Ho(void 0, void 0, void 0, function* () {
+  }), children: [r(Le, { type: "password", flowInput: e.actions.password_login.inputs.password, autocomplete: "current-password", placeholder: t("labels.password"), onInput: (c) => Ho(void 0, void 0, void 0, function* () {
     c.target instanceof HTMLInputElement && i(c.target.value);
-  }), autofocus: !0 }), a(ne, { disabled: r > 0, children: r > 0 ? t("labels.passwordRetryAfter", { passwordRetryAfter: r }) : t("labels.signIn") })] }), e.actions.continue_to_login_method_chooser.enabled ? d : null] }), a(Te, { children: [a(G, { flowAction: e.actions.back, loadingSpinnerPosition: "right", children: t("labels.back") }), e.actions.continue_to_login_method_chooser.enabled ? u : d] })] });
+  }), autofocus: !0 }), r(ie, { disabled: a > 0, children: a > 0 ? t("labels.passwordRetryAfter", { passwordRetryAfter: a }) : t("labels.signIn") })] }), e.actions.continue_to_login_method_chooser.enabled ? d : null] }), r(Te, { children: [r(G, { flowAction: e.actions.back, loadingSpinnerPosition: "right", children: t("labels.back") }), e.actions.continue_to_login_method_chooser.enabled ? u : d] })] });
 };
 var Fo = function(n, t, e, o) {
-  return new (e || (e = Promise))(function(i, r) {
+  return new (e || (e = Promise))(function(i, a) {
     function s(c) {
       try {
         u(o.next(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function d(c) {
       try {
         u(o.throw(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function u(c) {
@@ -2760,31 +2760,31 @@ var Fo = function(n, t, e, o) {
     u((o = o.apply(n, [])).next());
   });
 };
-const xr = (n) => {
+const wa = (n) => {
   const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state), [o, i] = (0, f.useState)();
-  return a(ke, { children: [a(de, { children: t("headlines.registerPassword") }), a(Se, { state: e }), a(W, { children: t("texts.passwordFormatHint", { minLength: e.actions.password_recovery.inputs.new_password.min_length, maxLength: 72 }) }), a(te, { flowAction: e.actions.password_recovery, onSubmit: (r) => Fo(void 0, void 0, void 0, function* () {
-    return r.preventDefault(), e.actions.password_recovery.run({ new_password: o });
-  }), children: [a(Le, { type: "password", autocomplete: "new-password", flowInput: e.actions.password_recovery.inputs.new_password, placeholder: t("labels.newPassword"), onInput: (r) => Fo(void 0, void 0, void 0, function* () {
-    r.target instanceof HTMLInputElement && i(r.target.value);
-  }), autofocus: !0 }), a(ne, { children: t("labels.continue") })] })] });
-}, Ar = (n) => {
+  return r(Se, { children: [r(de, { children: t("headlines.registerPassword") }), r(Ce, { state: e }), r(W, { children: t("texts.passwordFormatHint", { minLength: e.actions.password_recovery.inputs.new_password.min_length, maxLength: 72 }) }), r(oe, { flowAction: e.actions.password_recovery, onSubmit: (a) => Fo(void 0, void 0, void 0, function* () {
+    return a.preventDefault(), e.actions.password_recovery.run({ new_password: o });
+  }), children: [r(Le, { type: "password", autocomplete: "new-password", flowInput: e.actions.password_recovery.inputs.new_password, placeholder: t("labels.newPassword"), onInput: (a) => Fo(void 0, void 0, void 0, function* () {
+    a.target instanceof HTMLInputElement && i(a.target.value);
+  }), autofocus: !0 }), r(ie, { children: t("labels.continue") })] })] });
+}, ka = (n) => {
   const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state);
-  return a(b.Fragment, { children: [a(ke, { children: [a(de, { children: t("headlines.selectLoginMethod") }), a(Se, { flowError: e == null ? void 0 : e.error }), a(W, { children: t("texts.howDoYouWantToLogin") }), a(te, { flowAction: e.actions.continue_to_passcode_confirmation, children: a(ne, { secondary: !0, icon: "mail", children: t("labels.passcode") }) }), a(te, { flowAction: e.actions.continue_to_password_login, children: a(ne, { secondary: !0, icon: "password", children: t("labels.password") }) }), a(te, { flowAction: e.actions.webauthn_generate_request_options, children: a(ne, { secondary: !0, icon: "passkey", children: t("labels.passkey") }) })] }), a(Te, { children: a(G, { flowAction: e.actions.back, loadingSpinnerPosition: "right", children: t("labels.back") }) })] });
+  return r(b.Fragment, { children: [r(Se, { children: [r(de, { children: t("headlines.selectLoginMethod") }), r(Ce, { flowError: e == null ? void 0 : e.error }), r(W, { children: t("texts.howDoYouWantToLogin") }), r(oe, { flowAction: e.actions.continue_to_passcode_confirmation, children: r(ie, { secondary: !0, icon: "mail", children: t("labels.passcode") }) }), r(oe, { flowAction: e.actions.continue_to_password_login, children: r(ie, { secondary: !0, icon: "password", children: t("labels.password") }) }), r(oe, { flowAction: e.actions.webauthn_generate_request_options, children: r(ie, { secondary: !0, icon: "passkey", children: t("labels.passkey") }) })] }), r(Te, { children: r(G, { flowAction: e.actions.back, loadingSpinnerPosition: "right", children: t("labels.back") }) })] });
 };
 var en = function(n, t, e, o) {
-  return new (e || (e = Promise))(function(i, r) {
+  return new (e || (e = Promise))(function(i, a) {
     function s(c) {
       try {
         u(o.next(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function d(c) {
       try {
         u(o.throw(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function u(c) {
@@ -2796,23 +2796,23 @@ var en = function(n, t, e, o) {
     u((o = o.apply(n, [])).next());
   });
 };
-const Pr = (n) => {
+const Sa = (n) => {
   var t;
-  const { t: e } = (0, f.useContext)(J.TranslateContext), { init: o, uiState: i, setUIState: r, initialComponentName: s } = (0, f.useContext)($e), { flowState: d } = Ee(n.state), u = d.actions.register_login_identifier.inputs, c = !(!(u != null && u.email) || !(u != null && u.username)), [l, m] = (0, f.useState)(void 0), [v, g] = (0, f.useState)(null), [k, C] = (0, f.useState)(!1), [x, D] = (0, f.useState)(!1), K = (0, f.useMemo)(() => !!d.actions.thirdparty_oauth.enabled && d.actions.register_login_identifier.enabled, [d.actions]);
-  return a(b.Fragment, { children: [a(ke, { children: [a(de, { children: e("headlines.signUp") }), a(Se, { state: d, error: l }), u ? a(b.Fragment, { children: [a(te, { flowAction: d.actions.register_login_identifier, onSubmit: (w) => en(void 0, void 0, void 0, function* () {
+  const { t: e } = (0, f.useContext)(J.TranslateContext), { init: o, uiState: i, setUIState: a, initialComponentName: s } = (0, f.useContext)($e), { flowState: d } = Ee(n.state), u = d.actions.register_login_identifier.inputs, c = !(!(u != null && u.email) || !(u != null && u.username)), [l, m] = (0, f.useState)(void 0), [v, g] = (0, f.useState)(null), [k, C] = (0, f.useState)(!1), [x, D] = (0, f.useState)(!1), K = (0, f.useMemo)(() => !!d.actions.thirdparty_oauth.enabled && d.actions.register_login_identifier.enabled, [d.actions]);
+  return r(b.Fragment, { children: [r(Se, { children: [r(de, { children: e("headlines.signUp") }), r(Ce, { state: d, error: l }), u ? r(b.Fragment, { children: [r(oe, { flowAction: d.actions.register_login_identifier, onSubmit: (w) => en(void 0, void 0, void 0, function* () {
     return w.preventDefault(), yield d.actions.register_login_identifier.run({ email: i.email, username: i.username });
-  }), maxWidth: !0, children: [u.username ? a(Le, { markOptional: c, markError: c, type: "text", autoComplete: "username", autoCorrect: "off", flowInput: u.username, onInput: (w) => {
+  }), maxWidth: !0, children: [u.username ? r(Le, { markOptional: c, markError: c, type: "text", autoComplete: "username", autoCorrect: "off", flowInput: u.username, onInput: (w) => {
     if (w.preventDefault(), w.target instanceof HTMLInputElement) {
       const { value: E } = w.target;
-      r((O) => Object.assign(Object.assign({}, O), { username: E }));
+      a((I) => Object.assign(Object.assign({}, I), { username: E }));
     }
-  }, value: i.username, placeholder: e("labels.username") }) : null, u.email ? a(Le, { markOptional: c, markError: c, type: "email", autoComplete: "email", autoCorrect: "off", flowInput: u.email, onInput: (w) => {
+  }, value: i.username, placeholder: e("labels.username") }) : null, u.email ? r(Le, { markOptional: c, markError: c, type: "email", autoComplete: "email", autoCorrect: "off", flowInput: u.email, onInput: (w) => {
     if (w.preventDefault(), w.target instanceof HTMLInputElement) {
       const { value: E } = w.target;
-      r((O) => Object.assign(Object.assign({}, O), { email: E }));
+      a((I) => Object.assign(Object.assign({}, I), { email: E }));
     }
-  }, value: i.email, placeholder: e("labels.email"), pattern: "^.*[^0-9]+$" }) : null, a(ne, { autofocus: !0, children: e("labels.continue") })] }), a(ro, { hidden: !K, children: e("labels.or") })] }) : null, d.actions.thirdparty_oauth.enabled ? (t = d.actions.thirdparty_oauth.inputs.provider.allowed_values) === null || t === void 0 ? void 0 : t.map((w) => a(te, { flowAction: d.actions.thirdparty_oauth, onSubmit: (E) => ((O, M) => en(void 0, void 0, void 0, function* () {
-    O.preventDefault(), g(M);
+  }, value: i.email, placeholder: e("labels.email"), pattern: "^.*[^0-9]+$" }) : null, r(ie, { autofocus: !0, children: e("labels.continue") })] }), r(ao, { hidden: !K, children: e("labels.or") })] }) : null, d.actions.thirdparty_oauth.enabled ? (t = d.actions.thirdparty_oauth.inputs.provider.allowed_values) === null || t === void 0 ? void 0 : t.map((w) => r(oe, { flowAction: d.actions.thirdparty_oauth, onSubmit: (E) => ((I, M) => en(void 0, void 0, void 0, function* () {
+    I.preventDefault(), g(M);
     const z = kn();
     Sn(z);
     try {
@@ -2821,28 +2821,28 @@ const Pr = (n) => {
     } catch (F) {
       throw nt(), g(null), F;
     }
-  }))(E, w.value), children: a(ne, { isLoading: w.value == v, secondary: !0, icon: w.value.startsWith("custom_") ? "customProvider" : w.value, children: e("labels.signInWith", { provider: w.name }) }) }, w.value)) : null, d.actions.remember_me.enabled && a(b.Fragment, { children: [a(Cn, {}), a(so, { required: !1, type: "checkbox", label: e("labels.staySignedIn"), checked: k, onChange: (w) => en(void 0, void 0, void 0, function* () {
+  }))(E, w.value), children: r(ie, { isLoading: w.value == v, secondary: !0, icon: w.value.startsWith("custom_") ? "customProvider" : w.value, children: e("labels.signInWith", { provider: w.name }) }) }, w.value)) : null, d.actions.remember_me.enabled && r(b.Fragment, { children: [r(Cn, {}), r(so, { required: !1, type: "checkbox", label: e("labels.staySignedIn"), checked: k, onChange: (w) => en(void 0, void 0, void 0, function* () {
     w.preventDefault();
     const E = yield d.actions.remember_me.run({ remember_me: !k }, { dispatchAfterStateChangeEvent: !1 });
-    C((O) => !O), E.dispatchAfterStateChangeEvent();
-  }) })] })] }), a(Te, { hidden: s !== "auth", children: a(W, { center: !0, children: [a("span", { children: e("labels.alreadyHaveAnAccount") }), a(G, { onClick: (w) => en(void 0, void 0, void 0, function* () {
+    C((I) => !I), E.dispatchAfterStateChangeEvent();
+  }) })] })] }), r(Te, { hidden: s !== "auth", children: r(W, { center: !0, children: [r("span", { children: e("labels.alreadyHaveAnAccount") }), r(G, { onClick: (w) => en(void 0, void 0, void 0, function* () {
     w.preventDefault(), D(!0), o("login");
   }), loadingSpinnerPosition: "left", isLoading: x, children: e("labels.signIn") })] }) })] });
 };
 var Ko = function(n, t, e, o) {
-  return new (e || (e = Promise))(function(i, r) {
+  return new (e || (e = Promise))(function(i, a) {
     function s(c) {
       try {
         u(o.next(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function d(c) {
       try {
         u(o.throw(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function u(c) {
@@ -2854,40 +2854,40 @@ var Ko = function(n, t, e, o) {
     u((o = o.apply(n, [])).next());
   });
 };
-const Er = (n) => {
+const Ca = (n) => {
   const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state), [o, i] = (0, f.useState)();
-  return a(b.Fragment, { children: [a(ke, { children: [a(de, { children: t("headlines.registerPassword") }), a(Se, { state: e }), a(W, { children: t("texts.passwordFormatHint", { minLength: e.actions.register_password.inputs.new_password.min_length, maxLength: 72 }) }), a(te, { flowAction: e.actions.register_password, onSubmit: (r) => Ko(void 0, void 0, void 0, function* () {
-    return r.preventDefault(), e.actions.register_password.run({ new_password: o });
-  }), children: [a(Le, { type: "password", autocomplete: "new-password", flowInput: e.actions.register_password.inputs.new_password, placeholder: t("labels.newPassword"), onInput: (r) => Ko(void 0, void 0, void 0, function* () {
-    r.target instanceof HTMLInputElement && i(r.target.value);
-  }), autofocus: !0 }), a(ne, { children: t("labels.continue") })] })] }), a(Te, { hidden: !e.actions.back.enabled && !e.actions.skip.enabled, children: [a(G, { loadingSpinnerPosition: "right", flowAction: e.actions.back, children: t("labels.back") }), a(G, { loadingSpinnerPosition: "left", flowAction: e.actions.skip, children: t("labels.skip") })] })] });
+  return r(b.Fragment, { children: [r(Se, { children: [r(de, { children: t("headlines.registerPassword") }), r(Ce, { state: e }), r(W, { children: t("texts.passwordFormatHint", { minLength: e.actions.register_password.inputs.new_password.min_length, maxLength: 72 }) }), r(oe, { flowAction: e.actions.register_password, onSubmit: (a) => Ko(void 0, void 0, void 0, function* () {
+    return a.preventDefault(), e.actions.register_password.run({ new_password: o });
+  }), children: [r(Le, { type: "password", autocomplete: "new-password", flowInput: e.actions.register_password.inputs.new_password, placeholder: t("labels.newPassword"), onInput: (a) => Ko(void 0, void 0, void 0, function* () {
+    a.target instanceof HTMLInputElement && i(a.target.value);
+  }), autofocus: !0 }), r(ie, { children: t("labels.continue") })] })] }), r(Te, { hidden: !e.actions.back.enabled && !e.actions.skip.enabled, children: [r(G, { loadingSpinnerPosition: "right", flowAction: e.actions.back, children: t("labels.back") }), r(G, { loadingSpinnerPosition: "left", flowAction: e.actions.skip, children: t("labels.skip") })] })] });
 };
-var pn = ee(597), Dt = {};
+var pn = te(597), Dt = {};
 Dt.setAttributes = Qe(), Dt.insert = (n) => {
   window._hankoStyle = n;
 }, Dt.domAPI = Ye(), Dt.insertStyleElement = Ge(), Je()(pn.A, Dt);
-const Fe = pn.A && pn.A.locals ? pn.A.locals : void 0, Vt = function({ name: n, columnSelector: t, contentSelector: e, data: o = [], checkedItemID: i, setCheckedItemID: r, dropdown: s = !1 }) {
+const Fe = pn.A && pn.A.locals ? pn.A.locals : void 0, Vt = function({ name: n, columnSelector: t, contentSelector: e, data: o = [], checkedItemID: i, setCheckedItemID: a, dropdown: s = !1 }) {
   const d = (0, f.useCallback)((l) => `${n}-${l}`, [n]), u = (0, f.useCallback)((l) => d(l) === i, [i, d]), c = (l) => {
     if (!(l.target instanceof HTMLInputElement)) return;
     const m = parseInt(l.target.value, 10), v = d(m);
-    r(v === i ? null : v);
+    a(v === i ? null : v);
   };
-  return a("div", { className: Fe.accordion, children: o.map((l, m) => a("div", { className: Fe.accordionItem, children: [a("input", { type: "radio", className: Fe.accordionInput, id: `${n}-${m}`, name: n, onClick: c, value: m, checked: u(m) }), a("label", { className: Q()(Fe.label, s && Fe.dropdown), for: `${n}-${m}`, children: a("span", { className: Fe.labelText, children: t(l, m) }) }), a("div", { className: Q()(Fe.accordionContent, s && Fe.dropdownContent), children: e(l, m) })] }, m)) });
-}, De = ({ children: n }) => a("h2", { part: "headline2", className: Q()(_n.headline, _n.grade2), children: n });
+  return r("div", { className: Fe.accordion, children: o.map((l, m) => r("div", { className: Fe.accordionItem, children: [r("input", { type: "radio", className: Fe.accordionInput, id: `${n}-${m}`, name: n, onClick: c, value: m, checked: u(m) }), r("label", { className: Q()(Fe.label, s && Fe.dropdown), for: `${n}-${m}`, children: r("span", { className: Fe.labelText, children: t(l, m) }) }), r("div", { className: Q()(Fe.accordionContent, s && Fe.dropdownContent), children: e(l, m) })] }, m)) });
+}, De = ({ children: n }) => r("h2", { part: "headline2", className: Q()(_n.headline, _n.grade2), children: n });
 var Rn = function(n, t, e, o) {
-  return new (e || (e = Promise))(function(i, r) {
+  return new (e || (e = Promise))(function(i, a) {
     function s(c) {
       try {
         u(o.next(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function d(c) {
       try {
         u(o.throw(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function u(c) {
@@ -2899,30 +2899,30 @@ var Rn = function(n, t, e, o) {
     u((o = o.apply(n, [])).next());
   });
 };
-const Or = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o }) => {
-  const { t: i } = (0, f.useContext)(J.TranslateContext), r = (0, f.useMemo)(() => !1, []);
-  return a(Vt, { name: "email-edit-dropdown", columnSelector: (s) => {
-    const d = a("span", { className: Fe.description, children: s.is_verified ? s.is_primary ? a(b.Fragment, { children: [" -", " ", i("labels.primaryEmail")] }) : null : a(b.Fragment, { children: [" -", " ", i("labels.unverifiedEmail")] }) });
-    return s.is_primary ? a(b.Fragment, { children: [a("b", { children: s.address }), d] }) : a(b.Fragment, { children: [s.address, d] });
+const xa = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o }) => {
+  const { t: i } = (0, f.useContext)(J.TranslateContext), a = (0, f.useMemo)(() => !1, []);
+  return r(Vt, { name: "email-edit-dropdown", columnSelector: (s) => {
+    const d = r("span", { className: Fe.description, children: s.is_verified ? s.is_primary ? r(b.Fragment, { children: [" -", " ", i("labels.primaryEmail")] }) : null : r(b.Fragment, { children: [" -", " ", i("labels.unverifiedEmail")] }) });
+    return s.is_primary ? r(b.Fragment, { children: [r("b", { children: s.address }), d] }) : r(b.Fragment, { children: [s.address, d] });
   }, data: e.payload.user.emails, contentSelector: (s) => {
     var d, u;
-    return a(b.Fragment, { children: [s.is_primary ? a(b.Fragment, { children: a(W, { children: [a(De, { children: i("headlines.isPrimaryEmail") }), i("texts.isPrimaryEmail")] }) }) : a(b.Fragment, { children: a(W, { children: [a(De, { children: i("headlines.setPrimaryEmail") }), i("texts.setPrimaryEmail"), a("br", {}), a(G, { flowAction: e.actions.email_set_primary, onClick: (c) => ((l, m) => Rn(void 0, void 0, void 0, function* () {
+    return r(b.Fragment, { children: [s.is_primary ? r(b.Fragment, { children: r(W, { children: [r(De, { children: i("headlines.isPrimaryEmail") }), i("texts.isPrimaryEmail")] }) }) : r(b.Fragment, { children: r(W, { children: [r(De, { children: i("headlines.setPrimaryEmail") }), i("texts.setPrimaryEmail"), r("br", {}), r(G, { flowAction: e.actions.email_set_primary, onClick: (c) => ((l, m) => Rn(void 0, void 0, void 0, function* () {
       l.preventDefault();
       const v = yield e.actions.email_set_primary.run({ email_id: m }, { dispatchAfterStateChangeEvent: !1 });
       return o(v);
-    }))(c, s.id), loadingSpinnerPosition: "right", children: i("labels.setAsPrimaryEmail") })] }) }), s.is_verified ? a(b.Fragment, { children: a(W, { children: [a(De, { children: i("headlines.emailVerified") }), i("texts.emailVerified")] }) }) : a(b.Fragment, { children: a(W, { children: [a(De, { children: i("headlines.emailUnverified") }), i("texts.emailUnverified"), a("br", {}), a(G, { flowAction: e.actions.email_verify, onClick: (c) => ((l, m) => Rn(void 0, void 0, void 0, function* () {
+    }))(c, s.id), loadingSpinnerPosition: "right", children: i("labels.setAsPrimaryEmail") })] }) }), s.is_verified ? r(b.Fragment, { children: r(W, { children: [r(De, { children: i("headlines.emailVerified") }), i("texts.emailVerified")] }) }) : r(b.Fragment, { children: r(W, { children: [r(De, { children: i("headlines.emailUnverified") }), i("texts.emailUnverified"), r("br", {}), r(G, { flowAction: e.actions.email_verify, onClick: (c) => ((l, m) => Rn(void 0, void 0, void 0, function* () {
       l.preventDefault();
       const v = yield e.actions.email_verify.run({ email_id: m }, { dispatchAfterStateChangeEvent: !1 });
       return o(v);
-    }))(c, s.id), loadingSpinnerPosition: "right", children: i("labels.verify") })] }) }), !((d = e.actions.email_delete.inputs.email_id.allowed_values) === null || d === void 0) && d.map((c) => c.value).includes(s.id) ? a(b.Fragment, { children: a(W, { children: [a(De, { children: i("headlines.emailDelete") }), i("texts.emailDelete"), a("br", {}), a(G, { dangerous: !0, flowAction: e.actions.email_delete, onClick: (c) => ((l, m) => Rn(void 0, void 0, void 0, function* () {
+    }))(c, s.id), loadingSpinnerPosition: "right", children: i("labels.verify") })] }) }), !((d = e.actions.email_delete.inputs.email_id.allowed_values) === null || d === void 0) && d.map((c) => c.value).includes(s.id) ? r(b.Fragment, { children: r(W, { children: [r(De, { children: i("headlines.emailDelete") }), i("texts.emailDelete"), r("br", {}), r(G, { dangerous: !0, flowAction: e.actions.email_delete, onClick: (c) => ((l, m) => Rn(void 0, void 0, void 0, function* () {
       l.preventDefault();
       const v = yield e.actions.email_delete.run({ email_id: m }, { dispatchAfterStateChangeEvent: !1 });
       return o(v);
-    }))(c, s.id), disabled: r, loadingSpinnerPosition: "right", children: i("labels.delete") })] }) }) : null, ((u = s.identities) === null || u === void 0 ? void 0 : u.length) > 0 ? a(b.Fragment, { children: a(W, { children: [a(De, { children: i("headlines.connectedAccounts") }), s.identities.map((c) => c.provider).join(", ")] }) }) : null] });
+    }))(c, s.id), disabled: a, loadingSpinnerPosition: "right", children: i("labels.delete") })] }) }) : null, ((u = s.identities) === null || u === void 0 ? void 0 : u.length) > 0 ? r(b.Fragment, { children: r(W, { children: [r(De, { children: i("headlines.connectedAccounts") }), s.identities.map((c) => c.provider).join(", ")] }) }) : null] });
   }, checkedItemID: n, setCheckedItemID: t });
-}, Ir = ({ onCredentialNameSubmit: n, oldName: t, onBack: e, credential: o, credentialType: i, flowState: r }) => {
+}, Aa = ({ onCredentialNameSubmit: n, oldName: t, onBack: e, credential: o, credentialType: i, flowState: a }) => {
   const { t: s } = (0, f.useContext)(J.TranslateContext), [d, u] = (0, f.useState)(t);
-  return a(b.Fragment, { children: [a(ke, { children: [a(de, { children: s(i === "security-key" ? "headlines.renameSecurityKey" : "headlines.renamePasskey") }), a(Se, { flowError: null }), a(W, { children: s(i === "security-key" ? "texts.renameSecurityKey" : "texts.renamePasskey") }), a(te, { flowAction: r.actions.webauthn_credential_rename, onSubmit: (c) => n(c, o.id, d), children: [a(Le, { type: "text", name: i, value: d, minLength: 3, maxLength: 32, required: !0, placeholder: s(i === "security-key" ? "labels.newSecurityKeyName" : "labels.newPasskeyName"), onInput: (c) => function(l, m, v, g) {
+  return r(b.Fragment, { children: [r(Se, { children: [r(de, { children: s(i === "security-key" ? "headlines.renameSecurityKey" : "headlines.renamePasskey") }), r(Ce, { flowError: null }), r(W, { children: s(i === "security-key" ? "texts.renameSecurityKey" : "texts.renamePasskey") }), r(oe, { flowAction: a.actions.webauthn_credential_rename, onSubmit: (c) => n(c, o.id, d), children: [r(Le, { type: "text", name: i, value: d, minLength: 3, maxLength: 32, required: !0, placeholder: s(i === "security-key" ? "labels.newSecurityKeyName" : "labels.newPasskeyName"), onInput: (c) => function(l, m, v, g) {
     return new (v || (v = Promise))(function(k, C) {
       function x(w) {
         try {
@@ -2940,49 +2940,49 @@ const Or = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o })
       }
       function K(w) {
         var E;
-        w.done ? k(w.value) : (E = w.value, E instanceof v ? E : new v(function(O) {
-          O(E);
+        w.done ? k(w.value) : (E = w.value, E instanceof v ? E : new v(function(I) {
+          I(E);
         })).then(x, D);
       }
       K((g = g.apply(l, [])).next());
     });
   }(void 0, void 0, void 0, function* () {
     c.target instanceof HTMLInputElement && u(c.target.value);
-  }), autofocus: !0 }), a(ne, { children: s("labels.save") })] })] }), a(Te, { children: a(G, { onClick: e, loadingSpinnerPosition: "right", children: s("labels.back") }) })] });
-}, Wo = ({ credentials: n = [], checkedItemID: t, setCheckedItemID: e, onBack: o, onCredentialNameSubmit: i, allowCredentialDeletion: r, credentialType: s, onCredentialDelete: d, flowState: u }) => {
+  }), autofocus: !0 }), r(ie, { children: s("labels.save") })] })] }), r(Te, { children: r(G, { onClick: e, loadingSpinnerPosition: "right", children: s("labels.back") }) })] });
+}, Wo = ({ credentials: n = [], checkedItemID: t, setCheckedItemID: e, onBack: o, onCredentialNameSubmit: i, allowCredentialDeletion: a, credentialType: s, onCredentialDelete: d, flowState: u }) => {
   const { t: c } = (0, f.useContext)(J.TranslateContext), { setPage: l } = (0, f.useContext)($e), m = (g) => {
     if (g.name) return g.name;
     const k = g.public_key.replace(/[\W_]/g, "");
     return `${s === "security-key" ? "SecurityKey" : "Passkey"}-${k.substring(k.length - 7, k.length)}`;
   }, v = (g) => new Date(g).toLocaleString();
-  return a(Vt, { name: s === "security-key" ? "security-key-edit-dropdown" : "passkey-edit-dropdown", columnSelector: (g) => m(g), data: n, contentSelector: (g) => a(b.Fragment, { children: [a(W, { children: [a(De, { children: c(s === "security-key" ? "headlines.renameSecurityKey" : "headlines.renamePasskey") }), c(s === "security-key" ? "texts.renameSecurityKey" : "texts.renamePasskey"), a("br", {}), a(G, { onClick: (k) => ((C, x, D) => {
-    C.preventDefault(), l(a(Ir, { oldName: m(x), credential: x, credentialType: D, onBack: o, onCredentialNameSubmit: i, flowState: u }));
-  })(k, g, s), loadingSpinnerPosition: "right", children: c("labels.rename") })] }), a(W, { hidden: !r, children: [a(De, { children: c(s === "security-key" ? "headlines.deleteSecurityKey" : "headlines.deletePasskey") }), c(s === "security-key" ? "texts.deleteSecurityKey" : "texts.deletePasskey"), a("br", {}), a(G, { dangerous: !0, flowAction: u.actions.webauthn_credential_delete, onClick: (k) => d(k, g.id), loadingSpinnerPosition: "right", children: c("labels.delete") })] }), a(W, { children: [a(De, { children: c("headlines.lastUsedAt") }), g.last_used_at ? v(g.last_used_at) : "-"] }), a(W, { children: [a(De, { children: c("headlines.createdAt") }), v(g.created_at)] })] }), checkedItemID: t, setCheckedItemID: e });
-}, yt = ({ name: n, title: t, children: e, checkedItemID: o, setCheckedItemID: i }) => a(Vt, { dropdown: !0, name: n, columnSelector: () => t, contentSelector: () => a(b.Fragment, { children: e }), setCheckedItemID: i, checkedItemID: o, data: [{}] }), xn = ({ flowError: n }) => {
+  return r(Vt, { name: s === "security-key" ? "security-key-edit-dropdown" : "passkey-edit-dropdown", columnSelector: (g) => m(g), data: n, contentSelector: (g) => r(b.Fragment, { children: [r(W, { children: [r(De, { children: c(s === "security-key" ? "headlines.renameSecurityKey" : "headlines.renamePasskey") }), c(s === "security-key" ? "texts.renameSecurityKey" : "texts.renamePasskey"), r("br", {}), r(G, { onClick: (k) => ((C, x, D) => {
+    C.preventDefault(), l(r(Aa, { oldName: m(x), credential: x, credentialType: D, onBack: o, onCredentialNameSubmit: i, flowState: u }));
+  })(k, g, s), loadingSpinnerPosition: "right", children: c("labels.rename") })] }), r(W, { hidden: !a, children: [r(De, { children: c(s === "security-key" ? "headlines.deleteSecurityKey" : "headlines.deletePasskey") }), c(s === "security-key" ? "texts.deleteSecurityKey" : "texts.deletePasskey"), r("br", {}), r(G, { dangerous: !0, flowAction: u.actions.webauthn_credential_delete, onClick: (k) => d(k, g.id), loadingSpinnerPosition: "right", children: c("labels.delete") })] }), r(W, { children: [r(De, { children: c("headlines.lastUsedAt") }), g.last_used_at ? v(g.last_used_at) : "-"] }), r(W, { children: [r(De, { children: c("headlines.createdAt") }), v(g.created_at)] })] }), checkedItemID: t, setCheckedItemID: e });
+}, yt = ({ name: n, title: t, children: e, checkedItemID: o, setCheckedItemID: i }) => r(Vt, { dropdown: !0, name: n, columnSelector: () => t, contentSelector: () => r(b.Fragment, { children: e }), setCheckedItemID: i, checkedItemID: o, data: [{}] }), xn = ({ flowError: n }) => {
   const { t } = (0, f.useContext)(J.TranslateContext);
-  return a(b.Fragment, { children: n ? a("div", { className: zi.errorMessage, children: t(`flowErrors.${n == null ? void 0 : n.code}`) }) : null });
-}, Tr = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o }) => {
+  return r(b.Fragment, { children: n ? r("div", { className: Li.errorMessage, children: t(`flowErrors.${n == null ? void 0 : n.code}`) }) : null });
+}, Pa = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o }) => {
   var i;
-  const { t: r } = (0, f.useContext)(J.TranslateContext), { setUIState: s } = (0, f.useContext)($e), [d, u] = (0, f.useState)();
-  return a(yt, { name: "email-create-dropdown", title: r("labels.addEmail"), checkedItemID: n, setCheckedItemID: t, children: [a(xn, { flowError: (i = e.actions.email_create.inputs.email) === null || i === void 0 ? void 0 : i.error }), a(te, { flowAction: e.actions.email_create, onSubmit: (c) => ((l, m) => function(v, g, k, C) {
+  const { t: a } = (0, f.useContext)(J.TranslateContext), { setUIState: s } = (0, f.useContext)($e), [d, u] = (0, f.useState)();
+  return r(yt, { name: "email-create-dropdown", title: a("labels.addEmail"), checkedItemID: n, setCheckedItemID: t, children: [r(xn, { flowError: (i = e.actions.email_create.inputs.email) === null || i === void 0 ? void 0 : i.error }), r(oe, { flowAction: e.actions.email_create, onSubmit: (c) => ((l, m) => function(v, g, k, C) {
     return new (k || (k = Promise))(function(x, D) {
-      function K(O) {
+      function K(I) {
         try {
-          E(C.next(O));
+          E(C.next(I));
         } catch (M) {
           D(M);
         }
       }
-      function w(O) {
+      function w(I) {
         try {
-          E(C.throw(O));
+          E(C.throw(I));
         } catch (M) {
           D(M);
         }
       }
-      function E(O) {
+      function E(I) {
         var M;
-        O.done ? x(O.value) : (M = O.value, M instanceof k ? M : new k(function(z) {
+        I.done ? x(I.value) : (M = I.value, M instanceof k ? M : new k(function(z) {
           z(M);
         })).then(K, w);
       }
@@ -2992,24 +2992,24 @@ const Or = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o })
     l.preventDefault(), s((g) => Object.assign(Object.assign({}, g), { email: m }));
     const v = yield e.actions.email_create.run({ email: m }, { dispatchAfterStateChangeEvent: !1 });
     return o(v);
-  }))(c, d).then(() => u("")), children: [a(Le, { markError: !0, type: "email", placeholder: r("labels.newEmailAddress"), onInput: (c) => {
+  }))(c, d).then(() => u("")), children: [r(Le, { markError: !0, type: "email", placeholder: a("labels.newEmailAddress"), onInput: (c) => {
     c.preventDefault(), c.target instanceof HTMLInputElement && u(c.target.value);
-  }, value: d, flowInput: e.actions.email_create.inputs.email }), a(ne, { children: r("labels.save") })] })] });
+  }, value: d, flowInput: e.actions.email_create.inputs.email }), r(ie, { children: a("labels.save") })] })] });
 };
 var Vo = function(n, t, e, o) {
-  return new (e || (e = Promise))(function(i, r) {
+  return new (e || (e = Promise))(function(i, a) {
     function s(c) {
       try {
         u(o.next(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function d(c) {
       try {
         u(o.throw(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function u(c) {
@@ -3021,23 +3021,23 @@ var Vo = function(n, t, e, o) {
     u((o = o.apply(n, [])).next());
   });
 };
-const Ur = ({ checkedItemID: n, setCheckedItemID: t, onState: e, flowState: o }) => {
-  var i, r, s;
+const Ea = ({ checkedItemID: n, setCheckedItemID: t, onState: e, flowState: o }) => {
+  var i, a, s;
   const { t: d } = (0, f.useContext)(J.TranslateContext), [u, c] = (0, f.useState)(""), l = o.actions.password_create.enabled ? o.actions.password_create : o.actions.password_update;
-  return a(yt, { name: "password-edit-dropdown", title: d(o.actions.password_create.enabled ? "labels.setPassword" : "labels.changePassword"), checkedItemID: n, setCheckedItemID: t, children: [a(W, { children: d("texts.passwordFormatHint", { minLength: (i = l.inputs.password.min_length) === null || i === void 0 ? void 0 : i.toString(10), maxLength: (r = l.inputs.password.max_length) === null || r === void 0 ? void 0 : r.toString(10) }) }), a(xn, { flowError: (s = o.actions.password_create.inputs.password) === null || s === void 0 ? void 0 : s.error }), a(te, { flowAction: l, onSubmit: (m) => ((v, g) => Vo(void 0, void 0, void 0, function* () {
+  return r(yt, { name: "password-edit-dropdown", title: d(o.actions.password_create.enabled ? "labels.setPassword" : "labels.changePassword"), checkedItemID: n, setCheckedItemID: t, children: [r(W, { children: d("texts.passwordFormatHint", { minLength: (i = l.inputs.password.min_length) === null || i === void 0 ? void 0 : i.toString(10), maxLength: (a = l.inputs.password.max_length) === null || a === void 0 ? void 0 : a.toString(10) }) }), r(xn, { flowError: (s = o.actions.password_create.inputs.password) === null || s === void 0 ? void 0 : s.error }), r(oe, { flowAction: l, onSubmit: (m) => ((v, g) => Vo(void 0, void 0, void 0, function* () {
     v.preventDefault();
     const k = yield l.run({ password: g }, { dispatchAfterStateChangeEvent: !1 });
     return e(k);
-  }))(m, u).then(() => c("")), children: [a(Le, { markError: !0, autoComplete: "new-password", placeholder: d("labels.newPassword"), type: "password", onInput: (m) => {
+  }))(m, u).then(() => c("")), children: [r(Le, { markError: !0, autoComplete: "new-password", placeholder: d("labels.newPassword"), type: "password", onInput: (m) => {
     m.preventDefault(), m.target instanceof HTMLInputElement && c(m.target.value);
-  }, value: u, flowInput: l.inputs.password }), a(ne, { children: d("labels.save") })] }), a(G, { dangerous: !0, flowAction: o.actions.password_delete, onClick: (m) => ((v) => Vo(void 0, void 0, void 0, function* () {
+  }, value: u, flowInput: l.inputs.password }), r(ie, { children: d("labels.save") })] }), r(G, { dangerous: !0, flowAction: o.actions.password_delete, onClick: (m) => ((v) => Vo(void 0, void 0, void 0, function* () {
     v.preventDefault();
     const g = yield o.actions.password_delete.run(null, { dispatchAfterStateChangeEvent: !1 });
     return e(g);
   }))(m).then(() => c("")), loadingSpinnerPosition: "right", children: d("labels.delete") })] });
 }, Bo = ({ checkedItemID: n, setCheckedItemID: t, credentialType: e, flowState: o, onState: i }) => {
-  const { t: r } = (0, f.useContext)(J.TranslateContext), s = ft.supported(), d = e == "passkey" ? o.actions.webauthn_credential_create : o.actions.security_key_create;
-  return a(yt, { name: e === "security-key" ? "security-key-create-dropdown" : "passkey-create-dropdown", title: r(e === "security-key" ? "labels.createSecurityKey" : "labels.createPasskey"), checkedItemID: n, setCheckedItemID: t, children: [a(W, { children: r(e === "security-key" ? "texts.securityKeySetUp" : "texts.setupPasskey") }), a(te, { onSubmit: (u) => function(c, l, m, v) {
+  const { t: a } = (0, f.useContext)(J.TranslateContext), s = ft.supported(), d = e == "passkey" ? o.actions.webauthn_credential_create : o.actions.security_key_create;
+  return r(yt, { name: e === "security-key" ? "security-key-create-dropdown" : "passkey-create-dropdown", title: a(e === "security-key" ? "labels.createSecurityKey" : "labels.createPasskey"), checkedItemID: n, setCheckedItemID: t, children: [r(W, { children: a(e === "security-key" ? "texts.securityKeySetUp" : "texts.setupPasskey") }), r(oe, { onSubmit: (u) => function(c, l, m, v) {
     return new (m || (m = Promise))(function(g, k) {
       function C(K) {
         try {
@@ -3065,22 +3065,22 @@ const Ur = ({ checkedItemID: n, setCheckedItemID: t, onState: e, flowState: o })
     u.preventDefault();
     const c = yield d.run(null, { dispatchAfterStateChangeEvent: !1 });
     return i(c);
-  }), flowAction: d, children: a(ne, { title: s ? null : r("labels.webauthnUnsupported"), children: r(e === "security-key" ? "labels.createSecurityKey" : "labels.createPasskey") }) })] });
+  }), flowAction: d, children: r(ie, { title: s ? null : a("labels.webauthnUnsupported"), children: a(e === "security-key" ? "labels.createSecurityKey" : "labels.createPasskey") }) })] });
 };
 var Zo = function(n, t, e, o) {
-  return new (e || (e = Promise))(function(i, r) {
+  return new (e || (e = Promise))(function(i, a) {
     function s(c) {
       try {
         u(o.next(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function d(c) {
       try {
         u(o.throw(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function u(c) {
@@ -3092,53 +3092,53 @@ var Zo = function(n, t, e, o) {
     u((o = o.apply(n, [])).next());
   });
 };
-const Dr = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o }) => {
-  var i, r;
+const Ia = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o }) => {
+  var i, a;
   const { t: s } = (0, f.useContext)(J.TranslateContext), [d, u] = (0, f.useState)();
-  return a(yt, { name: "username-edit-dropdown", title: s(e.payload.user.username ? "labels.changeUsername" : "labels.setUsername"), checkedItemID: n, setCheckedItemID: t, children: [a(xn, { flowError: e.payload.user.username ? (i = e.actions.username_update.inputs.username) === null || i === void 0 ? void 0 : i.error : (r = e.actions.username_create.inputs.username) === null || r === void 0 ? void 0 : r.error }), a(te, { flowAction: e.payload.user.username ? e.actions.username_update : e.actions.username_create, onSubmit: (c) => Zo(void 0, void 0, void 0, function* () {
+  return r(yt, { name: "username-edit-dropdown", title: s(e.payload.user.username ? "labels.changeUsername" : "labels.setUsername"), checkedItemID: n, setCheckedItemID: t, children: [r(xn, { flowError: e.payload.user.username ? (i = e.actions.username_update.inputs.username) === null || i === void 0 ? void 0 : i.error : (a = e.actions.username_create.inputs.username) === null || a === void 0 ? void 0 : a.error }), r(oe, { flowAction: e.payload.user.username ? e.actions.username_update : e.actions.username_create, onSubmit: (c) => Zo(void 0, void 0, void 0, function* () {
     c.preventDefault();
     const l = e.payload.user.username ? e.actions.username_update : e.actions.username_create, m = yield l.run({ username: d }, { dispatchAfterStateChangeEvent: !1 });
     return o(m).then(() => u(""));
-  }), children: [a(Le, { markError: !0, placeholder: s("labels.username"), type: "text", onInput: (c) => {
+  }), children: [r(Le, { markError: !0, placeholder: s("labels.username"), type: "text", onInput: (c) => {
     c.preventDefault(), c.target instanceof HTMLInputElement && u(c.target.value);
-  }, value: d, flowInput: e.payload.user.username ? e.actions.username_update.inputs.username : e.actions.username_create.inputs.username }), a(ne, { children: s("labels.save") })] }), a(G, { flowAction: e.actions.username_delete, onClick: (c) => Zo(void 0, void 0, void 0, function* () {
+  }, value: d, flowInput: e.payload.user.username ? e.actions.username_update.inputs.username : e.actions.username_create.inputs.username }), r(ie, { children: s("labels.save") })] }), r(G, { flowAction: e.actions.username_delete, onClick: (c) => Zo(void 0, void 0, void 0, function* () {
     c.preventDefault();
     const l = yield e.actions.username_delete.run(null, { dispatchAfterStateChangeEvent: !1 });
     return o(l).then(() => u(""));
   }), dangerous: !0, loadingSpinnerPosition: "right", children: s("labels.delete") })] });
-}, $r = ({ state: n, onBack: t }) => {
+}, Oa = ({ state: n, onBack: t }) => {
   const { t: e } = (0, f.useContext)(J.TranslateContext);
-  return a(b.Fragment, { children: [a(ke, { children: [a(de, { children: e("headlines.deleteAccount") }), a(Se, { flowError: null }), a(W, { children: e("texts.deleteAccount") }), a(te, { flowAction: n.actions.account_delete, children: [a(so, { required: !0, type: "checkbox", label: e("labels.deleteAccount") }), a(ne, { children: e("labels.delete") })] })] }), a(Te, { children: a(G, { onClick: t, children: e("labels.back") }) })] });
-}, Lr = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o }) => {
-  const { t: i } = (0, f.useContext)(J.TranslateContext), r = (s) => new Date(s).toLocaleString();
-  return a(Vt, { name: "session-edit-dropdown", columnSelector: (s) => {
-    const d = a("b", { children: s.user_agent ? s.user_agent : s.id }), u = s.current ? a("span", { className: Fe.description, children: a(b.Fragment, { children: [" -", " ", i("labels.currentSession")] }) }) : null;
-    return a(b.Fragment, { children: [d, u] });
+  return r(b.Fragment, { children: [r(Se, { children: [r(de, { children: e("headlines.deleteAccount") }), r(Ce, { flowError: null }), r(W, { children: e("texts.deleteAccount") }), r(oe, { flowAction: n.actions.account_delete, children: [r(so, { required: !0, type: "checkbox", label: e("labels.deleteAccount") }), r(ie, { children: e("labels.delete") })] })] }), r(Te, { children: r(G, { onClick: t, children: e("labels.back") }) })] });
+}, Ta = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o }) => {
+  const { t: i } = (0, f.useContext)(J.TranslateContext), a = (s) => new Date(s).toLocaleString();
+  return r(Vt, { name: "session-edit-dropdown", columnSelector: (s) => {
+    const d = r("b", { children: s.user_agent ? s.user_agent : s.id }), u = s.current ? r("span", { className: Fe.description, children: r(b.Fragment, { children: [" -", " ", i("labels.currentSession")] }) }) : null;
+    return r(b.Fragment, { children: [d, u] });
   }, data: e.payload.sessions, contentSelector: (s) => {
     var d, u, c;
-    return a(b.Fragment, { children: [a(W, { hidden: !s.ip_address, children: [a(De, { children: i("headlines.ipAddress") }), s.ip_address] }), a(W, { children: [a(De, { children: i("headlines.lastUsed") }), r(s.last_used)] }), a(W, { children: [a(De, { children: i("headlines.createdAt") }), r(s.created_at)] }), !((c = (u = (d = e.actions.session_delete.inputs.session_id) === null || d === void 0 ? void 0 : d.allowed_values) === null || u === void 0 ? void 0 : u.map((l) => l.value)) === null || c === void 0) && c.includes(s.id) ? a(W, { children: [a(De, { children: i("headlines.revokeSession") }), a(G, { dangerous: !0, onClick: (l) => ((m, v) => function(g, k, C, x) {
+    return r(b.Fragment, { children: [r(W, { hidden: !s.ip_address, children: [r(De, { children: i("headlines.ipAddress") }), s.ip_address] }), r(W, { children: [r(De, { children: i("headlines.lastUsed") }), a(s.last_used)] }), r(W, { children: [r(De, { children: i("headlines.createdAt") }), a(s.created_at)] }), !((c = (u = (d = e.actions.session_delete.inputs.session_id) === null || d === void 0 ? void 0 : d.allowed_values) === null || u === void 0 ? void 0 : u.map((l) => l.value)) === null || c === void 0) && c.includes(s.id) ? r(W, { children: [r(De, { children: i("headlines.revokeSession") }), r(G, { dangerous: !0, onClick: (l) => ((m, v) => function(g, k, C, x) {
       return new (C || (C = Promise))(function(D, K) {
         function w(M) {
           try {
-            O(x.next(M));
+            I(x.next(M));
           } catch (z) {
             K(z);
           }
         }
         function E(M) {
           try {
-            O(x.throw(M));
+            I(x.throw(M));
           } catch (z) {
             K(z);
           }
         }
-        function O(M) {
+        function I(M) {
           var z;
           M.done ? D(M.value) : (z = M.value, z instanceof C ? z : new C(function(F) {
             F(z);
           })).then(w, E);
         }
-        O((x = x.apply(g, [])).next());
+        I((x = x.apply(g, [])).next());
       });
     }(void 0, void 0, void 0, function* () {
       m.preventDefault();
@@ -3148,19 +3148,19 @@ const Dr = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o })
   }, checkedItemID: n, setCheckedItemID: t });
 };
 var Jo = function(n, t, e, o) {
-  return new (e || (e = Promise))(function(i, r) {
+  return new (e || (e = Promise))(function(i, a) {
     function s(c) {
       try {
         u(o.next(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function d(c) {
       try {
         u(o.throw(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function u(c) {
@@ -3172,24 +3172,24 @@ var Jo = function(n, t, e, o) {
     u((o = o.apply(n, [])).next());
   });
 };
-const Nr = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o }) => {
-  var i, r, s, d;
-  const { t: u } = (0, f.useContext)(J.TranslateContext), c = a("span", { className: Fe.description, children: !((i = e.payload.user.mfa_config) === null || i === void 0) && i.auth_app_set_up ? a(b.Fragment, { children: [" -", " ", u("labels.configured")] }) : null }), l = a(b.Fragment, { children: [u("labels.authenticatorAppManage"), " ", c] });
-  return a(yt, { name: "authenticator-app-manage-dropdown", title: l, checkedItemID: n, setCheckedItemID: t, children: [a(De, { children: u(!((r = e.payload.user.mfa_config) === null || r === void 0) && r.auth_app_set_up ? "headlines.authenticatorAppAlreadySetUp" : "headlines.authenticatorAppNotSetUp") }), a(W, { children: [u(!((s = e.payload.user.mfa_config) === null || s === void 0) && s.auth_app_set_up ? "texts.authenticatorAppAlreadySetUp" : "texts.authenticatorAppNotSetUp"), a("br", {}), !((d = e.payload.user.mfa_config) === null || d === void 0) && d.auth_app_set_up ? a(G, { flowAction: e.actions.otp_secret_delete, onClick: (m) => Jo(void 0, void 0, void 0, function* () {
+const Ua = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o }) => {
+  var i, a, s, d;
+  const { t: u } = (0, f.useContext)(J.TranslateContext), c = r("span", { className: Fe.description, children: !((i = e.payload.user.mfa_config) === null || i === void 0) && i.auth_app_set_up ? r(b.Fragment, { children: [" -", " ", u("labels.configured")] }) : null }), l = r(b.Fragment, { children: [u("labels.authenticatorAppManage"), " ", c] });
+  return r(yt, { name: "authenticator-app-manage-dropdown", title: l, checkedItemID: n, setCheckedItemID: t, children: [r(De, { children: u(!((a = e.payload.user.mfa_config) === null || a === void 0) && a.auth_app_set_up ? "headlines.authenticatorAppAlreadySetUp" : "headlines.authenticatorAppNotSetUp") }), r(W, { children: [u(!((s = e.payload.user.mfa_config) === null || s === void 0) && s.auth_app_set_up ? "texts.authenticatorAppAlreadySetUp" : "texts.authenticatorAppNotSetUp"), r("br", {}), !((d = e.payload.user.mfa_config) === null || d === void 0) && d.auth_app_set_up ? r(G, { flowAction: e.actions.otp_secret_delete, onClick: (m) => Jo(void 0, void 0, void 0, function* () {
     m.preventDefault();
     const v = yield e.actions.otp_secret_delete.run(null, { dispatchAfterStateChangeEvent: !1 });
     return o(v);
-  }), loadingSpinnerPosition: "right", dangerous: !0, children: u("labels.delete") }) : a(G, { flowAction: e.actions.continue_to_otp_secret_creation, onClick: (m) => Jo(void 0, void 0, void 0, function* () {
+  }), loadingSpinnerPosition: "right", dangerous: !0, children: u("labels.delete") }) : r(G, { flowAction: e.actions.continue_to_otp_secret_creation, onClick: (m) => Jo(void 0, void 0, void 0, function* () {
     m.preventDefault();
     const v = yield e.actions.continue_to_otp_secret_creation.run(null, { dispatchAfterStateChangeEvent: !1 });
     return o(v);
   }), loadingSpinnerPosition: "right", children: u("labels.authenticatorAppAdd") })] })] });
-}, Mr = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o }) => {
-  const { t: i } = (0, f.useContext)(J.TranslateContext), r = (0, f.useMemo)(() => !1, []);
-  return a(Vt, { name: "connected-accounts", columnSelector: (s) => {
-    const d = a("b", { children: s.provider });
-    return a(b.Fragment, { children: d });
-  }, contentSelector: (s) => a(b.Fragment, { children: a(b.Fragment, { children: a(W, { children: [a(De, { children: i("headlines.deleteIdentity") }), a(G, { dangerous: !0, flowAction: e.actions.disconnect_thirdparty_oauth_provider, onClick: (d) => ((u, c) => function(l, m, v, g) {
+}, Da = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o }) => {
+  const { t: i } = (0, f.useContext)(J.TranslateContext), a = (0, f.useMemo)(() => !1, []);
+  return r(Vt, { name: "connected-accounts", columnSelector: (s) => {
+    const d = r("b", { children: s.provider });
+    return r(b.Fragment, { children: d });
+  }, contentSelector: (s) => r(b.Fragment, { children: r(b.Fragment, { children: r(W, { children: [r(De, { children: i("headlines.deleteIdentity") }), r(G, { dangerous: !0, flowAction: e.actions.disconnect_thirdparty_oauth_provider, onClick: (d) => ((u, c) => function(l, m, v, g) {
     return new (v || (v = Promise))(function(k, C) {
       function x(w) {
         try {
@@ -3207,8 +3207,8 @@ const Nr = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o })
       }
       function K(w) {
         var E;
-        w.done ? k(w.value) : (E = w.value, E instanceof v ? E : new v(function(O) {
-          O(E);
+        w.done ? k(w.value) : (E = w.value, E instanceof v ? E : new v(function(I) {
+          I(E);
         })).then(x, D);
       }
       K((g = g.apply(l, [])).next());
@@ -3217,30 +3217,30 @@ const Nr = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o })
     u.preventDefault();
     const l = yield e.actions.disconnect_thirdparty_oauth_provider.run({ identity_id: c }, { dispatchAfterStateChangeEvent: !1 });
     return o(l);
-  }))(d, s.identity_id), disabled: r, loadingSpinnerPosition: "right", children: i("labels.delete") })] }) }) }), checkedItemID: n, setCheckedItemID: t, data: e.payload.user.identities });
-}, Rr = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o }) => {
-  var i, r;
+  }))(d, s.identity_id), disabled: a, loadingSpinnerPosition: "right", children: i("labels.delete") })] }) }) }), checkedItemID: n, setCheckedItemID: t, data: e.payload.user.identities });
+}, $a = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o }) => {
+  var i, a;
   const { t: s } = (0, f.useContext)(J.TranslateContext);
-  return a(yt, { name: "connect-account-dropdown", title: s("labels.connectAccount"), checkedItemID: n, setCheckedItemID: t, children: [a(xn, { flowError: (i = e.actions.connect_thirdparty_oauth_provider.inputs.provider) === null || i === void 0 ? void 0 : i.error }), (r = e.actions.connect_thirdparty_oauth_provider.inputs.provider.allowed_values) === null || r === void 0 ? void 0 : r.map((d) => a(te, { flowAction: e.actions.connect_thirdparty_oauth_provider, onSubmit: (u) => ((c, l) => function(m, v, g, k) {
+  return r(yt, { name: "connect-account-dropdown", title: s("labels.connectAccount"), checkedItemID: n, setCheckedItemID: t, children: [r(xn, { flowError: (i = e.actions.connect_thirdparty_oauth_provider.inputs.provider) === null || i === void 0 ? void 0 : i.error }), (a = e.actions.connect_thirdparty_oauth_provider.inputs.provider.allowed_values) === null || a === void 0 ? void 0 : a.map((d) => r(oe, { flowAction: e.actions.connect_thirdparty_oauth_provider, onSubmit: (u) => ((c, l) => function(m, v, g, k) {
     return new (g || (g = Promise))(function(C, x) {
       function D(E) {
         try {
           w(k.next(E));
-        } catch (O) {
-          x(O);
+        } catch (I) {
+          x(I);
         }
       }
       function K(E) {
         try {
           w(k.throw(E));
-        } catch (O) {
-          x(O);
+        } catch (I) {
+          x(I);
         }
       }
       function w(E) {
-        var O;
-        E.done ? C(E.value) : (O = E.value, O instanceof g ? O : new g(function(M) {
-          M(O);
+        var I;
+        E.done ? C(E.value) : (I = E.value, I instanceof g ? I : new g(function(M) {
+          M(I);
         })).then(D, K);
       }
       w((k = k.apply(m, [])).next());
@@ -3255,22 +3255,22 @@ const Nr = ({ checkedItemID: n, setCheckedItemID: t, flowState: e, onState: o })
     } catch (v) {
       throw nt(), v;
     }
-  }))(u, d.value), children: a(ne, { icon: d.value.startsWith("custom_") ? "customProvider" : d.value, children: d.name }, d) }, d.value))] });
+  }))(u, d.value), children: r(ie, { icon: d.value.startsWith("custom_") ? "customProvider" : d.value, children: d.name }, d) }, d.value))] });
 };
 var tn = function(n, t, e, o) {
-  return new (e || (e = Promise))(function(i, r) {
+  return new (e || (e = Promise))(function(i, a) {
     function s(c) {
       try {
         u(o.next(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function d(c) {
       try {
         u(o.throw(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function u(c) {
@@ -3282,46 +3282,46 @@ var tn = function(n, t, e, o) {
     u((o = o.apply(n, [])).next());
   });
 };
-const qi = (n) => {
-  var t, e, o, i, r, s, d;
+const Ni = (n) => {
+  var t, e, o, i, a, s, d;
   const { t: u } = (0, f.useContext)(J.TranslateContext), { setPage: c } = (0, f.useContext)($e), { flowState: l } = Ee(n.state), [m, v] = (0, f.useState)(""), g = (x) => tn(void 0, void 0, void 0, function* () {
     x != null && x.error || (v(null), yield new Promise((D) => setTimeout(D, 360))), x.dispatchAfterStateChangeEvent();
   }), k = (x, D, K) => tn(void 0, void 0, void 0, function* () {
     x.preventDefault();
     const w = yield l.actions.webauthn_credential_rename.run({ passkey_id: D, passkey_name: K }, { dispatchAfterStateChangeEvent: !1 });
     return g(w);
-  }), C = (x) => (x.preventDefault(), c(a(qi, { state: l, enablePasskeys: n.enablePasskeys })), Promise.resolve());
-  return a(ke, { children: [a(Se, { state: ((t = l == null ? void 0 : l.error) === null || t === void 0 ? void 0 : t.code) !== "form_data_invalid_error" ? l : null }), l.actions.username_create.enabled || l.actions.username_update.enabled || l.actions.username_delete.enabled ? a(b.Fragment, { children: [a(de, { children: u("labels.username") }), l.payload.user.username ? a(W, { children: a("b", { children: l.payload.user.username.username }) }) : null, a(W, { children: l.actions.username_create.enabled || l.actions.username_update.enabled ? a(Dr, { onState: g, flowState: l, checkedItemID: m, setCheckedItemID: v }) : null })] }) : null, !((o = (e = l.payload) === null || e === void 0 ? void 0 : e.user) === null || o === void 0) && o.emails || l.actions.email_create.enabled ? a(b.Fragment, { children: [a(de, { children: u("headlines.profileEmails") }), a(W, { children: [a(Or, { flowState: l, onState: g, checkedItemID: m, setCheckedItemID: v }), l.actions.email_create.enabled ? a(Tr, { flowState: l, onState: g, checkedItemID: m, setCheckedItemID: v }) : null] })] }) : null, l.actions.password_create.enabled || l.actions.password_update.enabled ? a(b.Fragment, { children: [a(de, { children: u("headlines.profilePassword") }), a(W, { children: a(Ur, { flowState: l, onState: g, checkedItemID: m, setCheckedItemID: v }) })] }) : null, n.enablePasskeys && (!((r = (i = l.payload) === null || i === void 0 ? void 0 : i.user) === null || r === void 0) && r.passkeys || l.actions.webauthn_credential_create.enabled) ? a(b.Fragment, { children: [a(de, { children: u("headlines.profilePasskeys") }), a(W, { children: [a(Wo, { flowState: l, onBack: C, onCredentialNameSubmit: k, onCredentialDelete: (x, D) => tn(void 0, void 0, void 0, function* () {
+  }), C = (x) => (x.preventDefault(), c(r(Ni, { state: l, enablePasskeys: n.enablePasskeys })), Promise.resolve());
+  return r(Se, { children: [r(Ce, { state: ((t = l == null ? void 0 : l.error) === null || t === void 0 ? void 0 : t.code) !== "form_data_invalid_error" ? l : null }), l.actions.username_create.enabled || l.actions.username_update.enabled || l.actions.username_delete.enabled ? r(b.Fragment, { children: [r(de, { children: u("labels.username") }), l.payload.user.username ? r(W, { children: r("b", { children: l.payload.user.username.username }) }) : null, r(W, { children: l.actions.username_create.enabled || l.actions.username_update.enabled ? r(Ia, { onState: g, flowState: l, checkedItemID: m, setCheckedItemID: v }) : null })] }) : null, !((o = (e = l.payload) === null || e === void 0 ? void 0 : e.user) === null || o === void 0) && o.emails || l.actions.email_create.enabled ? r(b.Fragment, { children: [r(de, { children: u("headlines.profileEmails") }), r(W, { children: [r(xa, { flowState: l, onState: g, checkedItemID: m, setCheckedItemID: v }), l.actions.email_create.enabled ? r(Pa, { flowState: l, onState: g, checkedItemID: m, setCheckedItemID: v }) : null] })] }) : null, l.actions.password_create.enabled || l.actions.password_update.enabled ? r(b.Fragment, { children: [r(de, { children: u("headlines.profilePassword") }), r(W, { children: r(Ea, { flowState: l, onState: g, checkedItemID: m, setCheckedItemID: v }) })] }) : null, n.enablePasskeys && (!((a = (i = l.payload) === null || i === void 0 ? void 0 : i.user) === null || a === void 0) && a.passkeys || l.actions.webauthn_credential_create.enabled) ? r(b.Fragment, { children: [r(de, { children: u("headlines.profilePasskeys") }), r(W, { children: [r(Wo, { flowState: l, onBack: C, onCredentialNameSubmit: k, onCredentialDelete: (x, D) => tn(void 0, void 0, void 0, function* () {
     x.preventDefault();
     const K = yield l.actions.webauthn_credential_delete.run({ passkey_id: D }, { dispatchAfterStateChangeEvent: !1 });
     return g(K);
-  }), credentials: l.payload.user.passkeys, checkedItemID: m, setCheckedItemID: v, allowCredentialDeletion: !!l.actions.webauthn_credential_delete.enabled, credentialType: "passkey" }), l.actions.webauthn_credential_create.enabled ? a(Bo, { flowState: l, onState: g, credentialType: "passkey", checkedItemID: m, setCheckedItemID: v }) : null] })] }) : null, !((s = l.payload.user.mfa_config) === null || s === void 0) && s.security_keys_enabled ? a(b.Fragment, { children: [a(de, { children: u("headlines.securityKeys") }), a(W, { children: [a(Wo, { onBack: C, flowState: l, onCredentialNameSubmit: k, onCredentialDelete: (x, D) => tn(void 0, void 0, void 0, function* () {
+  }), credentials: l.payload.user.passkeys, checkedItemID: m, setCheckedItemID: v, allowCredentialDeletion: !!l.actions.webauthn_credential_delete.enabled, credentialType: "passkey" }), l.actions.webauthn_credential_create.enabled ? r(Bo, { flowState: l, onState: g, credentialType: "passkey", checkedItemID: m, setCheckedItemID: v }) : null] })] }) : null, !((s = l.payload.user.mfa_config) === null || s === void 0) && s.security_keys_enabled ? r(b.Fragment, { children: [r(de, { children: u("headlines.securityKeys") }), r(W, { children: [r(Wo, { onBack: C, flowState: l, onCredentialNameSubmit: k, onCredentialDelete: (x, D) => tn(void 0, void 0, void 0, function* () {
     x.preventDefault();
     const K = yield l.actions.security_key_delete.run({ security_key_id: D }, { dispatchAfterStateChangeEvent: !1 });
     return g(K);
-  }), credentials: l.payload.user.security_keys, checkedItemID: m, setCheckedItemID: v, allowCredentialDeletion: !!l.actions.security_key_delete.enabled, credentialType: "security-key" }), l.actions.security_key_create.enabled ? a(Bo, { flowState: l, onState: g, credentialType: "security-key", checkedItemID: m, setCheckedItemID: v }) : null] })] }) : null, !((d = l.payload.user.mfa_config) === null || d === void 0) && d.totp_enabled ? a(b.Fragment, { children: [a(de, { children: u("headlines.authenticatorApp") }), a(W, { children: a(Nr, { onState: g, flowState: l, checkedItemID: m, setCheckedItemID: v }) })] }) : null, l.actions.connect_thirdparty_oauth_provider.enabled || l.actions.disconnect_thirdparty_oauth_provider.enabled ? a(b.Fragment, { children: [a(de, { children: u("headlines.connectedAccounts") }), a(Mr, { flowState: l, onState: g, checkedItemID: m, setCheckedItemID: v }), l.actions.connect_thirdparty_oauth_provider.enabled ? a(Rr, { setCheckedItemID: v, flowState: l, onState: g, checkedItemID: m }) : null] }) : null, l.payload.sessions ? a(b.Fragment, { children: [a(de, { children: u("headlines.profileSessions") }), a(W, { children: a(Lr, { flowState: l, onState: g, checkedItemID: m, setCheckedItemID: v }) })] }) : null, l.actions.account_delete.enabled ? a(b.Fragment, { children: [a(Cn, {}), a(W, { children: a(ro, {}) }), a(W, { children: a(te, { onSubmit: (x) => (x.preventDefault(), c(a($r, { onBack: C, state: l })), Promise.resolve()), flowAction: l.actions.account_delete, children: a(ne, { dangerous: !0, children: u("headlines.deleteAccount") }) }) })] }) : null] });
-}, zr = qi, Yo = ({ state: n, error: t }) => {
-  const { t: e } = (0, f.useContext)(J.TranslateContext), { init: o, componentName: i } = (0, f.useContext)($e), [r, s] = (0, f.useState)(!1), d = (0, f.useCallback)(() => o(i), [i, o]), { flowState: u } = Ee(n);
+  }), credentials: l.payload.user.security_keys, checkedItemID: m, setCheckedItemID: v, allowCredentialDeletion: !!l.actions.security_key_delete.enabled, credentialType: "security-key" }), l.actions.security_key_create.enabled ? r(Bo, { flowState: l, onState: g, credentialType: "security-key", checkedItemID: m, setCheckedItemID: v }) : null] })] }) : null, !((d = l.payload.user.mfa_config) === null || d === void 0) && d.totp_enabled ? r(b.Fragment, { children: [r(de, { children: u("headlines.authenticatorApp") }), r(W, { children: r(Ua, { onState: g, flowState: l, checkedItemID: m, setCheckedItemID: v }) })] }) : null, l.actions.connect_thirdparty_oauth_provider.enabled || l.actions.disconnect_thirdparty_oauth_provider.enabled ? r(b.Fragment, { children: [r(de, { children: u("headlines.connectedAccounts") }), r(Da, { flowState: l, onState: g, checkedItemID: m, setCheckedItemID: v }), l.actions.connect_thirdparty_oauth_provider.enabled ? r($a, { setCheckedItemID: v, flowState: l, onState: g, checkedItemID: m }) : null] }) : null, l.payload.sessions ? r(b.Fragment, { children: [r(de, { children: u("headlines.profileSessions") }), r(W, { children: r(Ta, { flowState: l, onState: g, checkedItemID: m, setCheckedItemID: v }) })] }) : null, l.actions.account_delete.enabled ? r(b.Fragment, { children: [r(Cn, {}), r(W, { children: r(ao, {}) }), r(W, { children: r(oe, { onSubmit: (x) => (x.preventDefault(), c(r(Oa, { onBack: C, state: l })), Promise.resolve()), flowAction: l.actions.account_delete, children: r(ie, { dangerous: !0, children: u("headlines.deleteAccount") }) }) })] }) : null] });
+}, La = Ni, Yo = ({ state: n, error: t }) => {
+  const { t: e } = (0, f.useContext)(J.TranslateContext), { init: o, componentName: i } = (0, f.useContext)($e), [a, s] = (0, f.useState)(!1), d = (0, f.useCallback)(() => o(i), [i, o]), { flowState: u } = Ee(n);
   return (0, f.useEffect)(() => (addEventListener("hankoAuthSuccess", d), () => {
     removeEventListener("hankoAuthSuccess", d);
-  }), [d]), a(ke, { children: [a(de, { children: e("headlines.error") }), a(Se, { state: u, error: t }), a(te, { onSubmit: (c) => {
+  }), [d]), r(Se, { children: [r(de, { children: e("headlines.error") }), r(Ce, { state: u, error: t }), r(oe, { onSubmit: (c) => {
     c.preventDefault(), s(!0), d();
-  }, children: a(ne, { isLoading: r, children: e("labels.continue") }) })] });
+  }, children: r(ie, { isLoading: a, children: e("labels.continue") }) })] });
 };
 var Qo = function(n, t, e, o) {
-  return new (e || (e = Promise))(function(i, r) {
+  return new (e || (e = Promise))(function(i, a) {
     function s(c) {
       try {
         u(o.next(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function d(c) {
       try {
         u(o.throw(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function u(c) {
@@ -3333,28 +3333,28 @@ var Qo = function(n, t, e, o) {
     u((o = o.apply(n, [])).next());
   });
 };
-const qr = (n) => {
+const Na = (n) => {
   const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state), [o, i] = (0, f.useState)();
-  return a(b.Fragment, { children: [a(ke, { children: [a(de, { children: t("headlines.createEmail") }), a(Se, { state: e }), a(te, { onSubmit: (r) => Qo(void 0, void 0, void 0, function* () {
-    return r.preventDefault(), e.actions.email_address_set.run({ email: o });
-  }), flowAction: e.actions.email_address_set, children: [a(Le, { type: "email", autoComplete: "email", autoCorrect: "off", flowInput: e.actions.email_address_set.inputs.email, onInput: (r) => Qo(void 0, void 0, void 0, function* () {
-    r.target instanceof HTMLInputElement && i(r.target.value);
-  }), placeholder: t("labels.email"), pattern: "^.*[^0-9]+$", value: o }), a(ne, { children: t("labels.continue") })] })] }), a(Te, { hidden: !e.actions.skip.enabled, children: [a("span", { hidden: !0 }), a(G, { flowAction: e.actions.skip, loadingSpinnerPosition: "left", children: t("labels.skip") })] })] });
+  return r(b.Fragment, { children: [r(Se, { children: [r(de, { children: t("headlines.createEmail") }), r(Ce, { state: e }), r(oe, { onSubmit: (a) => Qo(void 0, void 0, void 0, function* () {
+    return a.preventDefault(), e.actions.email_address_set.run({ email: o });
+  }), flowAction: e.actions.email_address_set, children: [r(Le, { type: "email", autoComplete: "email", autoCorrect: "off", flowInput: e.actions.email_address_set.inputs.email, onInput: (a) => Qo(void 0, void 0, void 0, function* () {
+    a.target instanceof HTMLInputElement && i(a.target.value);
+  }), placeholder: t("labels.email"), pattern: "^.*[^0-9]+$", value: o }), r(ie, { children: t("labels.continue") })] })] }), r(Te, { hidden: !e.actions.skip.enabled, children: [r("span", { hidden: !0 }), r(G, { flowAction: e.actions.skip, loadingSpinnerPosition: "left", children: t("labels.skip") })] })] });
 };
 var Go = function(n, t, e, o) {
-  return new (e || (e = Promise))(function(i, r) {
+  return new (e || (e = Promise))(function(i, a) {
     function s(c) {
       try {
         u(o.next(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function d(c) {
       try {
         u(o.throw(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function u(c) {
@@ -3366,31 +3366,31 @@ var Go = function(n, t, e, o) {
     u((o = o.apply(n, [])).next());
   });
 };
-const jr = (n) => {
+const Ma = (n) => {
   const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state), [o, i] = (0, f.useState)();
-  return a(b.Fragment, { children: [a(ke, { children: [a(de, { children: t("headlines.createUsername") }), a(Se, { state: e }), a(te, { flowAction: e.actions.username_create, onSubmit: (r) => Go(void 0, void 0, void 0, function* () {
-    return r.preventDefault(), e.actions.username_create.run({ username: o });
-  }), children: [a(Le, { type: "text", autoComplete: "username", autoCorrect: "off", flowInput: e.actions.username_create.inputs.username, onInput: (r) => Go(void 0, void 0, void 0, function* () {
-    r.target instanceof HTMLInputElement && i(r.target.value);
-  }), value: o, placeholder: t("labels.username") }), a(ne, { children: t("labels.continue") })] })] }), a(Te, { hidden: !e.actions.skip.enabled, children: [a("span", { hidden: !0 }), a(G, { flowAction: e.actions.skip, loadingSpinnerPosition: "left", children: t("labels.skip") })] })] });
-}, Hr = (n) => {
+  return r(b.Fragment, { children: [r(Se, { children: [r(de, { children: t("headlines.createUsername") }), r(Ce, { state: e }), r(oe, { flowAction: e.actions.username_create, onSubmit: (a) => Go(void 0, void 0, void 0, function* () {
+    return a.preventDefault(), e.actions.username_create.run({ username: o });
+  }), children: [r(Le, { type: "text", autoComplete: "username", autoCorrect: "off", flowInput: e.actions.username_create.inputs.username, onInput: (a) => Go(void 0, void 0, void 0, function* () {
+    a.target instanceof HTMLInputElement && i(a.target.value);
+  }), value: o, placeholder: t("labels.username") }), r(ie, { children: t("labels.continue") })] })] }), r(Te, { hidden: !e.actions.skip.enabled, children: [r("span", { hidden: !0 }), r(G, { flowAction: e.actions.skip, loadingSpinnerPosition: "left", children: t("labels.skip") })] })] });
+}, Ra = (n) => {
   const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state);
-  return a(b.Fragment, { children: [a(ke, { children: [a(de, { children: t("headlines.setupLoginMethod") }), a(Se, { flowError: e == null ? void 0 : e.error }), a(W, { children: t("texts.selectLoginMethodForFutureLogins") }), a(te, { flowAction: e.actions.continue_to_passkey_registration, children: a(ne, { secondary: !0, icon: "passkey", children: t("labels.passkey") }) }), a(te, { flowAction: e.actions.continue_to_password_registration, children: a(ne, { secondary: !0, icon: "password", children: t("labels.password") }) })] }), a(Te, { hidden: !e.actions.back.enabled && !e.actions.skip.enabled, children: [a(G, { loadingSpinnerPosition: "right", flowAction: e.actions.back, children: t("labels.back") }), a(G, { loadingSpinnerPosition: "left", flowAction: e.actions.skip, children: t("labels.skip") })] })] });
+  return r(b.Fragment, { children: [r(Se, { children: [r(de, { children: t("headlines.setupLoginMethod") }), r(Ce, { flowError: e == null ? void 0 : e.error }), r(W, { children: t("texts.selectLoginMethodForFutureLogins") }), r(oe, { flowAction: e.actions.continue_to_passkey_registration, children: r(ie, { secondary: !0, icon: "passkey", children: t("labels.passkey") }) }), r(oe, { flowAction: e.actions.continue_to_password_registration, children: r(ie, { secondary: !0, icon: "password", children: t("labels.password") }) })] }), r(Te, { hidden: !e.actions.back.enabled && !e.actions.skip.enabled, children: [r(G, { loadingSpinnerPosition: "right", flowAction: e.actions.back, children: t("labels.back") }), r(G, { loadingSpinnerPosition: "left", flowAction: e.actions.skip, children: t("labels.skip") })] })] });
 };
 var Xo = function(n, t, e, o) {
-  return new (e || (e = Promise))(function(i, r) {
+  return new (e || (e = Promise))(function(i, a) {
     function s(c) {
       try {
         u(o.next(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function d(c) {
       try {
         u(o.throw(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function u(c) {
@@ -3402,34 +3402,34 @@ var Xo = function(n, t, e, o) {
     u((o = o.apply(n, [])).next());
   });
 };
-const Fr = (n) => {
-  const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state), [o, i] = (0, f.useState)([]), r = (0, f.useCallback)((s) => Xo(void 0, void 0, void 0, function* () {
+const za = (n) => {
+  const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state), [o, i] = (0, f.useState)([]), a = (0, f.useCallback)((s) => Xo(void 0, void 0, void 0, function* () {
     return e.actions.otp_code_validate.run({ otp_code: s });
   }), [e]);
   return (0, f.useEffect)(() => {
     i([]);
-  }, [e]), a(b.Fragment, { children: [a(ke, { children: [a(de, { children: t("headlines.otpLogin") }), a(Se, { state: e }), a(W, { children: t("texts.otpLogin") }), a(te, { flowAction: e.actions.otp_code_validate, onSubmit: (s) => Xo(void 0, void 0, void 0, function* () {
-    return s.preventDefault(), r(o.join(""));
-  }), children: [a(co, { onInput: (s) => {
-    if (i(s), s.filter((d) => d !== "").length === 6) return r(s.join(""));
-  }, passcodeDigits: o, numberOfInputs: 6 }), a(ne, { children: t("labels.continue") })] })] }), a(Te, { hidden: !e.actions.continue_to_login_security_key.enabled, children: a(G, { loadingSpinnerPosition: "right", flowAction: e.actions.continue_to_login_security_key, children: t("labels.useAnotherMethod") }) })] });
-}, Kr = (n) => {
+  }, [e]), r(b.Fragment, { children: [r(Se, { children: [r(de, { children: t("headlines.otpLogin") }), r(Ce, { state: e }), r(W, { children: t("texts.otpLogin") }), r(oe, { flowAction: e.actions.otp_code_validate, onSubmit: (s) => Xo(void 0, void 0, void 0, function* () {
+    return s.preventDefault(), a(o.join(""));
+  }), children: [r(co, { onInput: (s) => {
+    if (i(s), s.filter((d) => d !== "").length === 6) return a(s.join(""));
+  }, passcodeDigits: o, numberOfInputs: 6 }), r(ie, { children: t("labels.continue") })] })] }), r(Te, { hidden: !e.actions.continue_to_login_security_key.enabled, children: r(G, { loadingSpinnerPosition: "right", flowAction: e.actions.continue_to_login_security_key, children: t("labels.useAnotherMethod") }) })] });
+}, ja = (n) => {
   const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state);
-  return a(b.Fragment, { children: [a(ke, { children: [a(de, { children: t("headlines.securityKeyLogin") }), a(Se, { state: e }), a(W, { children: t("texts.securityKeyLogin") }), a(te, { flowAction: e.actions.webauthn_generate_request_options, children: a(ne, { autofocus: !0, icon: "securityKey", children: t("labels.securityKeyUse") }) })] }), a(Te, { hidden: !e.actions.continue_to_login_otp.enabled, children: a(G, { loadingSpinnerPosition: "right", flowAction: e.actions.continue_to_login_otp, children: t("labels.useAnotherMethod") }) })] });
-}, Wr = (n) => {
+  return r(b.Fragment, { children: [r(Se, { children: [r(de, { children: t("headlines.securityKeyLogin") }), r(Ce, { state: e }), r(W, { children: t("texts.securityKeyLogin") }), r(oe, { flowAction: e.actions.webauthn_generate_request_options, children: r(ie, { autofocus: !0, icon: "securityKey", children: t("labels.securityKeyUse") }) })] }), r(Te, { hidden: !e.actions.continue_to_login_otp.enabled, children: r(G, { loadingSpinnerPosition: "right", flowAction: e.actions.continue_to_login_otp, children: t("labels.useAnotherMethod") }) })] });
+}, qa = (n) => {
   const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state), o = (0, f.useMemo)(() => {
     const { actions: i } = e;
     return i.continue_to_security_key_creation.enabled && !i.continue_to_otp_secret_creation.enabled ? i.continue_to_security_key_creation : !i.continue_to_security_key_creation.enabled && i.continue_to_otp_secret_creation.enabled ? i.continue_to_otp_secret_creation : void 0;
   }, [e]);
-  return a(b.Fragment, { children: [a(ke, { children: [a(de, { children: t("headlines.mfaSetUp") }), a(Se, { flowError: e == null ? void 0 : e.error }), a(W, { children: t("texts.mfaSetUp") }), o ? a(te, { flowAction: o, children: a(ne, { children: t("labels.continue") }) }) : a(b.Fragment, { children: [a(te, { flowAction: e.actions.continue_to_security_key_creation, children: a(ne, { secondary: !0, icon: "securityKey", children: t("labels.securityKey") }) }), a(te, { flowAction: e.actions.continue_to_otp_secret_creation, children: a(ne, { secondary: !0, icon: "qrCodeScanner", children: t("labels.authenticatorApp") }) })] })] }), a(Te, { children: [a(G, { loadingSpinnerPosition: "right", flowAction: e.actions.back, children: t("labels.back") }), a(G, { loadingSpinnerPosition: "left", flowAction: e.actions.skip, children: t("labels.skip") })] })] });
+  return r(b.Fragment, { children: [r(Se, { children: [r(de, { children: t("headlines.mfaSetUp") }), r(Ce, { flowError: e == null ? void 0 : e.error }), r(W, { children: t("texts.mfaSetUp") }), o ? r(oe, { flowAction: o, children: r(ie, { children: t("labels.continue") }) }) : r(b.Fragment, { children: [r(oe, { flowAction: e.actions.continue_to_security_key_creation, children: r(ie, { secondary: !0, icon: "securityKey", children: t("labels.securityKey") }) }), r(oe, { flowAction: e.actions.continue_to_otp_secret_creation, children: r(ie, { secondary: !0, icon: "qrCodeScanner", children: t("labels.authenticatorApp") }) })] })] }), r(Te, { children: [r(G, { loadingSpinnerPosition: "right", flowAction: e.actions.back, children: t("labels.back") }), r(G, { loadingSpinnerPosition: "left", flowAction: e.actions.skip, children: t("labels.skip") })] })] });
 };
-var mn = ee(8), $t = {};
+var mn = te(8), $t = {};
 $t.setAttributes = Qe(), $t.insert = (n) => {
   window._hankoStyle = n;
 }, $t.domAPI = Ye(), $t.insertStyleElement = Ge(), Je()(mn.A, $t);
-const Vr = mn.A && mn.A.locals ? mn.A.locals : void 0, Br = ({ children: n, text: t }) => {
+const Ha = mn.A && mn.A.locals ? mn.A.locals : void 0, Fa = ({ children: n, text: t }) => {
   const { t: e } = (0, f.useContext)(J.TranslateContext), [o, i] = (0, f.useState)(!1);
-  return a("section", { className: Kt.clipboardContainer, children: [a("div", { children: [n, " "] }), a("div", { className: Kt.clipboardIcon, onClick: (r) => function(s, d, u, c) {
+  return r("section", { className: Kt.clipboardContainer, children: [r("div", { children: [n, " "] }), r("div", { className: Kt.clipboardIcon, onClick: (a) => function(s, d, u, c) {
     return new (u || (u = Promise))(function(l, m) {
       function v(C) {
         try {
@@ -3454,31 +3454,31 @@ const Vr = mn.A && mn.A.locals ? mn.A.locals : void 0, Br = ({ children: n, text
       k((c = c.apply(s, [])).next());
     });
   }(void 0, void 0, void 0, function* () {
-    r.preventDefault();
+    a.preventDefault();
     try {
       yield navigator.clipboard.writeText(t), i(!0), setTimeout(() => i(!1), 1500);
     } catch (s) {
       console.error("Failed to copy: ", s);
     }
-  }), children: o ? a("span", { children: ["- ", e("labels.copied")] }) : a(Wt, { name: "copy", secondary: !0, size: 13 }) })] });
-}, Zr = ({ src: n, secret: t }) => {
+  }), children: o ? r("span", { children: ["- ", e("labels.copied")] }) : r(Wt, { name: "copy", secondary: !0, size: 13 }) })] });
+}, Ka = ({ src: n, secret: t }) => {
   const { t: e } = (0, f.useContext)(J.TranslateContext);
-  return a("div", { className: Vr.otpCreationDetails, children: [a("img", { alt: "QR-Code", src: n }), a(Cn, {}), a(Br, { text: t, children: e("texts.otpSecretKey") }), a("div", { children: t })] });
+  return r("div", { className: Ha.otpCreationDetails, children: [r("img", { alt: "QR-Code", src: n }), r(Cn, {}), r(Fa, { text: t, children: e("texts.otpSecretKey") }), r("div", { children: t })] });
 };
 var ei = function(n, t, e, o) {
-  return new (e || (e = Promise))(function(i, r) {
+  return new (e || (e = Promise))(function(i, a) {
     function s(c) {
       try {
         u(o.next(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function d(c) {
       try {
         u(o.throw(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function u(c) {
@@ -3490,39 +3490,39 @@ var ei = function(n, t, e, o) {
     u((o = o.apply(n, [])).next());
   });
 };
-const Jr = (n) => {
-  const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state), [o, i] = (0, f.useState)([]), r = (0, f.useCallback)((s) => ei(void 0, void 0, void 0, function* () {
+const Wa = (n) => {
+  const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state), [o, i] = (0, f.useState)([]), a = (0, f.useCallback)((s) => ei(void 0, void 0, void 0, function* () {
     return e.actions.otp_code_verify.run({ otp_code: s });
   }), [e]);
   return (0, f.useEffect)(() => {
     var s;
     ((s = e.error) === null || s === void 0 ? void 0 : s.code) === "passcode_invalid" && i([]);
-  }, [e]), a(b.Fragment, { children: [a(ke, { children: [a(de, { children: t("headlines.otpSetUp") }), a(Se, { state: e }), a(W, { children: t("texts.otpScanQRCode") }), a(Zr, { src: e.payload.otp_image_source, secret: e.payload.otp_secret }), a(W, { children: t("texts.otpEnterVerificationCode") }), a(te, { flowAction: e.actions.otp_code_verify, onSubmit: (s) => ei(void 0, void 0, void 0, function* () {
-    return s.preventDefault(), r(o.join(""));
-  }), children: [a(co, { onInput: (s) => {
-    if (i(s), s.filter((d) => d !== "").length === 6) return r(s.join(""));
-  }, passcodeDigits: o, numberOfInputs: 6 }), a(ne, { children: t("labels.continue") })] })] }), a(Te, { children: a(G, { flowAction: e.actions.back, loadingSpinnerPosition: "right", children: t("labels.back") }) })] });
-}, Yr = (n) => {
+  }, [e]), r(b.Fragment, { children: [r(Se, { children: [r(de, { children: t("headlines.otpSetUp") }), r(Ce, { state: e }), r(W, { children: t("texts.otpScanQRCode") }), r(Ka, { src: e.payload.otp_image_source, secret: e.payload.otp_secret }), r(W, { children: t("texts.otpEnterVerificationCode") }), r(oe, { flowAction: e.actions.otp_code_verify, onSubmit: (s) => ei(void 0, void 0, void 0, function* () {
+    return s.preventDefault(), a(o.join(""));
+  }), children: [r(co, { onInput: (s) => {
+    if (i(s), s.filter((d) => d !== "").length === 6) return a(s.join(""));
+  }, passcodeDigits: o, numberOfInputs: 6 }), r(ie, { children: t("labels.continue") })] })] }), r(Te, { children: r(G, { flowAction: e.actions.back, loadingSpinnerPosition: "right", children: t("labels.back") }) })] });
+}, Va = (n) => {
   const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state);
-  return a(b.Fragment, { children: [a(ke, { children: [a(de, { children: t("headlines.securityKeySetUp") }), a(Se, { state: e }), a(W, { children: t("texts.securityKeySetUp") }), a(te, { flowAction: e.actions.webauthn_generate_creation_options, children: a(ne, { autofocus: !0, icon: "securityKey", children: t("labels.createSecurityKey") }) })] }), a(Te, { hidden: !e.actions.back.enabled, children: a(G, { loadingSpinnerPosition: "right", flowAction: e.actions.back, children: t("labels.back") }) })] });
-}, Qr = (n) => {
+  return r(b.Fragment, { children: [r(Se, { children: [r(de, { children: t("headlines.securityKeySetUp") }), r(Ce, { state: e }), r(W, { children: t("texts.securityKeySetUp") }), r(oe, { flowAction: e.actions.webauthn_generate_creation_options, children: r(ie, { autofocus: !0, icon: "securityKey", children: t("labels.createSecurityKey") }) })] }), r(Te, { hidden: !e.actions.back.enabled, children: r(G, { loadingSpinnerPosition: "right", flowAction: e.actions.back, children: t("labels.back") }) })] });
+}, Ba = (n) => {
   const { t } = (0, f.useContext)(J.TranslateContext), { flowState: e } = Ee(n.state);
-  return a(b.Fragment, { children: [a(ke, { children: [a(de, { children: t("headlines.trustDevice") }), a(Se, { flowError: e == null ? void 0 : e.error }), a(W, { children: t("texts.trustDevice") }), a(te, { flowAction: e.actions.trust_device, children: a(ne, { children: t("labels.trustDevice") }) })] }), a(Te, { children: [a(G, { flowAction: e.actions.back, loadingSpinnerPosition: "right", children: t("labels.back") }), a(G, { flowAction: e.actions.skip, loadingSpinnerPosition: "left", children: t("labels.skip") })] })] });
+  return r(b.Fragment, { children: [r(Se, { children: [r(de, { children: t("headlines.trustDevice") }), r(Ce, { flowError: e == null ? void 0 : e.error }), r(W, { children: t("texts.trustDevice") }), r(oe, { flowAction: e.actions.trust_device, children: r(ie, { children: t("labels.trustDevice") }) })] }), r(Te, { children: [r(G, { flowAction: e.actions.back, loadingSpinnerPosition: "right", children: t("labels.back") }), r(G, { flowAction: e.actions.skip, loadingSpinnerPosition: "left", children: t("labels.skip") })] })] });
 };
 var ti = function(n, t, e, o) {
-  return new (e || (e = Promise))(function(i, r) {
+  return new (e || (e = Promise))(function(i, a) {
     function s(c) {
       try {
         u(o.next(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function d(c) {
       try {
         u(o.throw(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function u(c) {
@@ -3534,154 +3534,154 @@ var ti = function(n, t, e, o) {
     u((o = o.apply(n, t || [])).next());
   });
 };
-const $e = (0, b.createContext)(null), Gr = (n) => {
-  var t, { lang: e, prefilledEmail: o, prefilledUsername: i, globalOptions: r, createWebauthnAbortSignal: s, nonce: d } = n, u = function(j, q) {
+const $e = (0, b.createContext)(null), Za = (n) => {
+  var t, { lang: e, prefilledEmail: o, prefilledUsername: i, globalOptions: a, createWebauthnAbortSignal: s, nonce: d } = n, u = function(q, j) {
     var Ae = {};
-    for (var se in j) Object.prototype.hasOwnProperty.call(j, se) && q.indexOf(se) < 0 && (Ae[se] = j[se]);
-    if (j != null && typeof Object.getOwnPropertySymbols == "function") {
-      var Oe = 0;
-      for (se = Object.getOwnPropertySymbols(j); Oe < se.length; Oe++) q.indexOf(se[Oe]) < 0 && Object.prototype.propertyIsEnumerable.call(j, se[Oe]) && (Ae[se[Oe]] = j[se[Oe]]);
+    for (var se in q) Object.prototype.hasOwnProperty.call(q, se) && j.indexOf(se) < 0 && (Ae[se] = q[se]);
+    if (q != null && typeof Object.getOwnPropertySymbols == "function") {
+      var Ie = 0;
+      for (se = Object.getOwnPropertySymbols(q); Ie < se.length; Ie++) j.indexOf(se[Ie]) < 0 && Object.prototype.propertyIsEnumerable.call(q, se[Ie]) && (Ae[se[Ie]] = q[se[Ie]]);
     }
     return Ae;
   }(n, ["lang", "prefilledEmail", "prefilledUsername", "globalOptions", "createWebauthnAbortSignal", "nonce"]);
-  const { hanko: c, injectStyles: l, hidePasskeyButtonOnLogin: m, translations: v, translationsLocation: g, fallbackLanguage: k } = r;
+  const { hanko: c, injectStyles: l, hidePasskeyButtonOnLogin: m, translations: v, translationsLocation: g, fallbackLanguage: k } = a;
   c.setLang((e == null ? void 0 : e.toString()) || k);
-  const C = (0, f.useRef)(null), x = (0, f.useMemo)(() => `${r.storageKey}_last_login`, [r.storageKey]), [D, K] = (0, f.useState)(u.componentName), [w, E] = (0, f.useState)((t = u.mode) !== null && t !== void 0 ? t : "login"), O = (0, f.useRef)(!1), [M, z] = (0, f.useState)(!1), F = (0, f.useMemo)(() => ({ auth: w, login: "login", registration: "registration", profile: "profile", events: null }), [w]), V = (0, f.useMemo)(() => a(yr, {}), []), [X, N] = (0, f.useState)(V), [, fe] = (0, f.useState)(c), [_e, ue] = (0, f.useState)(), [le, re] = (0, f.useState)({ email: o, username: i }), ye = function(j, q) {
+  const C = (0, f.useRef)(null), x = (0, f.useMemo)(() => `${a.storageKey}_last_login`, [a.storageKey]), [D, K] = (0, f.useState)(u.componentName), [w, E] = (0, f.useState)((t = u.mode) !== null && t !== void 0 ? t : "login"), I = (0, f.useRef)(!1), [M, z] = (0, f.useState)(!1), F = (0, f.useMemo)(() => ({ auth: w, login: "login", registration: "registration", profile: "profile", events: null }), [w]), V = (0, f.useMemo)(() => r(fa, {}), []), [ee, N] = (0, f.useState)(V), [, fe] = (0, f.useState)(c), [_e, ue] = (0, f.useState)(), [le, ae] = (0, f.useState)({ email: o, username: i }), ye = function(q, j) {
     var Ae;
-    (Ae = C.current) === null || Ae === void 0 || Ae.dispatchEvent(new CustomEvent(j, { detail: q, bubbles: !1, composed: !0 }));
-  }, Ne = (0, f.useCallback)((j) => F[D] == j.flowName, [F, D, w]), ot = (j) => {
-    N(a(Yo, { error: j instanceof ut ? j : new Ke(j) }));
+    (Ae = C.current) === null || Ae === void 0 || Ae.dispatchEvent(new CustomEvent(q, { detail: j, bubbles: !1, composed: !0 }));
+  }, Ne = (0, f.useCallback)((q) => F[D] == q.flowName, [F, D, w]), ot = (q) => {
+    N(r(Yo, { error: q instanceof ut ? q : new Ke(q) }));
   };
-  (0, f.useMemo)(() => c.onBeforeStateChange(({ state: j }) => {
-    Ne(j) && re((q) => Object.assign(Object.assign({}, q), { isDisabled: !0, error: void 0 }));
+  (0, f.useMemo)(() => c.onBeforeStateChange(({ state: q }) => {
+    Ne(q) && ae((j) => Object.assign(Object.assign({}, j), { isDisabled: !0, error: void 0 }));
   }), [c, Ne]), (0, f.useEffect)(() => {
-    re((j) => Object.assign(Object.assign(Object.assign({}, j), o && { email: o }), i && { username: i }));
-  }, [o, i]), (0, f.useEffect)(() => c.onAfterStateChange((j) => ti(void 0, [j], void 0, function* ({ state: q }) {
+    ae((q) => Object.assign(Object.assign(Object.assign({}, q), o && { email: o }), i && { username: i }));
+  }, [o, i]), (0, f.useEffect)(() => c.onAfterStateChange((q) => ti(void 0, [q], void 0, function* ({ state: j }) {
     var Ae;
-    if (Ne(q)) switch (["onboarding_verify_passkey_attestation", "webauthn_credential_verification", "login_passkey", "thirdparty"].includes(q.name) || re((se) => Object.assign(Object.assign({}, se), { isDisabled: !1 })), q.name) {
+    if (Ne(j)) switch (["onboarding_verify_passkey_attestation", "webauthn_credential_verification", "login_passkey", "thirdparty"].includes(j.name) || ae((se) => Object.assign(Object.assign({}, se), { isDisabled: !1 })), j.name) {
       case "login_init":
-        N(a(br, { state: q })), q.passkeyAutofillActivation();
+        N(r(ga, { state: j })), j.passkeyAutofillActivation();
         break;
       case "passcode_confirmation":
-        N(a(kr, { state: q }));
+        N(r(_a, { state: j }));
         break;
       case "login_otp":
-        N(a(Fr, { state: q }));
+        N(r(za, { state: j }));
         break;
       case "onboarding_create_passkey":
-        N(a(Sr, { state: q }));
+        N(r(ya, { state: j }));
         break;
       case "login_password":
-        N(a(Cr, { state: q }));
+        N(r(ba, { state: j }));
         break;
       case "login_password_recovery":
-        N(a(xr, { state: q }));
+        N(r(wa, { state: j }));
         break;
       case "login_security_key":
-        N(a(Kr, { state: q }));
+        N(r(ja, { state: j }));
         break;
       case "mfa_method_chooser":
-        N(a(Wr, { state: q }));
+        N(r(qa, { state: j }));
         break;
       case "mfa_otp_secret_creation":
-        N(a(Jr, { state: q }));
+        N(r(Wa, { state: j }));
         break;
       case "mfa_security_key_creation":
-        N(a(Yr, { state: q }));
+        N(r(Va, { state: j }));
         break;
       case "login_method_chooser":
-        N(a(Ar, { state: q }));
+        N(r(ka, { state: j }));
         break;
       case "registration_init":
-        N(a(Pr, { state: q }));
+        N(r(Sa, { state: j }));
         break;
       case "password_creation":
-        N(a(Er, { state: q }));
+        N(r(Ca, { state: j }));
         break;
       case "success":
-        !((Ae = q.payload) === null || Ae === void 0) && Ae.last_login && localStorage.setItem(x, JSON.stringify(q.payload.last_login)), q.autoStep();
+        !((Ae = j.payload) === null || Ae === void 0) && Ae.last_login && localStorage.setItem(x, JSON.stringify(j.payload.last_login)), j.autoStep();
         break;
       case "profile_init":
-        N(a(zr, { state: q, enablePasskeys: r.enablePasskeys }));
+        N(r(La, { state: j, enablePasskeys: a.enablePasskeys }));
         break;
       case "error":
-        N(a(Yo, { state: q }));
+        N(r(Yo, { state: j }));
         break;
       case "onboarding_email":
-        N(a(qr, { state: q }));
+        N(r(Na, { state: j }));
         break;
       case "onboarding_username":
-        N(a(jr, { state: q }));
+        N(r(Ma, { state: j }));
         break;
       case "credential_onboarding_chooser":
-        N(a(Hr, { state: q }));
+        N(r(Ra, { state: j }));
         break;
       case "device_trust":
-        N(a(Qr, { state: q }));
+        N(r(Ba, { state: j }));
     }
   })), [D, F]);
-  const it = (0, f.useCallback)((j) => ti(void 0, void 0, void 0, function* () {
-    re((se) => Object.assign(Object.assign({}, se), { isDisabled: !0 }));
-    const q = localStorage.getItem(x);
-    q && ue(JSON.parse(q));
+  const it = (0, f.useCallback)((q) => ti(void 0, void 0, void 0, function* () {
+    ae((se) => Object.assign(Object.assign({}, se), { isDisabled: !0 }));
+    const j = localStorage.getItem(x);
+    j && ue(JSON.parse(j));
     const Ae = { excludeAutoSteps: ["success"], cacheKey: "hanko-auth-flow-state", dispatchAfterStateChangeEvent: !1 };
     if (new URLSearchParams(window.location.search).get("saml_hint") === "idp_initiated") E("token_exchange"), yield c.createState("token_exchange", Object.assign(Object.assign({}, Ae), { dispatchAfterStateChangeEvent: !0 }));
     else {
-      const se = yield c.createState(j, Ae);
+      const se = yield c.createState(q, Ae);
       E(se.flowName), setTimeout(() => se.dispatchAfterStateChangeEvent(), 500);
     }
-  }), []), A = (0, f.useCallback)((j) => {
-    K(j);
-    const q = F[j];
-    q && it(q).catch(ot);
+  }), []), A = (0, f.useCallback)((q) => {
+    K(q);
+    const j = F[q];
+    j && it(j).catch(ot);
   }, [F]);
   (0, f.useEffect)(() => {
-    if (!O.current) {
-      const j = setTimeout(() => {
-        var q;
-        E((q = u.mode) !== null && q !== void 0 ? q : "login"), z(!0);
+    if (!I.current) {
+      const q = setTimeout(() => {
+        var j;
+        E((j = u.mode) !== null && j !== void 0 ? j : "login"), z(!0);
       }, 0);
-      return () => clearTimeout(j);
+      return () => clearTimeout(q);
     }
   }, [u.mode]), (0, f.useEffect)(() => {
-    M && !O.current && (O.current = !0, A(D));
+    M && !I.current && (I.current = !0, A(D));
   }, [M, w, D, A]), (0, f.useEffect)(() => {
     c.onUserDeleted(() => {
       ye("onUserDeleted");
-    }), c.onSessionCreated((j) => {
-      ye("onSessionCreated", j);
+    }), c.onSessionCreated((q) => {
+      ye("onSessionCreated", q);
     }), c.onSessionExpired(() => {
       ye("onSessionExpired");
     }), c.onUserLoggedOut(() => {
       ye("onUserLoggedOut");
-    }), c.onBeforeStateChange((j) => {
-      ye("onBeforeStateChange", j);
-    }), c.onAfterStateChange((j) => {
-      ye("onAfterStateChange", j);
+    }), c.onBeforeStateChange((q) => {
+      ye("onBeforeStateChange", q);
+    }), c.onAfterStateChange((q) => {
+      ye("onAfterStateChange", q);
     });
   }, [c]), (0, f.useMemo)(() => {
-    const j = () => {
+    const q = () => {
       A(D);
     };
-    ["auth", "login", "registration"].includes(D) ? (c.onUserLoggedOut(j), c.onSessionExpired(j), c.onUserDeleted(j)) : D === "profile" && c.onSessionCreated(j);
+    ["auth", "login", "registration"].includes(D) ? (c.onUserLoggedOut(q), c.onSessionExpired(q), c.onUserDeleted(q)) : D === "profile" && c.onSessionCreated(q);
   }, [D, c, A]);
-  const I = $e.Provider, $ = J.TranslateProvider, Z = er;
-  return a(I, { value: { init: A, initialComponentName: u.componentName, setUIState: re, uiState: le, hanko: c, setHanko: fe, lang: (e == null ? void 0 : e.toString()) || k, prefilledEmail: o, prefilledUsername: i, componentName: D, setComponentName: K, hidePasskeyButtonOnLogin: m, page: X, setPage: N, lastLogin: _e, isOwnFlow: Ne }, children: a($, { translations: v, fallbackLang: k, root: g, children: a(Z, { ref: C, children: D !== "events" ? a(b.Fragment, { children: [l ? a("style", { nonce: d || void 0, dangerouslySetInnerHTML: { __html: window._hankoStyle.innerHTML } }) : null, X] }) : null }) }) });
-}, Xr = { en: ee(6).en };
-var ji = function(n, t, e, o) {
-  return new (e || (e = Promise))(function(i, r) {
+  const O = $e.Provider, $ = J.TranslateProvider, Z = Yr;
+  return r(O, { value: { init: A, initialComponentName: u.componentName, setUIState: ae, uiState: le, hanko: c, setHanko: fe, lang: (e == null ? void 0 : e.toString()) || k, prefilledEmail: o, prefilledUsername: i, componentName: D, setComponentName: K, hidePasskeyButtonOnLogin: m, page: ee, setPage: N, lastLogin: _e, isOwnFlow: Ne }, children: r($, { translations: v, fallbackLang: k, root: g, children: r(Z, { ref: C, children: D !== "events" ? r(b.Fragment, { children: [l ? r("style", { nonce: d || void 0, dangerouslySetInnerHTML: { __html: window._hankoStyle.innerHTML } }) : null, ee] }) : null }) }) });
+}, Ja = { en: te(6).en };
+var Mi = function(n, t, e, o) {
+  return new (e || (e = Promise))(function(i, a) {
     function s(c) {
       try {
         u(o.next(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function d(c) {
       try {
         u(o.throw(c));
       } catch (l) {
-        r(l);
+        a(l);
       }
     }
     function u(c) {
@@ -3696,16 +3696,16 @@ var ji = function(n, t, e, o) {
 const Be = {}, Bt = (n, t) => {
   var e;
   const o = (e = document.getElementsByTagName(`hanko-${n}`).item(0)) === null || e === void 0 ? void 0 : e.nonce;
-  return a(Gr, Object.assign({ componentName: n, globalOptions: Be, createWebauthnAbortSignal: as }, t, { nonce: o }));
-}, es = (n) => Bt("auth", n), ts = (n) => Bt("login", n), ns = (n) => Bt("registration", n), os = (n) => Bt("profile", n), is = (n) => Bt("events", n);
+  return r(Za, Object.assign({ componentName: n, globalOptions: Be, createWebauthnAbortSignal: ts }, t, { nonce: o }));
+}, Ya = (n) => Bt("auth", n), Qa = (n) => Bt("login", n), Ga = (n) => Bt("registration", n), Xa = (n) => Bt("profile", n), es = (n) => Bt("events", n);
 let nn = new AbortController();
-const as = () => (nn && nn.abort(), nn = new AbortController(), nn.signal), Lt = (n) => ji(void 0, [n], void 0, function* ({ tagName: t, entryComponent: e, shadow: o = !0, observedAttributes: i }) {
-  customElements.get(t) || function(r, s, d, u) {
+const ts = () => (nn && nn.abort(), nn = new AbortController(), nn.signal), Lt = (n) => Mi(void 0, [n], void 0, function* ({ tagName: t, entryComponent: e, shadow: o = !0, observedAttributes: i }) {
+  customElements.get(t) || function(a, s, d, u) {
     function c() {
       var l = Reflect.construct(HTMLElement, [], c);
-      return l._vdomComponent = r, l._root = u && u.shadow ? l.attachShadow({ mode: "open" }) : l, l;
+      return l._vdomComponent = a, l._root = u && u.shadow ? l.attachShadow({ mode: "open" }) : l, l;
     }
-    (c.prototype = Object.create(HTMLElement.prototype)).constructor = c, c.prototype.connectedCallback = Sa, c.prototype.attributeChangedCallback = Ca, c.prototype.disconnectedCallback = xa, d = d || r.observedAttributes || Object.keys(r.propTypes || {}), c.observedAttributes = d, d.forEach(function(l) {
+    (c.prototype = Object.create(HTMLElement.prototype)).constructor = c, c.prototype.connectedCallback = yr, c.prototype.attributeChangedCallback = br, c.prototype.disconnectedCallback = wr, d = d || a.observedAttributes || Object.keys(a.propTypes || {}), c.observedAttributes = d, d.forEach(function(l) {
       Object.defineProperty(c.prototype, l, { get: function() {
         var m, v, g, k;
         return (m = (v = this._vdom) == null || (g = v.props) == null ? void 0 : g[l]) != null ? m : (k = this._props) == null ? void 0 : k[l];
@@ -3714,37 +3714,37 @@ const as = () => (nn && nn.abort(), nn = new AbortController(), nn.signal), Lt =
         var v = typeof m;
         m != null && v !== "string" && v !== "boolean" && v !== "number" || this.setAttribute(l, m);
       } });
-    }), customElements.define(s || r.tagName || r.displayName || r.name, c);
+    }), customElements.define(s || a.tagName || a.displayName || a.name, c);
   }(e, t, i, { shadow: o });
-}), Hi = (n, ...t) => ji(void 0, [n, ...t], void 0, function* (e, o = {}) {
+}), Ri = (n, ...t) => Mi(void 0, [n, ...t], void 0, function* (e, o = {}) {
   const i = ["api", "lang", "prefilled-email", "entry", "mode"];
-  return o = Object.assign({ shadow: !0, injectStyles: !0, enablePasskeys: !0, hidePasskeyButtonOnLogin: !1, translations: null, translationsLocation: "/i18n", fallbackLanguage: "en", storageKey: "hanko", sessionCheckInterval: 3e4 }, o), Be.hanko = new Ni(e, { cookieName: o.storageKey, cookieDomain: o.cookieDomain, cookieSameSite: o.cookieSameSite, localStorageKey: o.storageKey, sessionCheckInterval: o.sessionCheckInterval, sessionTokenLocation: o.sessionTokenLocation }), Be.injectStyles = o.injectStyles, Be.enablePasskeys = o.enablePasskeys, Be.hidePasskeyButtonOnLogin = o.hidePasskeyButtonOnLogin, Be.translations = o.translations || Xr, Be.translationsLocation = o.translationsLocation, Be.fallbackLanguage = o.fallbackLanguage, Be.storageKey = o.storageKey, yield Promise.all([Lt(Object.assign(Object.assign({}, o), { tagName: "hanko-auth", entryComponent: es, observedAttributes: i })), Lt(Object.assign(Object.assign({}, o), { tagName: "hanko-login", entryComponent: ts, observedAttributes: i })), Lt(Object.assign(Object.assign({}, o), { tagName: "hanko-registration", entryComponent: ns, observedAttributes: i })), Lt(Object.assign(Object.assign({}, o), { tagName: "hanko-profile", entryComponent: os, observedAttributes: i.filter((r) => ["api", "lang"].includes(r)) })), Lt(Object.assign(Object.assign({}, o), { tagName: "hanko-events", entryComponent: is, observedAttributes: [] }))]), { hanko: Be.hanko };
-}), rs = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  return o = Object.assign({ shadow: !0, injectStyles: !0, enablePasskeys: !0, hidePasskeyButtonOnLogin: !1, translations: null, translationsLocation: "/i18n", fallbackLanguage: "en", storageKey: "hanko", sessionCheckInterval: 3e4 }, o), Be.hanko = new Ui(e, { cookieName: o.storageKey, cookieDomain: o.cookieDomain, cookieSameSite: o.cookieSameSite, localStorageKey: o.storageKey, sessionCheckInterval: o.sessionCheckInterval, sessionTokenLocation: o.sessionTokenLocation }), Be.injectStyles = o.injectStyles, Be.enablePasskeys = o.enablePasskeys, Be.hidePasskeyButtonOnLogin = o.hidePasskeyButtonOnLogin, Be.translations = o.translations || Ja, Be.translationsLocation = o.translationsLocation, Be.fallbackLanguage = o.fallbackLanguage, Be.storageKey = o.storageKey, yield Promise.all([Lt(Object.assign(Object.assign({}, o), { tagName: "hanko-auth", entryComponent: Ya, observedAttributes: i })), Lt(Object.assign(Object.assign({}, o), { tagName: "hanko-login", entryComponent: Qa, observedAttributes: i })), Lt(Object.assign(Object.assign({}, o), { tagName: "hanko-registration", entryComponent: Ga, observedAttributes: i })), Lt(Object.assign(Object.assign({}, o), { tagName: "hanko-profile", entryComponent: Xa, observedAttributes: i.filter((a) => ["api", "lang"].includes(a)) })), Lt(Object.assign(Object.assign({}, o), { tagName: "hanko-events", entryComponent: es, observedAttributes: [] }))]), { hanko: Be.hanko };
+}), ns = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   Action: Ft,
   Client: no,
-  CustomEventWithDetail: xi,
-  Hanko: Ni,
+  CustomEventWithDetail: wi,
+  Hanko: Ui,
   HankoError: ut,
   HttpClient: to,
-  Relay: Ei,
+  Relay: Ci,
   RequestTimeoutError: wn,
   SessionClient: oo,
   State: ze,
   TechnicalError: Ke,
   UnauthorizedError: mt,
-  UserClient: Li,
+  UserClient: Ti,
   WebauthnSupport: ft,
   clearStoredCodeVerifier: nt,
   generateCodeVerifier: kn,
-  getStoredCodeVerifier: $i,
-  register: Hi,
+  getStoredCodeVerifier: Oi,
+  register: Ri,
   sessionCreatedType: Qn,
   sessionExpiredType: Gn,
   setStoredCodeVerifier: Sn,
   userDeletedType: eo,
   userLoggedOutType: Xn
-}, Symbol.toStringTag, { value: "Module" })), ss = Vi`
+}, Symbol.toStringTag, { value: "Module" })), os = Hi`
   :host {
     display: block;
     font-family: var(--font-family, var(--hot-font-sans));
@@ -4180,12 +4180,50 @@ const as = () => (nn && nn.abort(), nn = new AbortController(), nn.signal), Lt =
     color: var(--hot-color-gray-900);
   }
 
+  .dropdown-content .osm-connected {
+    justify-content: flex-start;
+  }
+
   .dropdown-content button:hover {
     background-color: var(--hot-color-gray-50);
   }
 
   .dropdown-content button:focus {
     background-color: var(--hot-color-gray-50);
+    outline: 2px solid var(--hot-color-gray-500);
+    outline-offset: -2px;
+  }
+
+  /* Items the app puts in the menu-items slot look like the rows above */
+  ::slotted(a),
+  ::slotted(button) {
+    display: flex;
+    align-items: center;
+    gap: var(--hot-spacing-small);
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--hot-spacing-small) var(--hot-spacing-medium);
+    background: none;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: none;
+    font-family: var(--font-family, var(--hot-font-sans, inherit));
+    font-size: var(--hot-font-size-small);
+    font-weight: var(--font-weight, 500);
+    color: var(--hot-color-gray-900);
+    transition: background-color 0.2s ease;
+  }
+
+  ::slotted(a:hover),
+  ::slotted(button:hover) {
+    background-color: var(--hot-color-gray-50);
+  }
+
+  ::slotted(a:focus-visible),
+  ::slotted(button:focus-visible) {
     outline: 2px solid var(--hot-color-gray-500);
     outline-offset: -2px;
   }
@@ -4273,14 +4311,14 @@ const as = () => (nn && nn.abort(), nn = new AbortController(), nn.signal), Lt =
 `;
 var Kn = { d: (n, t) => {
   for (var e in t) Kn.o(t, e) && !Kn.o(n, e) && Object.defineProperty(n, e, { enumerable: !0, get: t[e] });
-}, o: (n, t) => Object.prototype.hasOwnProperty.call(n, t) }, Fi = {};
-Kn.d(Fi, { en: () => cs });
-const cs = { headlines: { error: "An error has occurred", loginEmail: "Sign in or create account", loginEmailNoSignup: "Sign in", loginFinished: "Login successful", loginPasscode: "Enter passcode", loginPassword: "Enter password", registerAuthenticator: "Create a passkey", registerConfirm: "Create account?", registerPassword: "Set new password", otpSetUp: "Set up authenticator app", profileEmails: "Emails", profilePassword: "Password", profilePasskeys: "Passkeys", isPrimaryEmail: "Primary email address", setPrimaryEmail: "Set primary email address", createEmail: "Enter a new email", createUsername: "Enter a new username", emailVerified: "Verified", emailUnverified: "Unverified", emailDelete: "Delete", renamePasskey: "Rename passkey", deletePasskey: "Delete passkey", lastUsedAt: "Last used at", createdAt: "Created at", connectedAccounts: "Connected accounts", deleteAccount: "Delete account", accountNotFound: "Account not found", signIn: "Sign in", signUp: "Create account", selectLoginMethod: "Select login method", setupLoginMethod: "Set up login method", lastUsed: "Last seen", ipAddress: "IP address", revokeSession: "Revoke session", profileSessions: "Sessions", mfaSetUp: "Set up MFA", securityKeySetUp: "Add security key", securityKeyLogin: "Security key", otpLogin: "Authentication code", renameSecurityKey: "Rename security key", deleteSecurityKey: "Delete security key", securityKeys: "Security keys", authenticatorApp: "Authenticator app", authenticatorAppAlreadySetUp: "Authenticator app is set up", authenticatorAppNotSetUp: "Set up authenticator app", trustDevice: "Trust this browser?", deleteIdentity: "Delete connection" }, texts: { enterPasscode: "Enter the passcode sent to your email address.", enterPasscodeNoEmail: "Enter the passcode that was sent to your primary email address.", setupPasskey: "Sign in to your account easily and securely with a passkey. Note: Your biometric data is only stored on your devices and will never be shared with anyone.", createAccount: 'No account exists for "{emailAddress}". Do you want to create a new account?', otpEnterVerificationCode: "Enter the one-time password (OTP) obtained from your authenticator app below:", otpScanQRCode: "Scan the QR code using your authenticator app (such as Google Authenticator or any other TOTP app). Alternatively, you can manually enter the OTP secret key into the app.", otpSecretKey: "OTP secret key", passwordFormatHint: "Must be between {minLength} and {maxLength} characters long.", securityKeySetUp: "Use a dedicated security key via USB, Bluetooth, or NFC, or your mobile phone. Connect or activate your security key, then click the button below and follow the prompts to complete the registration.", setPrimaryEmail: "Set this email address to be used for contacting you.", isPrimaryEmail: "This email address will be used to contact you if necessary.", emailVerified: "This email address has been verified.", emailUnverified: "This email address has not been verified.", emailDelete: "If you delete this email address, it can no longer be used to sign in.", renamePasskey: "Set a name for the passkey.", deletePasskey: "Delete this passkey from your account.", deleteAccount: "Are you sure you want to delete this account? All data will be deleted immediately and cannot be recovered.", noAccountExists: 'No account exists for "{emailAddress}".', selectLoginMethodForFutureLogins: "Select one of the following login methods to use for future logins.", howDoYouWantToLogin: "How do you want to login?", mfaSetUp: "Protect your account with Multi-Factor Authentication (MFA). MFA adds an additional step to your login process, ensuring that even if your password or email account is compromised, your account stays secure.", securityKeyLogin: "Connect or activate your security key, then click the button below. Once ready, use it via USB, NFC, your mobile phone. Follow the prompts to complete the login process.", otpLogin: "Open your authenticator app to obtain the one-time password (OTP). Enter the code in the field below to complete your login.", renameSecurityKey: "Set a name for the security key.", deleteSecurityKey: "Delete this security key from your account.", authenticatorAppAlreadySetUp: "Your account is secured with an authenticator app that generates time-based one-time passwords (TOTP) for multi-factor authentication.", authenticatorAppNotSetUp: "Secure your account with an authenticator app that generates time-based one-time passwords (TOTP) for multi-factor authentication.", trustDevice: "If you trust this browser, you won’t need to enter your OTP (One-Time-Password) or use your security key for multi-factor authentication (MFA) the next time you log in." }, labels: { or: "or", no: "no", yes: "yes", email: "Email", continue: "Continue", copied: "copied", skip: "Skip", save: "Save", password: "Password", passkey: "Passkey", passcode: "Passcode", signInPassword: "Sign in with a password", signInPasscode: "Sign in with a passcode", forgotYourPassword: "Forgot your password?", back: "Back", signInPasskey: "Sign in with a passkey", registerAuthenticator: "Create a passkey", signIn: "Sign in", signUp: "Create account", sendNewPasscode: "Send new code", passwordRetryAfter: "Retry in {passwordRetryAfter}", passcodeResendAfter: "Request a new code in {passcodeResendAfter}", unverifiedEmail: "unverified", primaryEmail: "primary", setAsPrimaryEmail: "Set as primary", verify: "Verify", delete: "Delete", newEmailAddress: "New email address", newPassword: "New password", rename: "Rename", newPasskeyName: "New passkey name", addEmail: "Add email", createPasskey: "Create a passkey", webauthnUnsupported: "Passkeys are not supported by your browser", signInWith: "Continue with {provider}", deleteAccount: "Yes, delete this account.", emailOrUsername: "Email or username", username: "Username", optional: "optional", dontHaveAnAccount: "Don't have an account?", alreadyHaveAnAccount: "Already have an account?", changeUsername: "Change username", setUsername: "Set username", changePassword: "Change password", setPassword: "Set password", revoke: "Revoke", currentSession: "Current session", authenticatorApp: "Authenticator app", securityKey: "Security key", securityKeyUse: "Use security key", newSecurityKeyName: "New security key name", createSecurityKey: "Add a security key", authenticatorAppManage: "Manage authenticator app", authenticatorAppAdd: "Set up", configured: "configured", useAnotherMethod: "Use another method", lastUsed: "Last used", trustDevice: "Trust this browser", staySignedIn: "Stay signed in", connectAccount: "Connect account" }, errors: { somethingWentWrong: "A technical error has occurred. Please try again later.", requestTimeout: "The request timed out.", invalidPassword: "Wrong email or password.", invalidPasscode: "The passcode provided was not correct.", passcodeAttemptsReached: "The passcode was entered incorrectly too many times. Please request a new code.", tooManyRequests: "Too many requests have been made. Please wait to repeat the requested operation.", unauthorized: "Your session has expired. Please log in again.", invalidWebauthnCredential: "This passkey cannot be used anymore.", passcodeExpired: "The passcode has expired. Please request a new one.", userVerification: "User verification required. Please ensure your authenticator device is protected with a PIN or biometric.", emailAddressAlreadyExistsError: "The email address already exists.", maxNumOfEmailAddressesReached: "No further email addresses can be added.", thirdPartyAccessDenied: "Access denied. The request was cancelled by the user or the provider has denied access for other reasons.", thirdPartyMultipleAccounts: "Cannot identify account. The email address is used by multiple accounts.", thirdPartyUnverifiedEmail: "Email verification required. Please verify the used email address with your provider.", signupDisabled: "Account registration is disabled.", handlerNotFoundError: "The current step in your process is not supported by this application version. Please try again later or contact support if the issue persists." }, flowErrors: { technical_error: "A technical error has occurred. Please try again later.", flow_expired_error: "The session has expired, please click the button to restart.", value_invalid_error: "The entered value is invalid.", passcode_invalid: "The passcode provided was not correct.", passkey_invalid: "This passkey cannot be used anymore.", passcode_max_attempts_reached: "The passcode was entered incorrectly too many times. Please request a new code.", rate_limit_exceeded: "Too many requests have been made. Please wait to repeat the requested operation.", unknown_username_error: "The username is unknown.", unknown_email_error: "The email address is unknown.", username_already_exists: "The username is already taken.", invalid_username_error: "The username must contain only letters, numbers, and underscores.", email_already_exists: "The email is already taken.", not_found: "The requested resource was not found.", operation_not_permitted_error: "The operation is not permitted.", flow_discontinuity_error: "The process cannot be continued due to user settings or the provider's configuration.", form_data_invalid_error: "The submitted form data contains errors.", unauthorized: "Your session has expired. Please log in again.", value_missing_error: "The value is missing.", value_too_long_error: "Value is too long.", value_too_short_error: "The value is too short.", webauthn_credential_invalid_mfa_only: "This credential can be used as a second factor security key only.", webauthn_credential_already_exists: "The request either timed out, was canceled or the device is already registered. Please try again or try using another device.", platform_authenticator_required: "Your account is configured to use platform authenticators, but your current device or browser does not support this feature. Please try again with a compatible device or browser.", third_party_access_denied: "Access denied. The request was cancelled by the user or the provider has denied access for other reasons." } }, bt = Fi.en;
+}, o: (n, t) => Object.prototype.hasOwnProperty.call(n, t) }, zi = {};
+Kn.d(zi, { en: () => is });
+const is = { headlines: { error: "An error has occurred", loginEmail: "Sign in or create account", loginEmailNoSignup: "Sign in", loginFinished: "Login successful", loginPasscode: "Enter passcode", loginPassword: "Enter password", registerAuthenticator: "Create a passkey", registerConfirm: "Create account?", registerPassword: "Set new password", otpSetUp: "Set up authenticator app", profileEmails: "Emails", profilePassword: "Password", profilePasskeys: "Passkeys", isPrimaryEmail: "Primary email address", setPrimaryEmail: "Set primary email address", createEmail: "Enter a new email", createUsername: "Enter a new username", emailVerified: "Verified", emailUnverified: "Unverified", emailDelete: "Delete", renamePasskey: "Rename passkey", deletePasskey: "Delete passkey", lastUsedAt: "Last used at", createdAt: "Created at", connectedAccounts: "Connected accounts", deleteAccount: "Delete account", accountNotFound: "Account not found", signIn: "Sign in", signUp: "Create account", selectLoginMethod: "Select login method", setupLoginMethod: "Set up login method", lastUsed: "Last seen", ipAddress: "IP address", revokeSession: "Revoke session", profileSessions: "Sessions", mfaSetUp: "Set up MFA", securityKeySetUp: "Add security key", securityKeyLogin: "Security key", otpLogin: "Authentication code", renameSecurityKey: "Rename security key", deleteSecurityKey: "Delete security key", securityKeys: "Security keys", authenticatorApp: "Authenticator app", authenticatorAppAlreadySetUp: "Authenticator app is set up", authenticatorAppNotSetUp: "Set up authenticator app", trustDevice: "Trust this browser?", deleteIdentity: "Delete connection" }, texts: { enterPasscode: "Enter the passcode sent to your email address.", enterPasscodeNoEmail: "Enter the passcode that was sent to your primary email address.", setupPasskey: "Sign in to your account easily and securely with a passkey. Note: Your biometric data is only stored on your devices and will never be shared with anyone.", createAccount: 'No account exists for "{emailAddress}". Do you want to create a new account?', otpEnterVerificationCode: "Enter the one-time password (OTP) obtained from your authenticator app below:", otpScanQRCode: "Scan the QR code using your authenticator app (such as Google Authenticator or any other TOTP app). Alternatively, you can manually enter the OTP secret key into the app.", otpSecretKey: "OTP secret key", passwordFormatHint: "Must be between {minLength} and {maxLength} characters long.", securityKeySetUp: "Use a dedicated security key via USB, Bluetooth, or NFC, or your mobile phone. Connect or activate your security key, then click the button below and follow the prompts to complete the registration.", setPrimaryEmail: "Set this email address to be used for contacting you.", isPrimaryEmail: "This email address will be used to contact you if necessary.", emailVerified: "This email address has been verified.", emailUnverified: "This email address has not been verified.", emailDelete: "If you delete this email address, it can no longer be used to sign in.", renamePasskey: "Set a name for the passkey.", deletePasskey: "Delete this passkey from your account.", deleteAccount: "Are you sure you want to delete this account? All data will be deleted immediately and cannot be recovered.", noAccountExists: 'No account exists for "{emailAddress}".', selectLoginMethodForFutureLogins: "Select one of the following login methods to use for future logins.", howDoYouWantToLogin: "How do you want to login?", mfaSetUp: "Protect your account with Multi-Factor Authentication (MFA). MFA adds an additional step to your login process, ensuring that even if your password or email account is compromised, your account stays secure.", securityKeyLogin: "Connect or activate your security key, then click the button below. Once ready, use it via USB, NFC, your mobile phone. Follow the prompts to complete the login process.", otpLogin: "Open your authenticator app to obtain the one-time password (OTP). Enter the code in the field below to complete your login.", renameSecurityKey: "Set a name for the security key.", deleteSecurityKey: "Delete this security key from your account.", authenticatorAppAlreadySetUp: "Your account is secured with an authenticator app that generates time-based one-time passwords (TOTP) for multi-factor authentication.", authenticatorAppNotSetUp: "Secure your account with an authenticator app that generates time-based one-time passwords (TOTP) for multi-factor authentication.", trustDevice: "If you trust this browser, you won’t need to enter your OTP (One-Time-Password) or use your security key for multi-factor authentication (MFA) the next time you log in." }, labels: { or: "or", no: "no", yes: "yes", email: "Email", continue: "Continue", copied: "copied", skip: "Skip", save: "Save", password: "Password", passkey: "Passkey", passcode: "Passcode", signInPassword: "Sign in with a password", signInPasscode: "Sign in with a passcode", forgotYourPassword: "Forgot your password?", back: "Back", signInPasskey: "Sign in with a passkey", registerAuthenticator: "Create a passkey", signIn: "Sign in", signUp: "Create account", sendNewPasscode: "Send new code", passwordRetryAfter: "Retry in {passwordRetryAfter}", passcodeResendAfter: "Request a new code in {passcodeResendAfter}", unverifiedEmail: "unverified", primaryEmail: "primary", setAsPrimaryEmail: "Set as primary", verify: "Verify", delete: "Delete", newEmailAddress: "New email address", newPassword: "New password", rename: "Rename", newPasskeyName: "New passkey name", addEmail: "Add email", createPasskey: "Create a passkey", webauthnUnsupported: "Passkeys are not supported by your browser", signInWith: "Continue with {provider}", deleteAccount: "Yes, delete this account.", emailOrUsername: "Email or username", username: "Username", optional: "optional", dontHaveAnAccount: "Don't have an account?", alreadyHaveAnAccount: "Already have an account?", changeUsername: "Change username", setUsername: "Set username", changePassword: "Change password", setPassword: "Set password", revoke: "Revoke", currentSession: "Current session", authenticatorApp: "Authenticator app", securityKey: "Security key", securityKeyUse: "Use security key", newSecurityKeyName: "New security key name", createSecurityKey: "Add a security key", authenticatorAppManage: "Manage authenticator app", authenticatorAppAdd: "Set up", configured: "configured", useAnotherMethod: "Use another method", lastUsed: "Last used", trustDevice: "Trust this browser", staySignedIn: "Stay signed in", connectAccount: "Connect account" }, errors: { somethingWentWrong: "A technical error has occurred. Please try again later.", requestTimeout: "The request timed out.", invalidPassword: "Wrong email or password.", invalidPasscode: "The passcode provided was not correct.", passcodeAttemptsReached: "The passcode was entered incorrectly too many times. Please request a new code.", tooManyRequests: "Too many requests have been made. Please wait to repeat the requested operation.", unauthorized: "Your session has expired. Please log in again.", invalidWebauthnCredential: "This passkey cannot be used anymore.", passcodeExpired: "The passcode has expired. Please request a new one.", userVerification: "User verification required. Please ensure your authenticator device is protected with a PIN or biometric.", emailAddressAlreadyExistsError: "The email address already exists.", maxNumOfEmailAddressesReached: "No further email addresses can be added.", thirdPartyAccessDenied: "Access denied. The request was cancelled by the user or the provider has denied access for other reasons.", thirdPartyMultipleAccounts: "Cannot identify account. The email address is used by multiple accounts.", thirdPartyUnverifiedEmail: "Email verification required. Please verify the used email address with your provider.", signupDisabled: "Account registration is disabled.", handlerNotFoundError: "The current step in your process is not supported by this application version. Please try again later or contact support if the issue persists." }, flowErrors: { technical_error: "A technical error has occurred. Please try again later.", flow_expired_error: "The session has expired, please click the button to restart.", value_invalid_error: "The entered value is invalid.", passcode_invalid: "The passcode provided was not correct.", passkey_invalid: "This passkey cannot be used anymore.", passcode_max_attempts_reached: "The passcode was entered incorrectly too many times. Please request a new code.", rate_limit_exceeded: "Too many requests have been made. Please wait to repeat the requested operation.", unknown_username_error: "The username is unknown.", unknown_email_error: "The email address is unknown.", username_already_exists: "The username is already taken.", invalid_username_error: "The username must contain only letters, numbers, and underscores.", email_already_exists: "The email is already taken.", not_found: "The requested resource was not found.", operation_not_permitted_error: "The operation is not permitted.", flow_discontinuity_error: "The process cannot be continued due to user settings or the provider's configuration.", form_data_invalid_error: "The submitted form data contains errors.", unauthorized: "Your session has expired. Please log in again.", value_missing_error: "The value is missing.", value_too_long_error: "Value is too long.", value_too_short_error: "The value is too short.", webauthn_credential_invalid_mfa_only: "This credential can be used as a second factor security key only.", webauthn_credential_already_exists: "The request either timed out, was canceled or the device is already registered. Please try again or try using another device.", platform_authenticator_required: "Your account is configured to use platform authenticators, but your current device or browser does not support this feature. Please try again with a compatible device or browser.", third_party_access_denied: "Access denied. The request was cancelled by the user or the provider has denied access for other reasons." } }, bt = zi.en;
 var Wn = { d: (n, t) => {
   for (var e in t) Wn.o(t, e) && !Wn.o(n, e) && Object.defineProperty(n, e, { enumerable: !0, get: t[e] });
-}, o: (n, t) => Object.prototype.hasOwnProperty.call(n, t) }, Ki = {};
-Wn.d(Ki, { fr: () => ls });
-const ls = { headlines: { error: "Une erreur s'est produite", loginEmail: "Se connecter ou s'inscrire", loginEmailNoSignup: "Se connecter", loginFinished: "Connexion réussie", loginPasscode: "Entrez le code d'accès", loginPassword: "Entrez le mot de passe", registerAuthenticator: "Créer une clé d'identification", registerConfirm: "Créer un compte ?", registerPassword: "Définir un nouveau mot de passe", otpSetUp: "Configurer l'application d'authentification", profileEmails: "Adresses e-mail", profilePassword: "Mot de passe", profilePasskeys: "Clés d'identification", isPrimaryEmail: "Adresse e-mail principale", setPrimaryEmail: "Définir l'adresse e-mail principale", createEmail: "Entrer un nouvel e-mail", createUsername: "Entrer un nouveau nom d'utilisateur", emailVerified: "Vérifié", emailUnverified: "Non vérifié", emailDelete: "Supprimer", renamePasskey: "Renommer la clé d'identification", deletePasskey: "Supprimer la clé d'identification", lastUsedAt: "Dernière utilisation le", createdAt: "Créé le", connectedAccounts: "Comptes connectés", deleteAccount: "Supprimer le compte", accountNotFound: "Compte non trouvé", signIn: "Se connecter", signUp: "S'inscrire", selectLoginMethod: "Sélectionner la méthode de connexion", setupLoginMethod: "Configurer la méthode de connexion", lastUsed: "Dernière vue", ipAddress: "Adresse IP", revokeSession: "Révoquer la session", profileSessions: "Sessions", mfaSetUp: "Configurer MFA", securityKeySetUp: "Ajouter une clé de sécurité", securityKeyLogin: "Clé de sécurité", otpLogin: "Code d'authentification", renameSecurityKey: "Renommer la clé de sécurité", deleteSecurityKey: "Supprimer la clé de sécurité", securityKeys: "Clés de sécurité", authenticatorApp: "Application d'authentification", authenticatorAppAlreadySetUp: "L'application d'authentification est configurée", authenticatorAppNotSetUp: "Configurer l'application d'authentification", trustDevice: "Faire confiance à ce navigateur ?", deleteIdentity: "Supprimer la connexion" }, texts: { enterPasscode: "Saisissez le code d'accès envoyé à votre adresse e-mail.", enterPasscodeNoEmail: "Entrez le code envoyé à votre adresse e-mail principale.", setupPasskey: "Connectez-vous à votre compte facilement et en toute sécurité avec une clé d'identification. Remarque : Vos données biométriques sont uniquement stockées sur vos appareils et ne seront jamais partagées avec qui que ce soit.", createAccount: `Aucun compte n'existe pour "{emailAddress}". Voulez-vous créer un nouveau compte ?`, otpEnterVerificationCode: "Entrez le mot de passe à usage unique (OTP) obtenu à partir de votre application d'authentification ci-dessous :", otpScanQRCode: "Scannez le code QR en utilisant votre application d'authentification (comme Google Authenticator ou toute autre application TOTP). Alternativement, vous pouvez entrer manuellement la clé secrète OTP dans l'application.", otpSecretKey: "Clé secrète OTP", passwordFormatHint: "Doit contenir entre {minLength} et {maxLength} caractères.", setPrimaryEmail: "Définir cette adresse e-mail comme adresse de contact.", isPrimaryEmail: "Cette adresse e-mail sera utilisée pour vous contacter si nécessaire.", emailVerified: "Cette adresse e-mail a été vérifiée.", emailUnverified: "Cette adresse e-mail n'a pas été vérifiée.", emailDelete: "Si vous supprimez cette adresse e-mail, elle ne pourra plus être utilisée pour vous connecter à votre compte. Les clés d'identification qui ont pu être créées avec cette adresse e-mail resteront intactes.", renamePasskey: "Définissez un nom pour la clé d'identification qui vous aide à identifier où elle est stockée.", deletePasskey: "Supprimez cette clé d'identification de votre compte. Notez que la clé d'identification continuera d'exister sur vos appareils et devra également y être supprimée.", deleteAccount: "Êtes-vous sûr de vouloir supprimer ce compte ? Toutes les données seront supprimées immédiatement et ne pourront pas être récupérées.", noAccountExists: `Aucun compte n'existe pour "{emailAddress}".`, selectLoginMethodForFutureLogins: "Sélectionnez l'une des méthodes de connexion suivantes à utiliser pour les connexions futures.", howDoYouWantToLogin: "Comment souhaitez-vous vous connecter ?", mfaSetUp: "Protégez votre compte avec l'authentification à plusieurs facteurs (MFA). La MFA ajoute une étape supplémentaire à votre processus de connexion, garantissant que même si votre mot de passe ou votre compte e-mail est compromis, votre compte reste sécurisé.", securityKeyLogin: "Connectez ou activez votre clé de sécurité, puis cliquez sur le bouton ci-dessous. Une fois prêt, utilisez-le via USB, NFC ou votre téléphone mobile. Suivez les instructions pour terminer le processus de connexion.", otpLogin: "Ouvrez votre application d'authentification pour obtenir le mot de passe à usage unique (OTP). Entrez le code dans le champ ci-dessous pour terminer votre connexion.", renameSecurityKey: "Définissez un nom pour la clé de sécurité.", deleteSecurityKey: "Supprimez cette clé de sécurité de votre compte.", authenticatorAppAlreadySetUp: "Votre compte est sécurisé avec une application d'authentification qui génère des mots de passe à usage unique basés sur le temps (TOTP) pour l'authentification à plusieurs facteurs.", authenticatorAppNotSetUp: "Sécurisez votre compte avec une application d'authentification qui génère des mots de passe à usage unique basés sur le temps (TOTP) pour l'authentification à plusieurs facteurs.", securityKeySetUp: "Utilisez une clé de sécurité dédiée via USB, Bluetooth ou NFC, ou votre téléphone mobile. Connectez ou activez votre clé de sécurité, puis cliquez sur le bouton ci-dessous et suivez les instructions pour terminer l'enregistrement.", trustDevice: "Si vous faites confiance à ce navigateur, vous n'aurez pas besoin de saisir votre OTP (mot de passe à usage unique) ou d'utiliser votre clé de sécurité pour l'authentification à plusieurs facteurs (MFA) lors de votre prochaine connexion." }, labels: { or: "ou", no: "non", yes: "oui", email: "E-mail", continue: "Continuer", copied: "copié", skip: "Passer", save: "Enregistrer", password: "Mot de passe", passkey: "Clé d'identification", passcode: "Code d'accès", signInPassword: "Se connecter avec un mot de passe", signInPasscode: "Se connecter avec un code d'accès", forgotYourPassword: "Mot de passe oublié ?", back: "Retour", signInPasskey: "Se connecter avec une clé d'identification", registerAuthenticator: "Créer une clé d'identification", signIn: "Se connecter", signUp: "S'inscrire", sendNewPasscode: "Envoyer un nouveau code", passwordRetryAfter: "Réessayez dans {passwordRetryAfter}", passcodeResendAfter: "Demander un nouveau code dans {passcodeResendAfter}", unverifiedEmail: "non vérifiée", primaryEmail: "principale", setAsPrimaryEmail: "Définir comme principale", verify: "Vérifier", delete: "Supprimer", newEmailAddress: "Nouvelle adresse e-mail", newPassword: "Nouveau mot de passe", rename: "Renommer", newPasskeyName: "Nouveau nom de clé d'identification", addEmail: "Ajouter une adresse e-mail", createPasskey: "Créer une clé d'identification", webauthnUnsupported: "Les clés d'identification ne sont pas prises en charge par votre navigateur", signInWith: "Se connecter avec {provider}", deleteAccount: "Oui, supprimer ce compte.", emailOrUsername: "E-mail ou Nom d'utilisateur", username: "Nom d'utilisateur", optional: "facultatif", dontHaveAnAccount: "Vous n'avez pas de compte ?", alreadyHaveAnAccount: "Vous avez déjà un compte ?", changeUsername: "Changer le nom d'utilisateur", setUsername: "Définir le nom d'utilisateur", changePassword: "Changer le mot de passe", setPassword: "Définir le mot de passe", revoke: "Révoquer", currentSession: "Session en cours", authenticatorApp: "Application d'authentification", securityKey: "Clé de sécurité", securityKeyUse: "Utiliser la clé de sécurité", newSecurityKeyName: "Nouveau nom de clé de sécurité", createSecurityKey: "Ajouter une clé de sécurité", authenticatorAppManage: "Gérer l'application d'authentification", authenticatorAppAdd: "Configurer", configured: "configuré", useAnotherMethod: "Utiliser une autre méthode", lastUsed: "Dernière utilisation", trustDevice: "Faire confiance à ce navigateur", staySignedIn: "Rester connecté", connectAccount: "Connecter un compte" }, errors: { somethingWentWrong: "Une erreur technique s'est produite. Veuillez réessayer ultérieurement.", requestTimeout: "La demande a expiré.", invalidPassword: "Mauvais e-mail ou mot de passe.", invalidPasscode: "Le code d'accès fourni n'était pas correct.", passcodeAttemptsReached: "Le code d'accès a été saisi incorrectement trop de fois. Veuillez demander un nouveau code.", tooManyRequests: "Trop de demandes ont été effectuées. Veuillez attendre pour répéter l'opération demandée.", unauthorized: "Votre session a expiré. Veuillez vous connecter à nouveau.", invalidWebauthnCredential: "Cette clé d'identification ne peut plus être utilisée.", passcodeExpired: "Le code d'accès a expiré. Veuillez demander un nouveau code.", userVerification: "Vérification de l'utilisateur requise. Veuillez vous assurer que votre appareil d'authentification est protégé par un code PIN ou une biométrie.", emailAddressAlreadyExistsError: "L'adresse e-mail existe déjà.", maxNumOfEmailAddressesReached: "Aucune autre adresse e-mail ne peut être ajoutée.", thirdPartyAccessDenied: "Accès refusé. La demande a été annulée par l'utilisateur ou le fournisseur a refusé l'accès pour d'autres raisons.", thirdPartyMultipleAccounts: "Impossible d'identifier le compte. L'adresse e-mail est utilisée par plusieurs comptes.", thirdPartyUnverifiedEmail: "Vérification de l'adresse e-mail requise. Veuillez vérifier l'adresse e-mail utilisée avec votre fournisseur.", signupDisabled: "L'enregistrement du compte est désactivé.", handlerNotFoundError: "L'étape actuelle n'est pas prise en charge dans cette version de l'application. Veuillez réessayer plus tard ou contacter l'équipe d'assistance pour obtenir de l'aide." }, flowErrors: { technical_error: "Une erreur technique s'est produite. Veuillez réessayer ultérieurement.", flow_expired_error: "La session a expiré, veuillez cliquer sur le bouton pour redémarrer.", value_invalid_error: "La valeur saisie est invalide.", passcode_invalid: "Le code fourni n'était pas correct.", passkey_invalid: "Cette clé de passe ne peut plus être utilisée.", passcode_max_attempts_reached: "Le code a été entré incorrectement trop de fois. Veuillez demander un nouveau code.", rate_limit_exceeded: "Trop de demandes ont été effectuées. Veuillez patienter pour répéter l'opération demandée.", unknown_username_error: "Le nom d'utilisateur est inconnu.", unknown_email_error: "L'adresse e-mail est inconnue.", username_already_exists: "Le nom d'utilisateur est déjà pris.", invalid_username_error: "Le nom d'utilisateur ne doit contenir que des lettres, des chiffres et des traits de soulignement.", email_already_exists: "L'adresse e-mail est déjà utilisée.", not_found: "La ressource demandée n'a pas été trouvée.", operation_not_permitted_error: "L'opération n'est pas autorisée.", flow_discontinuity_error: "Le processus ne peut pas continuer en raison des paramètres utilisateur ou de la configuration du fournisseur.", form_data_invalid_error: "Les données du formulaire soumises contiennent des erreurs.", unauthorized: "Votre session a expiré. Veuillez vous connecter à nouveau.", value_missing_error: "La valeur est manquante.", value_too_long_error: "La valeur est trop longue.", value_too_short_error: "La valeur est trop courte.", webauthn_credential_invalid_mfa_only: "Cette identité peut être utilisée uniquement comme clé de sécurité de deuxième facteur.", webauthn_credential_already_exists: "La demande a expiré, a été annulée ou le dispositif est déjà enregistré. Veuillez réessayer ou essayer d'utiliser un autre dispositif.", platform_authenticator_required: "Votre compte est configuré pour utiliser des authentificateurs de plate-forme, mais votre appareil ou navigateur actuel ne prend pas en charge cette fonctionnalité. Veuillez réessayer avec un appareil ou un navigateur compatible.", third_party_access_denied: "Accès refusé. La demande a été annulée par l'utilisateur ou le fournisseur a refusé l'accès pour d'autres raisons." } }, ds = Ki.fr, lo = {
+}, o: (n, t) => Object.prototype.hasOwnProperty.call(n, t) }, ji = {};
+Wn.d(ji, { fr: () => rs });
+const rs = { headlines: { error: "Une erreur s'est produite", loginEmail: "Se connecter ou s'inscrire", loginEmailNoSignup: "Se connecter", loginFinished: "Connexion réussie", loginPasscode: "Entrez le code d'accès", loginPassword: "Entrez le mot de passe", registerAuthenticator: "Créer une clé d'identification", registerConfirm: "Créer un compte ?", registerPassword: "Définir un nouveau mot de passe", otpSetUp: "Configurer l'application d'authentification", profileEmails: "Adresses e-mail", profilePassword: "Mot de passe", profilePasskeys: "Clés d'identification", isPrimaryEmail: "Adresse e-mail principale", setPrimaryEmail: "Définir l'adresse e-mail principale", createEmail: "Entrer un nouvel e-mail", createUsername: "Entrer un nouveau nom d'utilisateur", emailVerified: "Vérifié", emailUnverified: "Non vérifié", emailDelete: "Supprimer", renamePasskey: "Renommer la clé d'identification", deletePasskey: "Supprimer la clé d'identification", lastUsedAt: "Dernière utilisation le", createdAt: "Créé le", connectedAccounts: "Comptes connectés", deleteAccount: "Supprimer le compte", accountNotFound: "Compte non trouvé", signIn: "Se connecter", signUp: "S'inscrire", selectLoginMethod: "Sélectionner la méthode de connexion", setupLoginMethod: "Configurer la méthode de connexion", lastUsed: "Dernière vue", ipAddress: "Adresse IP", revokeSession: "Révoquer la session", profileSessions: "Sessions", mfaSetUp: "Configurer MFA", securityKeySetUp: "Ajouter une clé de sécurité", securityKeyLogin: "Clé de sécurité", otpLogin: "Code d'authentification", renameSecurityKey: "Renommer la clé de sécurité", deleteSecurityKey: "Supprimer la clé de sécurité", securityKeys: "Clés de sécurité", authenticatorApp: "Application d'authentification", authenticatorAppAlreadySetUp: "L'application d'authentification est configurée", authenticatorAppNotSetUp: "Configurer l'application d'authentification", trustDevice: "Faire confiance à ce navigateur ?", deleteIdentity: "Supprimer la connexion" }, texts: { enterPasscode: "Saisissez le code d'accès envoyé à votre adresse e-mail.", enterPasscodeNoEmail: "Entrez le code envoyé à votre adresse e-mail principale.", setupPasskey: "Connectez-vous à votre compte facilement et en toute sécurité avec une clé d'identification. Remarque : Vos données biométriques sont uniquement stockées sur vos appareils et ne seront jamais partagées avec qui que ce soit.", createAccount: `Aucun compte n'existe pour "{emailAddress}". Voulez-vous créer un nouveau compte ?`, otpEnterVerificationCode: "Entrez le mot de passe à usage unique (OTP) obtenu à partir de votre application d'authentification ci-dessous :", otpScanQRCode: "Scannez le code QR en utilisant votre application d'authentification (comme Google Authenticator ou toute autre application TOTP). Alternativement, vous pouvez entrer manuellement la clé secrète OTP dans l'application.", otpSecretKey: "Clé secrète OTP", passwordFormatHint: "Doit contenir entre {minLength} et {maxLength} caractères.", setPrimaryEmail: "Définir cette adresse e-mail comme adresse de contact.", isPrimaryEmail: "Cette adresse e-mail sera utilisée pour vous contacter si nécessaire.", emailVerified: "Cette adresse e-mail a été vérifiée.", emailUnverified: "Cette adresse e-mail n'a pas été vérifiée.", emailDelete: "Si vous supprimez cette adresse e-mail, elle ne pourra plus être utilisée pour vous connecter à votre compte. Les clés d'identification qui ont pu être créées avec cette adresse e-mail resteront intactes.", renamePasskey: "Définissez un nom pour la clé d'identification qui vous aide à identifier où elle est stockée.", deletePasskey: "Supprimez cette clé d'identification de votre compte. Notez que la clé d'identification continuera d'exister sur vos appareils et devra également y être supprimée.", deleteAccount: "Êtes-vous sûr de vouloir supprimer ce compte ? Toutes les données seront supprimées immédiatement et ne pourront pas être récupérées.", noAccountExists: `Aucun compte n'existe pour "{emailAddress}".`, selectLoginMethodForFutureLogins: "Sélectionnez l'une des méthodes de connexion suivantes à utiliser pour les connexions futures.", howDoYouWantToLogin: "Comment souhaitez-vous vous connecter ?", mfaSetUp: "Protégez votre compte avec l'authentification à plusieurs facteurs (MFA). La MFA ajoute une étape supplémentaire à votre processus de connexion, garantissant que même si votre mot de passe ou votre compte e-mail est compromis, votre compte reste sécurisé.", securityKeyLogin: "Connectez ou activez votre clé de sécurité, puis cliquez sur le bouton ci-dessous. Une fois prêt, utilisez-le via USB, NFC ou votre téléphone mobile. Suivez les instructions pour terminer le processus de connexion.", otpLogin: "Ouvrez votre application d'authentification pour obtenir le mot de passe à usage unique (OTP). Entrez le code dans le champ ci-dessous pour terminer votre connexion.", renameSecurityKey: "Définissez un nom pour la clé de sécurité.", deleteSecurityKey: "Supprimez cette clé de sécurité de votre compte.", authenticatorAppAlreadySetUp: "Votre compte est sécurisé avec une application d'authentification qui génère des mots de passe à usage unique basés sur le temps (TOTP) pour l'authentification à plusieurs facteurs.", authenticatorAppNotSetUp: "Sécurisez votre compte avec une application d'authentification qui génère des mots de passe à usage unique basés sur le temps (TOTP) pour l'authentification à plusieurs facteurs.", securityKeySetUp: "Utilisez une clé de sécurité dédiée via USB, Bluetooth ou NFC, ou votre téléphone mobile. Connectez ou activez votre clé de sécurité, puis cliquez sur le bouton ci-dessous et suivez les instructions pour terminer l'enregistrement.", trustDevice: "Si vous faites confiance à ce navigateur, vous n'aurez pas besoin de saisir votre OTP (mot de passe à usage unique) ou d'utiliser votre clé de sécurité pour l'authentification à plusieurs facteurs (MFA) lors de votre prochaine connexion." }, labels: { or: "ou", no: "non", yes: "oui", email: "E-mail", continue: "Continuer", copied: "copié", skip: "Passer", save: "Enregistrer", password: "Mot de passe", passkey: "Clé d'identification", passcode: "Code d'accès", signInPassword: "Se connecter avec un mot de passe", signInPasscode: "Se connecter avec un code d'accès", forgotYourPassword: "Mot de passe oublié ?", back: "Retour", signInPasskey: "Se connecter avec une clé d'identification", registerAuthenticator: "Créer une clé d'identification", signIn: "Se connecter", signUp: "S'inscrire", sendNewPasscode: "Envoyer un nouveau code", passwordRetryAfter: "Réessayez dans {passwordRetryAfter}", passcodeResendAfter: "Demander un nouveau code dans {passcodeResendAfter}", unverifiedEmail: "non vérifiée", primaryEmail: "principale", setAsPrimaryEmail: "Définir comme principale", verify: "Vérifier", delete: "Supprimer", newEmailAddress: "Nouvelle adresse e-mail", newPassword: "Nouveau mot de passe", rename: "Renommer", newPasskeyName: "Nouveau nom de clé d'identification", addEmail: "Ajouter une adresse e-mail", createPasskey: "Créer une clé d'identification", webauthnUnsupported: "Les clés d'identification ne sont pas prises en charge par votre navigateur", signInWith: "Se connecter avec {provider}", deleteAccount: "Oui, supprimer ce compte.", emailOrUsername: "E-mail ou Nom d'utilisateur", username: "Nom d'utilisateur", optional: "facultatif", dontHaveAnAccount: "Vous n'avez pas de compte ?", alreadyHaveAnAccount: "Vous avez déjà un compte ?", changeUsername: "Changer le nom d'utilisateur", setUsername: "Définir le nom d'utilisateur", changePassword: "Changer le mot de passe", setPassword: "Définir le mot de passe", revoke: "Révoquer", currentSession: "Session en cours", authenticatorApp: "Application d'authentification", securityKey: "Clé de sécurité", securityKeyUse: "Utiliser la clé de sécurité", newSecurityKeyName: "Nouveau nom de clé de sécurité", createSecurityKey: "Ajouter une clé de sécurité", authenticatorAppManage: "Gérer l'application d'authentification", authenticatorAppAdd: "Configurer", configured: "configuré", useAnotherMethod: "Utiliser une autre méthode", lastUsed: "Dernière utilisation", trustDevice: "Faire confiance à ce navigateur", staySignedIn: "Rester connecté", connectAccount: "Connecter un compte" }, errors: { somethingWentWrong: "Une erreur technique s'est produite. Veuillez réessayer ultérieurement.", requestTimeout: "La demande a expiré.", invalidPassword: "Mauvais e-mail ou mot de passe.", invalidPasscode: "Le code d'accès fourni n'était pas correct.", passcodeAttemptsReached: "Le code d'accès a été saisi incorrectement trop de fois. Veuillez demander un nouveau code.", tooManyRequests: "Trop de demandes ont été effectuées. Veuillez attendre pour répéter l'opération demandée.", unauthorized: "Votre session a expiré. Veuillez vous connecter à nouveau.", invalidWebauthnCredential: "Cette clé d'identification ne peut plus être utilisée.", passcodeExpired: "Le code d'accès a expiré. Veuillez demander un nouveau code.", userVerification: "Vérification de l'utilisateur requise. Veuillez vous assurer que votre appareil d'authentification est protégé par un code PIN ou une biométrie.", emailAddressAlreadyExistsError: "L'adresse e-mail existe déjà.", maxNumOfEmailAddressesReached: "Aucune autre adresse e-mail ne peut être ajoutée.", thirdPartyAccessDenied: "Accès refusé. La demande a été annulée par l'utilisateur ou le fournisseur a refusé l'accès pour d'autres raisons.", thirdPartyMultipleAccounts: "Impossible d'identifier le compte. L'adresse e-mail est utilisée par plusieurs comptes.", thirdPartyUnverifiedEmail: "Vérification de l'adresse e-mail requise. Veuillez vérifier l'adresse e-mail utilisée avec votre fournisseur.", signupDisabled: "L'enregistrement du compte est désactivé.", handlerNotFoundError: "L'étape actuelle n'est pas prise en charge dans cette version de l'application. Veuillez réessayer plus tard ou contacter l'équipe d'assistance pour obtenir de l'aide." }, flowErrors: { technical_error: "Une erreur technique s'est produite. Veuillez réessayer ultérieurement.", flow_expired_error: "La session a expiré, veuillez cliquer sur le bouton pour redémarrer.", value_invalid_error: "La valeur saisie est invalide.", passcode_invalid: "Le code fourni n'était pas correct.", passkey_invalid: "Cette clé de passe ne peut plus être utilisée.", passcode_max_attempts_reached: "Le code a été entré incorrectement trop de fois. Veuillez demander un nouveau code.", rate_limit_exceeded: "Trop de demandes ont été effectuées. Veuillez patienter pour répéter l'opération demandée.", unknown_username_error: "Le nom d'utilisateur est inconnu.", unknown_email_error: "L'adresse e-mail est inconnue.", username_already_exists: "Le nom d'utilisateur est déjà pris.", invalid_username_error: "Le nom d'utilisateur ne doit contenir que des lettres, des chiffres et des traits de soulignement.", email_already_exists: "L'adresse e-mail est déjà utilisée.", not_found: "La ressource demandée n'a pas été trouvée.", operation_not_permitted_error: "L'opération n'est pas autorisée.", flow_discontinuity_error: "Le processus ne peut pas continuer en raison des paramètres utilisateur ou de la configuration du fournisseur.", form_data_invalid_error: "Les données du formulaire soumises contiennent des erreurs.", unauthorized: "Votre session a expiré. Veuillez vous connecter à nouveau.", value_missing_error: "La valeur est manquante.", value_too_long_error: "La valeur est trop longue.", value_too_short_error: "La valeur est trop courte.", webauthn_credential_invalid_mfa_only: "Cette identité peut être utilisée uniquement comme clé de sécurité de deuxième facteur.", webauthn_credential_already_exists: "La demande a expiré, a été annulée ou le dispositif est déjà enregistré. Veuillez réessayer ou essayer d'utiliser un autre dispositif.", platform_authenticator_required: "Votre compte est configuré pour utiliser des authentificateurs de plate-forme, mais votre appareil ou navigateur actuel ne prend pas en charge cette fonctionnalité. Veuillez réessayer avec un appareil ou un navigateur compatible.", third_party_access_denied: "Accès refusé. La demande a été annulée par l'utilisateur ou le fournisseur a refusé l'accès pour d'autres raisons." } }, as = ji.fr, lo = {
   headlines: {
     signUp: "Create an account"
   },
@@ -4716,7 +4754,7 @@ const ls = { headlines: { error: "Une erreur s'est produite", loginEmail: "Se co
 Object.assign(bt.headlines, lo.headlines);
 Object.assign(bt.labels, lo.labels);
 Object.assign(bt.texts, lo.texts);
-const An = JSON.parse(JSON.stringify(ds));
+const An = JSON.parse(JSON.stringify(as));
 Object.assign(An.headlines, ho.headlines);
 Object.assign(An.labels, ho.labels);
 Object.assign(An.texts, ho.texts);
@@ -4728,7 +4766,7 @@ const En = JSON.parse(JSON.stringify(bt));
 Object.assign(En.headlines, po.headlines);
 Object.assign(En.labels, po.labels);
 Object.assign(En.texts, po.texts);
-function us() {
+function ss() {
   return { en: bt, es: Pn, fr: An, pt: En };
 }
 const zn = {
@@ -4804,24 +4842,24 @@ const zn = {
     signUpSubtitle: "Acesse todas as ferramentas e serviços HOT",
     loginSubtitle: "Com a sua conta HOT"
   }
-}, ni = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'%20fill='currentColor'%20class='bi%20bi-person-vcard'%20viewBox='0%200%2016%2016'%3e%3cpath%20d='M5%208a2%202%200%201%200%200-4%202%202%200%200%200%200%204m4-2.5a.5.5%200%200%201%20.5-.5h4a.5.5%200%200%201%200%201h-4a.5.5%200%200%201-.5-.5M9%208a.5.5%200%200%201%20.5-.5h4a.5.5%200%200%201%200%201h-4A.5.5%200%200%201%209%208m1%202.5a.5.5%200%200%201%20.5-.5h3a.5.5%200%200%201%200%201h-3a.5.5%200%200%201-.5-.5'/%3e%3cpath%20d='M2%202a2%202%200%200%200-2%202v8a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V4a2%202%200%200%200-2-2zM1%204a1%201%200%200%201%201-1h12a1%201%200%200%201%201%201v8a1%201%200%200%201-1%201H8.96q.04-.245.04-.5C9%2010.567%207.21%209%205%209c-2.086%200-3.8%201.398-3.984%203.181A1%201%200%200%201%201%2012z'/%3e%3c/svg%3e", oi = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'%20fill='currentColor'%20class='bi%20bi-box-arrow-right'%20viewBox='0%200%2016%2016'%3e%3cpath%20fill-rule='evenodd'%20d='M10%2012.5a.5.5%200%200%201-.5.5h-8a.5.5%200%200%201-.5-.5v-9a.5.5%200%200%201%20.5-.5h8a.5.5%200%200%201%20.5.5v2a.5.5%200%200%200%201%200v-2A1.5%201.5%200%200%200%209.5%202h-8A1.5%201.5%200%200%200%200%203.5v9A1.5%201.5%200%200%200%201.5%2014h8a1.5%201.5%200%200%200%201.5-1.5v-2a.5.5%200%200%200-1%200z'/%3e%3cpath%20fill-rule='evenodd'%20d='M15.854%208.354a.5.5%200%200%200%200-.708l-3-3a.5.5%200%200%200-.708.708L14.293%207.5H5.5a.5.5%200%200%200%200%201h8.793l-2.147%202.146a.5.5%200%200%200%20.708.708z'/%3e%3c/svg%3e", ii = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'%20fill='currentColor'%20class='bi%20bi-map'%20viewBox='0%200%2016%2016'%3e%3cpath%20fill-rule='evenodd'%20d='M15.817.113A.5.5%200%200%201%2016%20.5v14a.5.5%200%200%201-.402.49l-5%201a.5.5%200%200%201-.196%200L5.5%2015.01l-4.902.98A.5.5%200%200%201%200%2015.5v-14a.5.5%200%200%201%20.402-.49l5-1a.5.5%200%200%201%20.196%200L10.5.99l4.902-.98a.5.5%200%200%201%20.415.103M10%201.91l-4-.8v12.98l4%20.8zm1%2012.98%204-.8V1.11l-4%20.8zm-6-.8V1.11l-4%20.8v12.98z'/%3e%3c/svg%3e", ai = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'%20fill='currentColor'%20class='bi%20bi-person-check'%20viewBox='0%200%2016%2016'%3e%3cpath%20d='M12.5%2016a3.5%203.5%200%201%200%200-7%203.5%203.5%200%200%200%200%207m1.679-4.493-1.335%202.226a.75.75%200%200%201-1.174.144l-.774-.773a.5.5%200%200%201%20.708-.708l.547.548%201.17-1.951a.5.5%200%201%201%20.858.514M11%205a3%203%200%201%201-6%200%203%203%200%200%201%206%200M8%207a2%202%200%201%200%200-4%202%202%200%200%200%200%204'/%3e%3cpath%20d='M8.256%2014a4.5%204.5%200%200%201-.229-1.004H3c.001-.246.154-.986.832-1.664C4.484%2010.68%205.711%2010%208%2010q.39%200%20.74.025c.226-.341.496-.65.804-.918Q8.844%209.002%208%209c-5%200-6%203-6%204s1%201%201%201z'/%3e%3c/svg%3e", hs = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'%20fill='currentColor'%20class='bi%20bi-chevron-down'%20viewBox='0%200%2016%2016'%3e%3cpath%20fill-rule='evenodd'%20d='M1.646%204.646a.5.5%200%200%201%20.708%200L8%2010.293l5.646-5.647a.5.5%200%200%201%20.708.708l-6%206a.5.5%200%200%201-.708%200l-6-6a.5.5%200%200%201%200-.708'/%3e%3c/svg%3e", ps = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'%20fill='currentColor'%20class='bi%20bi-chevron-up'%20viewBox='0%200%2016%2016'%3e%3cpath%20fill-rule='evenodd'%20d='M7.646%204.646a.5.5%200%200%201%20.708%200l6%206a.5.5%200%200%201-.708.708L8%205.707l-5.646%205.647a.5.5%200%200%201-.708-.708z'/%3e%3c/svg%3e";
-var ms = Object.defineProperty, fs = Object.getOwnPropertyDescriptor, ae = (n, t, e, o) => {
-  for (var i = o > 1 ? void 0 : o ? fs(t, e) : t, r = n.length - 1, s; r >= 0; r--)
-    (s = n[r]) && (i = (o ? s(t, e, i) : s(i)) || i);
+}, cs = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'%20fill='currentColor'%20class='bi%20bi-person-vcard'%20viewBox='0%200%2016%2016'%3e%3cpath%20d='M5%208a2%202%200%201%200%200-4%202%202%200%200%200%200%204m4-2.5a.5.5%200%200%201%20.5-.5h4a.5.5%200%200%201%200%201h-4a.5.5%200%200%201-.5-.5M9%208a.5.5%200%200%201%20.5-.5h4a.5.5%200%200%201%200%201h-4A.5.5%200%200%201%209%208m1%202.5a.5.5%200%200%201%20.5-.5h3a.5.5%200%200%201%200%201h-3a.5.5%200%200%201-.5-.5'/%3e%3cpath%20d='M2%202a2%202%200%200%200-2%202v8a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V4a2%202%200%200%200-2-2zM1%204a1%201%200%200%201%201-1h12a1%201%200%200%201%201%201v8a1%201%200%200%201-1%201H8.96q.04-.245.04-.5C9%2010.567%207.21%209%205%209c-2.086%200-3.8%201.398-3.984%203.181A1%201%200%200%201%201%2012z'/%3e%3c/svg%3e", ls = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'%20fill='currentColor'%20class='bi%20bi-box-arrow-right'%20viewBox='0%200%2016%2016'%3e%3cpath%20fill-rule='evenodd'%20d='M10%2012.5a.5.5%200%200%201-.5.5h-8a.5.5%200%200%201-.5-.5v-9a.5.5%200%200%201%20.5-.5h8a.5.5%200%200%201%20.5.5v2a.5.5%200%200%200%201%200v-2A1.5%201.5%200%200%200%209.5%202h-8A1.5%201.5%200%200%200%200%203.5v9A1.5%201.5%200%200%200%201.5%2014h8a1.5%201.5%200%200%200%201.5-1.5v-2a.5.5%200%200%200-1%200z'/%3e%3cpath%20fill-rule='evenodd'%20d='M15.854%208.354a.5.5%200%200%200%200-.708l-3-3a.5.5%200%200%200-.708.708L14.293%207.5H5.5a.5.5%200%200%200%200%201h8.793l-2.147%202.146a.5.5%200%200%200%20.708.708z'/%3e%3c/svg%3e", ds = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'%20fill='currentColor'%20class='bi%20bi-map'%20viewBox='0%200%2016%2016'%3e%3cpath%20fill-rule='evenodd'%20d='M15.817.113A.5.5%200%200%201%2016%20.5v14a.5.5%200%200%201-.402.49l-5%201a.5.5%200%200%201-.196%200L5.5%2015.01l-4.902.98A.5.5%200%200%201%200%2015.5v-14a.5.5%200%200%201%20.402-.49l5-1a.5.5%200%200%201%20.196%200L10.5.99l4.902-.98a.5.5%200%200%201%20.415.103M10%201.91l-4-.8v12.98l4%20.8zm1%2012.98%204-.8V1.11l-4%20.8zm-6-.8V1.11l-4%20.8v12.98z'/%3e%3c/svg%3e", us = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'%20fill='currentColor'%20class='bi%20bi-person-check'%20viewBox='0%200%2016%2016'%3e%3cpath%20d='M12.5%2016a3.5%203.5%200%201%200%200-7%203.5%203.5%200%200%200%200%207m1.679-4.493-1.335%202.226a.75.75%200%200%201-1.174.144l-.774-.773a.5.5%200%200%201%20.708-.708l.547.548%201.17-1.951a.5.5%200%201%201%20.858.514M11%205a3%203%200%201%201-6%200%203%203%200%200%201%206%200M8%207a2%202%200%201%200%200-4%202%202%200%200%200%200%204'/%3e%3cpath%20d='M8.256%2014a4.5%204.5%200%200%201-.229-1.004H3c.001-.246.154-.986.832-1.664C4.484%2010.68%205.711%2010%208%2010q.39%200%20.74.025c.226-.341.496-.65.804-.918Q8.844%209.002%208%209c-5%200-6%203-6%204s1%201%201%201z'/%3e%3c/svg%3e", hs = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'%20fill='currentColor'%20class='bi%20bi-chevron-down'%20viewBox='0%200%2016%2016'%3e%3cpath%20fill-rule='evenodd'%20d='M1.646%204.646a.5.5%200%200%201%20.708%200L8%2010.293l5.646-5.647a.5.5%200%200%201%20.708.708l-6%206a.5.5%200%200%201-.708%200l-6-6a.5.5%200%200%201%200-.708'/%3e%3c/svg%3e", ps = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'%20fill='currentColor'%20class='bi%20bi-chevron-up'%20viewBox='0%200%2016%2016'%3e%3cpath%20fill-rule='evenodd'%20d='M7.646%204.646a.5.5%200%200%201%20.708%200l6%206a.5.5%200%200%201-.708.708L8%205.707l-5.646%205.647a.5.5%200%200%201-.708-.708z'/%3e%3c/svg%3e";
+var ms = Object.defineProperty, fs = Object.getOwnPropertyDescriptor, ne = (n, t, e, o) => {
+  for (var i = o > 1 ? void 0 : o ? fs(t, e) : t, a = n.length - 1, s; a >= 0; a--)
+    (s = n[a]) && (i = (o ? s(t, e, i) : s(i)) || i);
   return o && i && ms(t, e, i), i;
 };
-let ri = !1, Nt = null;
+let ni = !1, Nt = null;
 async function gs(n) {
-  if (!ri)
+  if (!ni)
     return Nt || (Nt = (async () => {
       console.log("[hanko-auth] Pre-registering Hanko translations...");
       try {
-        await Hi(n, {
+        await Ri(n, {
           enablePasskeys: !1,
           hidePasskeyButtonOnLogin: !0,
-          translations: us(),
+          translations: ss(),
           fallbackLanguage: "en"
-        }), ri = !0, console.log("[hanko-auth] Hanko registration complete");
+        }), ni = !0, console.log("[hanko-auth] Hanko registration complete");
       } catch (t) {
         throw console.error("[hanko-auth] Hanko registration failed:", t), Nt = null, t;
       }
@@ -4843,10 +4881,10 @@ const Y = {
   // Shared profile picture URL
   hankoReady: !1
   // used for translations
-}, si = (n) => `hanko-verified-${n}`, ci = (n) => `hanko-onboarding-${n}`;
-let oe = class extends qt {
+}, oi = (n) => `hanko-verified-${n}`, ii = (n) => `hanko-onboarding-${n}`;
+let X = class extends jt {
   constructor() {
-    super(), this.hankoUrlAttr = "", this.basePath = "", this.authPath = "/api/auth/osm", this.osmRequired = !1, this.osmScopes = "read_prefs", this.showProfile = !1, this.redirectAfterLogin = "", this.autoConnect = !1, this.verifySession = !1, this.redirectAfterLogout = "", this.displayNameAttr = "", this.mappingCheckUrl = "", this.appId = "", this.onboardingUrl = "", this.loginUrl = "", this.lang = "en", this.buttonVariant = "plain", this.buttonColor = "primary", this.display = "default", this.user = null, this.osmConnected = !1, this.osmData = null, this.osmLoading = !1, this.loading = !0, this.error = null, this.hankoReady = !1, this.profileDisplayName = "", this.profilePictureUrl = "", this.hasAppMapping = !1, this.userProfileLanguage = null, this.isOpen = !1, this.handleOutsideClick = (n) => {
+    super(), this.hankoUrlAttr = "", this.basePath = "", this.authPath = "/api/auth/osm", this.osmRequired = !1, this.osmScopes = "read_prefs", this.showProfile = !1, this.redirectAfterLogin = "", this.autoConnect = !1, this.verifySession = !1, this.redirectAfterLogout = "", this.displayNameAttr = "", this.mappingCheckUrl = "", this.appId = "", this.onboardingUrl = "", this.loginUrl = "", this.lang = "en", this.buttonVariant = "plain", this.buttonColor = "primary", this.display = "default", this.userName = "", this.userAvatar = "", this.osmUsername = "", this.user = null, this.osmConnected = !1, this.osmData = null, this.osmLoading = !1, this.loading = !0, this.error = null, this.hankoReady = !1, this.profileDisplayName = "", this.profilePictureUrl = "", this.hasAppMapping = !1, this.userProfileLanguage = null, this.isOpen = !1, this.handleOutsideClick = (n) => {
       this.contains(n.target) || this.closeDropdown();
     }, this._debugMode = !1, this._lastSessionId = null, this._hanko = null, this._isPrimary = !1, this._sessionCheckFailures = 0, this._sessionCheckBackoffTimer = null, this._hankoObserver = null, this._signUpHeadlines = /* @__PURE__ */ new Set([
       "Create an account",
@@ -4874,7 +4912,7 @@ let oe = class extends qt {
       // pt loginEmail
       "Entrar"
       // pt loginEmailNoSignup
-    ]), this._handleVisibilityChange = () => {
+    ]), this._authStarted = !1, this._handleVisibilityChange = () => {
       this._isPrimary && (this._sessionCheckBackoffTimer || !document.hidden && !this.showProfile && !this.user && (this.log("Page visible, re-checking session..."), this.checkSession()));
     }, this._handleWindowFocus = () => {
       this._isPrimary && (this._sessionCheckBackoffTimer || !this.showProfile && !this.user && (this.log("Window focused, re-checking session..."), this.checkSession()));
@@ -4901,33 +4939,123 @@ let oe = class extends qt {
   closeDropdown() {
     this.isOpen = !1, document.removeEventListener("click", this.handleOutsideClick);
   }
-  /** Dropdown menu content for bar display mode (no email, only action links) */
-  renderBarDropdownContent() {
+  // Closes the menu when the user follows a link the app put in the slot
+  handleSlotClick(n) {
+    n.composedPath().find((e) => e instanceof HTMLAnchorElement && e.href) && this.closeDropdown();
+  }
+  // From the OSM status check, or from osm-username for an external user
+  get osmMenuState() {
     var n;
+    if (this.userName) {
+      const t = !!this.osmUsername;
+      return { show: t, connected: t, username: this.osmUsername };
+    }
+    return {
+      show: this.osmRequired,
+      connected: this.osmConnected,
+      username: (n = this.osmData) == null ? void 0 : n.osm_username
+    };
+  }
+  // The bar trigger already shows the label, so only the default display passes it
+  renderDropdownContent(n) {
+    const t = this.osmMenuState;
     return ve`
       <div class="dropdown-content ${this.isOpen ? "open" : ""}">
-        <button data-action="profile" @click=${this.handleDropdownSelect}>
-          <img src="${ni}" class="icon" alt="Account icon" />
-          ${this.t("myHotAccount")}
-        </button>
-        ${this.osmRequired ? this.osmConnected ? ve`
+        ${n ? ve`<div class="profile-info">
+              <div class="profile-email">${n}</div>
+            </div>` : ""}
+        ${this.userName ? "" : ve`<button
+              data-action="profile"
+              @click=${this.handleDropdownSelect}
+            >
+              <img src="${cs}" class="icon" alt="Account icon" />
+              ${this.t("myHotAccount")}
+            </button>`}
+        ${t.show ? t.connected ? ve`
                 <button class="osm-connected" disabled>
-                  <img src="${ai}" alt="Check icon" class="icon" />
-                  ${this.t("connectedToOsm")} (@${(n = this.osmData) == null ? void 0 : n.osm_username})
+                  <img src="${us}" alt="Check icon" class="icon" />
+                  ${this.t("connectedToOsm")} (@${t.username})
                 </button>
               ` : ve`
                 <button
                   data-action="connect-osm"
                   @click=${this.handleDropdownSelect}
                 >
-                  <img src="${ii}" alt="Check icon" class="icon" />
+                  <img src="${ds}" alt="Check icon" class="icon" />
                   ${this.t("connectToOsm")}
                 </button>
               ` : ""}
+        <slot name="menu-items" @click=${this.handleSlotClick}></slot>
         <button data-action="logout" @click=${this.handleDropdownSelect}>
-          <img src="${oi}" alt="Log out icon" class="icon" />
+          <img src="${ls}" alt="Log out icon" class="icon" />
           ${this.t("logOut")}
         </button>
+      </div>
+    `;
+  }
+  renderAvatar(n, t) {
+    return ve`<span class="header-avatar">
+      ${n ? ve`<img
+            class="avatar-img"
+            src="${n}"
+            alt="${t}"
+            @error=${(e) => {
+      e.target.style.display = "none";
+    }}
+          />` : t}
+    </span>`;
+  }
+  /** Logged in menu (header), for a Hanko user or an external one. */
+  renderMenu(n, t, e) {
+    if (this.display === "bar")
+      return ve`
+        <div class="dropdown">
+          <button
+            @click=${this.toggleDropdown}
+            aria-label="${this.t("openAccountMenu")}"
+            aria-expanded=${this.isOpen}
+            aria-haspopup="true"
+            class="bar-trigger"
+          >
+            <div class="bar-info">
+              ${this.renderAvatar(t, e)}
+              <span class="bar-email">${n}</span>
+            </div>
+            <img
+              src="${this.isOpen ? ps : hs}"
+              class="bar-chevron"
+              alt=""
+            />
+          </button>
+          ${this.renderDropdownContent(null)}
+        </div>
+      `;
+    const o = this.osmMenuState;
+    return ve`
+      <div class="dropdown">
+        <button
+          @click=${this.toggleDropdown}
+          aria-label="${this.t("openAccountMenu")}"
+          aria-expanded=${this.isOpen}
+          aria-haspopup="true"
+          class="dropdown-trigger"
+        >
+          ${this.renderAvatar(t, e)}
+          ${o.connected ? ve`
+                <span
+                  class="osm-status-badge connected"
+                  title="${this.t("connectedToOsmAs")} @${o.username}"
+                  >✓</span
+                >
+              ` : o.show ? ve`
+                  <span
+                    class="osm-status-badge required"
+                    title="${this.t("osmConnectionRequired")}"
+                    >!</span
+                  >
+                ` : ""}
+        </button>
+        ${this.renderDropdownContent(n)}
       </div>
     `;
   }
@@ -4950,11 +5078,18 @@ let oe = class extends qt {
     return this.log("hanko-url auto-detected from window.location.origin:", t), t;
   }
   connectedCallback() {
-    super.connectedCallback(), this._debugMode = this._checkDebugMode(), this.log("hanko-auth connectedCallback called"), this.injectHotStyles(), Y.instances.add(this), document.addEventListener("visibilitychange", this._handleVisibilityChange), window.addEventListener("focus", this._handleWindowFocus), document.addEventListener("hanko-login", this._handleExternalLogin);
+    super.connectedCallback(), this._debugMode = this._checkDebugMode(), this.log("hanko-auth connectedCallback called"), this.injectHotStyles(), this.userName || Y.instances.add(this), document.addEventListener("visibilitychange", this._handleVisibilityChange), window.addEventListener("focus", this._handleWindowFocus), document.addEventListener("hanko-login", this._handleExternalLogin);
   }
   // Use firstUpdated instead of connectedCallback to ensure React props are set
   firstUpdated() {
-    this.log("hanko-auth firstUpdated called"), this.log("  hankoUrl:", this.hankoUrl), this.log("  basePath:", this.basePath), Y.initialized || Y.primary ? (this.log("Using shared state from primary instance"), this._syncFromShared(), this._isPrimary = !1) : (this.log("This is the primary instance"), this._isPrimary = !0, Y.primary = this, Y.initialized = !0, this.init());
+    if (this.log("hanko-auth firstUpdated called"), this.log("  hankoUrl:", this.hankoUrl), this.log("  basePath:", this.basePath), this.userName) {
+      Y.instances.delete(this);
+      return;
+    }
+    this.startAuth();
+  }
+  startAuth() {
+    this._authStarted = !0, Y.instances.add(this), Y.initialized || Y.primary ? (this.log("Using shared state from primary instance"), this._syncFromShared(), this._isPrimary = !1) : (this.log("This is the primary instance"), this._isPrimary = !0, Y.primary = this, Y.initialized = !0, this.init());
   }
   disconnectedCallback() {
     if (super.disconnectedCallback(), document.removeEventListener(
@@ -5026,12 +5161,12 @@ let oe = class extends qt {
       this.log(
         "Ensuring Hanko is registered with translations for: en, es, fr, pt"
       ), this.log("Current lang prop:", this.lang), await gs(this.hankoUrl), this.hankoReady = !0, this._broadcastState();
-      const { Hanko: n } = await Promise.resolve().then(() => rs), t = window.location.hostname, e = t === "localhost" || t === "127.0.0.1", o = t.split("."), i = o.length >= 2 ? `.${o.slice(-2).join(".")}` : t, r = e ? {} : {
+      const { Hanko: n } = await Promise.resolve().then(() => ns), t = window.location.hostname, e = t === "localhost" || t === "127.0.0.1", o = t.split("."), i = o.length >= 2 ? `.${o.slice(-2).join(".")}` : t, a = e ? {} : {
         cookieDomain: i,
         cookieName: "hanko",
         cookieSameSite: "lax"
       };
-      this._hanko = new n(this.hankoUrl, r), Y.hanko = this._hanko, this._hanko.onSessionExpired(() => {
+      this._hanko = new n(this.hankoUrl, a), Y.hanko = this._hanko, this._hanko.onSessionExpired(() => {
         this.log("Hanko session expired event received"), this.handleSessionExpired();
       }), this._hanko.onUserLoggedOut(() => {
         this.log("Hanko user logged out event received"), this.handleUserLoggedOut();
@@ -5056,7 +5191,7 @@ let oe = class extends qt {
     try {
       this.log("Checking session validity via cookie...");
       try {
-        const r = await fetch(
+        const a = await fetch(
           `${this.hankoUrl}/sessions/validate`,
           {
             method: "GET",
@@ -5067,8 +5202,8 @@ let oe = class extends qt {
             }
           }
         );
-        if (r.ok) {
-          const s = await r.json();
+        if (a.ok) {
+          const s = await a.json();
           if (s.is_valid === !1) {
             this.log(
               "Session validation returned is_valid:false - no valid session"
@@ -5116,7 +5251,7 @@ let oe = class extends qt {
             });
           }
           if (this.user) {
-            const d = si(window.location.hostname), u = sessionStorage.getItem(d);
+            const d = oi(window.location.hostname), u = sessionStorage.getItem(d);
             if (this.verifySession && this.redirectAfterLogin && !u) {
               this.log(
                 "verify-session enabled, redirecting to callback for app verification..."
@@ -5140,12 +5275,12 @@ let oe = class extends qt {
           }
         } else
           this.log("No valid session cookie found - user needs to login");
-      } catch (r) {
-        this._sessionCheckFailures++, this.log("Session validation failed:", r), this._scheduleSessionRetry();
+      } catch (a) {
+        this._sessionCheckFailures++, this.log("Session validation failed:", a), this._scheduleSessionRetry();
         return;
       }
-    } catch (r) {
-      this._sessionCheckFailures++, this.log("Session check error:", r), this._scheduleSessionRetry();
+    } catch (a) {
+      this._sessionCheckFailures++, this.log("Session check error:", a), this._scheduleSessionRetry();
       return;
     } finally {
       this._isPrimary && this._broadcastState();
@@ -5165,12 +5300,12 @@ let oe = class extends qt {
     try {
       const t = this.getBasePath(), e = this.authPath, i = `${`${t}${e}/status`}`;
       this.log("Checking OSM connection at:", i), this.log("  basePath:", t), this.log("  authPath:", e), this.log("Current cookies:", document.cookie);
-      const r = await fetch(i, {
+      const a = await fetch(i, {
         credentials: "include",
         redirect: "follow"
       });
-      if (this.log("OSM status response:", r.status), this.log("Final URL after redirects:", r.url), this.log("Response headers:", [...r.headers.entries()]), r.ok) {
-        const s = await r.text();
+      if (this.log("OSM status response:", a.status), this.log("Final URL after redirects:", a.url), this.log("Response headers:", [...a.headers.entries()]), a.ok) {
+        const s = await a.text();
         this.log("OSM raw response:", s.substring(0, 200));
         let d;
         try {
@@ -5205,7 +5340,7 @@ let oe = class extends qt {
   async checkAppMapping() {
     if (!this.mappingCheckUrl || !this.user)
       return !0;
-    const n = ci(window.location.hostname);
+    const n = ii(window.location.hostname);
     if (sessionStorage.getItem(n))
       return this.log("Onboarding already completed this session, skipping check"), this.hasAppMapping = !0, !0;
     this.log("Checking app mapping at:", this.mappingCheckUrl);
@@ -5242,7 +5377,7 @@ let oe = class extends qt {
     }
   }
   updated(n) {
-    super.updated(n), (n.has("user") && this.user === null && this.showProfile || n.has("lang")) && (this._currentHankoAuthElement = null, this.setupEventListeners());
+    super.updated(n), n.has("userName") && !this.userName && this.isConnected && !this._authStarted && this.startAuth(), (n.has("user") && this.user === null && this.showProfile || n.has("lang")) && (this._currentHankoAuthElement = null, this.setupEventListeners());
   }
   setupEventListeners() {
     this.updateComplete.then(() => {
@@ -5259,9 +5394,9 @@ let oe = class extends qt {
           `, e.appendChild(o);
         }
         this._setupSignUpSubtitleObserver(n), n.addEventListener("onSessionCreated", (o) => {
-          var r, s;
+          var a, s;
           this.log("Hanko event: onSessionCreated", o.detail);
-          const i = (s = (r = o.detail) == null ? void 0 : r.claims) == null ? void 0 : s.session_id;
+          const i = (s = (a = o.detail) == null ? void 0 : a.claims) == null ? void 0 : s.session_id;
           if (i && this._lastSessionId === i) {
             this.log("Skipping duplicate session event");
             return;
@@ -5280,7 +5415,7 @@ let oe = class extends qt {
       var m, v, g, k, C;
       const o = n.shadowRoot;
       if (!o) return;
-      const i = o.querySelector("h1[part='headline1']"), r = ((m = i == null ? void 0 : i.textContent) == null ? void 0 : m.trim()) ?? "", s = o.querySelector(".hot-subtitle"), d = this._signUpHeadlines.has(r), u = this._loginHeadlines.has(r);
+      const i = o.querySelector("h1[part='headline1']"), a = ((m = i == null ? void 0 : i.textContent) == null ? void 0 : m.trim()) ?? "", s = o.querySelector(".hot-subtitle"), d = this._signUpHeadlines.has(a), u = this._loginHeadlines.has(a);
       if (!d && !u) {
         s && ((v = this._hankoObserver) == null || v.disconnect(), s.remove(), (g = this._hankoObserver) == null || g.observe(o, { childList: !0, subtree: !0 }));
         return;
@@ -5296,7 +5431,7 @@ let oe = class extends qt {
     e && (this._hankoObserver = new MutationObserver(() => t()), this._hankoObserver.observe(e, { childList: !0, subtree: !0 }), t());
   }
   async handleHankoSuccess(n) {
-    var o, i, r, s, d, u;
+    var o, i, a, s, d, u;
     if (this.log("Hanko auth success:", n.detail), !this._hanko) {
       this.logError("Hanko instance not initialized");
       return;
@@ -5340,7 +5475,7 @@ let oe = class extends qt {
         this.user = {
           id: l.user_id,
           email: ((i = (o = l.emails) == null ? void 0 : o[0]) == null ? void 0 : i.address) || null,
-          username: ((r = l.username) == null ? void 0 : r.username) || null,
+          username: ((a = l.username) == null ? void 0 : a.username) || null,
           emailVerified: ((d = (s = l.emails) == null ? void 0 : s[0]) == null ? void 0 : d.is_verified) || !1
         }, t = !0, this.log("User info retrieved via SDK fallback");
       } catch (c) {
@@ -5395,25 +5530,25 @@ let oe = class extends qt {
     const n = this.osmScopes.split(" ").join("+"), t = this.getBasePath(), e = this.authPath, i = `${`${t}${e}/login`}?scopes=${n}`;
     this.log("OSM Connect clicked!"), this.log("  basePath:", t), this.log("  authPath:", e), this.log("  Login path:", i), this.log("  Fetching redirect URL from backend...");
     try {
-      const r = await fetch(i, {
+      const a = await fetch(i, {
         method: "GET",
         credentials: "include",
         redirect: "manual"
         // Don't follow redirect, we'll do it manually
       });
-      if (this.log("  Response status:", r.status), this.log("  Response type:", r.type), r.status === 0 || r.type === "opaqueredirect") {
-        const s = r.headers.get("Location") || r.url;
+      if (this.log("  Response status:", a.status), this.log("  Response type:", a.type), a.status === 0 || a.type === "opaqueredirect") {
+        const s = a.headers.get("Location") || a.url;
         this.log("Got redirect URL:", s), window.location.href = s;
-      } else if (r.status >= 300 && r.status < 400) {
-        const s = r.headers.get("Location");
+      } else if (a.status >= 300 && a.status < 400) {
+        const s = a.headers.get("Location");
         this.log("Got redirect URL from header:", s), s && (window.location.href = s);
       } else {
-        this.logError("Unexpected response:", r.status);
-        const s = await r.text();
+        this.logError("Unexpected response:", a.status);
+        const s = await a.text();
         this.logError("  Response body:", s.substring(0, 200));
       }
-    } catch (r) {
-      this.logError("Failed to fetch redirect URL:", r);
+    } catch (a) {
+      this.logError("Failed to fetch redirect URL:", a);
     }
   }
   async handleLogout() {
@@ -5430,8 +5565,8 @@ let oe = class extends qt {
         credentials: "include"
       });
       this.log("Disconnect response status:", i.status);
-      const r = await i.json();
-      this.log("Disconnect response data:", r), this.log("OSM disconnected");
+      const a = await i.json();
+      this.log("Disconnect response data:", a), this.log("OSM disconnected");
     } catch (n) {
       this.logError("OSM disconnect failed:", n);
     }
@@ -5452,7 +5587,7 @@ let oe = class extends qt {
   _clearAuthState() {
     const n = window.location.hostname;
     document.cookie = `hanko=; path=/; domain=${n}; max-age=0`, document.cookie = "hanko=; path=/; max-age=0", document.cookie = `osm_connection=; path=/; domain=${n}; max-age=0`, document.cookie = "osm_connection=; path=/; max-age=0", this.log("Cookies cleared");
-    const t = si(n), e = ci(n);
+    const t = oi(n), e = ii(n);
     sessionStorage.removeItem(t), sessionStorage.removeItem(e), this.log("Session flags cleared"), this.user = null, this.osmConnected = !1, this.osmData = null, this.hasAppMapping = !1, this.userProfileLanguage = null, this.profilePictureUrl = "", this._isPrimary && this._broadcastState(), this.dispatchEvent(
       new CustomEvent("logout", {
         bubbles: !0,
@@ -5482,8 +5617,8 @@ let oe = class extends qt {
         credentials: "include"
       });
       this.log("Disconnect response status:", i.status);
-      const r = await i.json();
-      this.log("Disconnect response data:", r), this.log("OSM disconnected");
+      const a = await i.json();
+      this.log("Disconnect response data:", a), this.log("OSM disconnected");
     } catch (n) {
       this.logError("OSM disconnect failed:", n);
     }
@@ -5504,13 +5639,19 @@ let oe = class extends qt {
       const o = this.hankoUrl, i = this.redirectAfterLogin || window.location.origin;
       window.location.href = `${o}/app/profile?return_to=${encodeURIComponent(i)}`;
     } else if (e === "connect-osm") {
-      const r = window.location.pathname.includes("/app") ? window.location.origin : window.location.href, s = this.hankoUrl;
-      window.location.href = `${s}/app?return_to=${encodeURIComponent(r)}&osm_required=true`;
-    } else e === "logout" && this.handleLogout();
+      const a = window.location.pathname.includes("/app") ? window.location.origin : window.location.href, s = this.hankoUrl;
+      window.location.href = `${s}/app?return_to=${encodeURIComponent(a)}&osm_required=true`;
+    } else e === "logout" && (this.userName ? this.dispatchEvent(
+      new CustomEvent("logout", {
+        detail: { external: !0 },
+        bubbles: !0,
+        composed: !0
+      })
+    ) : this.handleLogout());
     this.closeDropdown();
   }
   render() {
-    var n, t, e;
+    var n;
     if (this.log(
       "RENDER - showProfile:",
       this.showProfile,
@@ -5520,7 +5661,13 @@ let oe = class extends qt {
       this.loading,
       "lang:",
       this.lang
-    ), this.loading)
+    ), this.userName)
+      return this.renderMenu(
+        this.userName,
+        this.userAvatar,
+        this.userName[0].toUpperCase()
+      );
+    if (this.loading)
       return ve`<span class="loading-placeholder"
         ><span class="loading-placeholder-text">${this.t("logIn")}</span
         ><span class="spinner-small"></span
@@ -5532,7 +5679,7 @@ let oe = class extends qt {
         </div>
       `;
     if (this.user) {
-      const o = this.osmRequired && !this.osmConnected && !this.osmLoading, i = this.displayNameAttr || this.profileDisplayName || this.user.username || this.user.email || this.user.id, r = i ? i[0].toUpperCase() : "U";
+      const t = this.osmRequired && !this.osmConnected && !this.osmLoading, e = this.displayNameAttr || this.profileDisplayName || this.user.username || this.user.email || this.user.id, o = e ? e[0].toUpperCase() : "U";
       return this.showProfile ? ve`
           <div class="container">
             <div class="profile">
@@ -5541,11 +5688,11 @@ let oe = class extends qt {
                   ${this.profilePictureUrl ? ve`<img
                         class="avatar-img"
                         src="${this.profilePictureUrl}"
-                        alt="${r}"
-                        @error=${(s) => {
-        s.target.style.display = "none";
+                        alt="${o}"
+                        @error=${(i) => {
+        i.target.style.display = "none";
       }}
-                      />` : r}
+                      />` : o}
                 </div>
                 <div class="profile-info">
                   <div class="profile-email">
@@ -5576,7 +5723,7 @@ let oe = class extends qt {
                         </div>
                       </div>
                     ` : ""}
-              ${o ? ve`
+              ${t ? ve`
                     <div class="osm-section">
                       ${this.autoConnect ? ve`
                             <div class="osm-connecting">
@@ -5607,104 +5754,11 @@ let oe = class extends qt {
               </button>
             </div>
           </div>
-        ` : this.display === "bar" ? ve`
-          <div class="dropdown">
-            <button
-              @click=${this.toggleDropdown}
-              aria-label="${this.t("openAccountMenu")}"
-              aria-expanded=${this.isOpen}
-              aria-haspopup="true"
-              class="bar-trigger"
-            >
-              <div class="bar-info">
-                <span class="header-avatar">
-                  ${this.profilePictureUrl ? ve`<img
-                        class="avatar-img"
-                        src="${this.profilePictureUrl}"
-                        alt="${r}"
-                        @error=${(s) => {
-        s.target.style.display = "none";
-      }}
-                      />` : r}
-                </span>
-                <span class="bar-email"
-                  >${this.user.email || this.user.id}</span
-                >
-              </div>
-              <img
-                src="${this.isOpen ? ps : hs}"
-                class="bar-chevron"
-                alt=""
-              />
-            </button>
-            ${this.renderBarDropdownContent()}
-          </div>
-        ` : ve`
-          <div class="dropdown">
-            <button
-              @click=${this.toggleDropdown}
-              aria-label="${this.t("openAccountMenu")}"
-              aria-expanded=${this.isOpen}
-              aria-haspopup="true"
-              class="dropdown-trigger"
-            >
-              <span class="header-avatar">
-                ${this.profilePictureUrl ? ve`<img
-                      class="avatar-img"
-                      src="${this.profilePictureUrl}"
-                      alt="${r}"
-                      @error=${(s) => {
-        s.target.style.display = "none";
-      }}
-                    />` : r}
-              </span>
-
-              ${this.osmConnected ? ve`
-                    <span
-                      class="osm-status-badge connected"
-                      title="${this.t("connectedToOsmAs")} @${(t = this.osmData) == null ? void 0 : t.osm_username}"
-                      >✓</span
-                    >
-                  ` : this.osmRequired ? ve`
-                      <span
-                        class="osm-status-badge required"
-                        title="${this.t("osmConnectionRequired")}"
-                        >!</span
-                      >
-                    ` : ""}
-            </button>
-            <div class="dropdown-content ${this.isOpen ? "open" : ""}">
-              <div class="profile-info">
-                <div class="profile-email">
-                  ${this.user.email || this.user.id}
-                </div>
-              </div>
-              <button data-action="profile" @click=${this.handleDropdownSelect}>
-                <img src="${ni}" class="icon" alt="Account icon" />
-                ${this.t("myHotAccount")}
-              </button>
-              ${this.osmRequired ? this.osmConnected ? ve`
-                      <button class="osm-connected" disabled>
-                        <img src="${ai}" alt="Check icon" class="icon" />
-                        ${this.t("connectedToOsm")}
-                        (@${(e = this.osmData) == null ? void 0 : e.osm_username})
-                      </button>
-                    ` : ve`
-                      <button
-                        data-action="connect-osm"
-                        @click=${this.handleDropdownSelect}
-                      >
-                        <img src="${ii}" alt="Check icon" class="icon" />
-                        ${this.t("connectToOsm")}
-                      </button>
-                    ` : ""}
-              <button data-action="logout" @click=${this.handleDropdownSelect}>
-                <img src="${oi}" alt="Log out icon" class="icon" />
-                ${this.t("logOut")}
-              </button>
-            </div>
-          </div>
-        `;
+        ` : this.renderMenu(
+        this.user.email || this.user.id,
+        this.profilePictureUrl,
+        o
+      );
     } else {
       if (this.showProfile)
         return this.hankoReady ? ve`
@@ -5732,7 +5786,7 @@ let oe = class extends qt {
             --headline2-font-weight: var(--hot-font-weight-semibold);
           "
           >
-            ${_a(
+            ${mr(
           this.lang,
           ve`<hanko-auth lang="${this.lang}" exportparts="link"></hanko-auth>`
         )}
@@ -5744,16 +5798,16 @@ let oe = class extends qt {
             ><span class="spinner-small"></span
           ></span>`);
       {
-        const i = window.location.pathname.includes("/app"), r = this.redirectAfterLogin || (i ? window.location.origin : window.location.href), d = new URLSearchParams(window.location.search).get("auto_connect") === "true" ? "&auto_connect=true" : "", u = this.hankoUrl;
-        this.log("Login URL base:", u);
-        const l = `${this.loginUrl || `${u}/app`}?return_to=${encodeURIComponent(
-          r
-        )}${this.osmRequired ? "&osm_required=true" : ""}${d}&lang=${this.lang}`;
+        const e = window.location.pathname.includes("/app"), o = this.redirectAfterLogin || (e ? window.location.origin : window.location.href), a = new URLSearchParams(window.location.search).get("auto_connect") === "true" ? "&auto_connect=true" : "", s = this.hankoUrl;
+        this.log("Login URL base:", s);
+        const u = `${this.loginUrl || `${s}/app`}?return_to=${encodeURIComponent(
+          o
+        )}${this.osmRequired ? "&osm_required=true" : ""}${a}&lang=${this.lang}`;
         return ve`<a
           class="login-link ${this.buttonVariant} ${this.buttonColor}"
-          href="${l}"
-          @click=${(m) => {
-          m.preventDefault(), window.location.href = l;
+          href="${u}"
+          @click=${(c) => {
+          c.preventDefault(), window.location.href = u;
         }}
           >${this.t("logIn")}</a
         > `;
@@ -5761,104 +5815,113 @@ let oe = class extends qt {
     }
   }
 };
-oe.styles = ss;
-ae([
-  xe({ type: String, attribute: "hanko-url" })
-], oe.prototype, "hankoUrlAttr", 2);
-ae([
-  xe({ type: String, attribute: "base-path" })
-], oe.prototype, "basePath", 2);
-ae([
-  xe({ type: String, attribute: "auth-path" })
-], oe.prototype, "authPath", 2);
-ae([
-  xe({ type: Boolean, attribute: "osm-required" })
-], oe.prototype, "osmRequired", 2);
-ae([
-  xe({ type: String, attribute: "osm-scopes" })
-], oe.prototype, "osmScopes", 2);
-ae([
-  xe({ type: Boolean, attribute: "show-profile" })
-], oe.prototype, "showProfile", 2);
-ae([
-  xe({ type: String, attribute: "redirect-after-login" })
-], oe.prototype, "redirectAfterLogin", 2);
-ae([
-  xe({ type: Boolean, attribute: "auto-connect" })
-], oe.prototype, "autoConnect", 2);
-ae([
-  xe({ type: Boolean, attribute: "verify-session" })
-], oe.prototype, "verifySession", 2);
-ae([
-  xe({ type: String, attribute: "redirect-after-logout" })
-], oe.prototype, "redirectAfterLogout", 2);
-ae([
-  xe({ type: String, attribute: "display-name" })
-], oe.prototype, "displayNameAttr", 2);
-ae([
-  xe({ type: String, attribute: "mapping-check-url" })
-], oe.prototype, "mappingCheckUrl", 2);
-ae([
-  xe({ type: String, attribute: "app-id" })
-], oe.prototype, "appId", 2);
-ae([
-  xe({ type: String, attribute: "onboarding-url" })
-], oe.prototype, "onboardingUrl", 2);
-ae([
-  xe({ type: String, attribute: "login-url" })
-], oe.prototype, "loginUrl", 2);
-ae([
-  xe({ type: String, reflect: !0 })
-], oe.prototype, "lang", 2);
-ae([
-  xe({ type: String, attribute: "button-variant" })
-], oe.prototype, "buttonVariant", 2);
-ae([
-  xe({ type: String, attribute: "button-color" })
-], oe.prototype, "buttonColor", 2);
-ae([
-  xe({ type: String, reflect: !0 })
-], oe.prototype, "display", 2);
-ae([
-  je()
-], oe.prototype, "user", 2);
-ae([
-  je()
-], oe.prototype, "osmConnected", 2);
-ae([
-  je()
-], oe.prototype, "osmData", 2);
-ae([
-  je()
-], oe.prototype, "osmLoading", 2);
-ae([
-  je()
-], oe.prototype, "loading", 2);
-ae([
-  je()
-], oe.prototype, "error", 2);
-ae([
-  je()
-], oe.prototype, "hankoReady", 2);
-ae([
-  je()
-], oe.prototype, "profileDisplayName", 2);
-ae([
-  je()
-], oe.prototype, "profilePictureUrl", 2);
-ae([
-  je()
-], oe.prototype, "hasAppMapping", 2);
-ae([
-  je()
-], oe.prototype, "userProfileLanguage", 2);
-ae([
-  je()
-], oe.prototype, "isOpen", 2);
-oe = ae([
-  ua("hotosm-auth")
-], oe);
+X.styles = os;
+ne([
+  we({ type: String, attribute: "hanko-url" })
+], X.prototype, "hankoUrlAttr", 2);
+ne([
+  we({ type: String, attribute: "base-path" })
+], X.prototype, "basePath", 2);
+ne([
+  we({ type: String, attribute: "auth-path" })
+], X.prototype, "authPath", 2);
+ne([
+  we({ type: Boolean, attribute: "osm-required" })
+], X.prototype, "osmRequired", 2);
+ne([
+  we({ type: String, attribute: "osm-scopes" })
+], X.prototype, "osmScopes", 2);
+ne([
+  we({ type: Boolean, attribute: "show-profile" })
+], X.prototype, "showProfile", 2);
+ne([
+  we({ type: String, attribute: "redirect-after-login" })
+], X.prototype, "redirectAfterLogin", 2);
+ne([
+  we({ type: Boolean, attribute: "auto-connect" })
+], X.prototype, "autoConnect", 2);
+ne([
+  we({ type: Boolean, attribute: "verify-session" })
+], X.prototype, "verifySession", 2);
+ne([
+  we({ type: String, attribute: "redirect-after-logout" })
+], X.prototype, "redirectAfterLogout", 2);
+ne([
+  we({ type: String, attribute: "display-name" })
+], X.prototype, "displayNameAttr", 2);
+ne([
+  we({ type: String, attribute: "mapping-check-url" })
+], X.prototype, "mappingCheckUrl", 2);
+ne([
+  we({ type: String, attribute: "app-id" })
+], X.prototype, "appId", 2);
+ne([
+  we({ type: String, attribute: "onboarding-url" })
+], X.prototype, "onboardingUrl", 2);
+ne([
+  we({ type: String, attribute: "login-url" })
+], X.prototype, "loginUrl", 2);
+ne([
+  we({ type: String, reflect: !0 })
+], X.prototype, "lang", 2);
+ne([
+  we({ type: String, attribute: "button-variant" })
+], X.prototype, "buttonVariant", 2);
+ne([
+  we({ type: String, attribute: "button-color" })
+], X.prototype, "buttonColor", 2);
+ne([
+  we({ type: String, reflect: !0 })
+], X.prototype, "display", 2);
+ne([
+  we({ type: String, attribute: "user-name" })
+], X.prototype, "userName", 2);
+ne([
+  we({ type: String, attribute: "user-avatar" })
+], X.prototype, "userAvatar", 2);
+ne([
+  we({ type: String, attribute: "osm-username" })
+], X.prototype, "osmUsername", 2);
+ne([
+  qe()
+], X.prototype, "user", 2);
+ne([
+  qe()
+], X.prototype, "osmConnected", 2);
+ne([
+  qe()
+], X.prototype, "osmData", 2);
+ne([
+  qe()
+], X.prototype, "osmLoading", 2);
+ne([
+  qe()
+], X.prototype, "loading", 2);
+ne([
+  qe()
+], X.prototype, "error", 2);
+ne([
+  qe()
+], X.prototype, "hankoReady", 2);
+ne([
+  qe()
+], X.prototype, "profileDisplayName", 2);
+ne([
+  qe()
+], X.prototype, "profilePictureUrl", 2);
+ne([
+  qe()
+], X.prototype, "hasAppMapping", 2);
+ne([
+  qe()
+], X.prototype, "userProfileLanguage", 2);
+ne([
+  qe()
+], X.prototype, "isOpen", 2);
+X = ne([
+  sr("hotosm-auth")
+], X);
 export {
-  oe as HankoAuth,
-  us as getTranslations
+  X as HankoAuth,
+  ss as getTranslations
 };

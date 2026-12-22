@@ -7,3 +7,7 @@ ines = "ines"
 ba = "ba"
 fo = "fo"
 nd = "nd"
+# French/Portuguese role texts in permissions-libs/python/src/hotosm_permissions/roles.py
+contribuer = "contribuer"
+existant = "existant"
+controle = "controle"

@@ -58,6 +58,27 @@ async def user_ids_to_emails(user_ids: list[str]) -> dict[str, str]:
         return {}
 
 
+async def search_user_ids_by_email(term: str) -> list[str]:
+    """Hanko user ids whose email contains ``term`` (case-insensitive).
+
+    Returns an empty list when Hanko can't be reached.
+    """
+    escaped = term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    try:
+        conn = await asyncpg.connect(settings.hanko_db_url)
+        try:
+            rows = await conn.fetch(
+                "SELECT DISTINCT user_id::text FROM emails "
+                "WHERE address ILIKE $1 ESCAPE '\\'",
+                f"%{escaped}%",
+            )
+            return [row[0] for row in rows]
+        finally:
+            await conn.close()
+    except Exception:
+        return []
+
+
 async def user_ids_to_usernames(user_ids: list[str]) -> dict[str, str]:
     """Map Hanko user ids to usernames in one query. Missing ids are absent.
 

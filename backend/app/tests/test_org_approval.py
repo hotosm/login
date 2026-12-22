@@ -2,8 +2,8 @@
 
 from unittest.mock import AsyncMock, patch
 
-from app.db.models import AccountManager
-from app.tests.conftest import ADMIN, USER_A, USER_B, make_user
+from app.db.models import AccountManager, GroupMembership
+from app.tests.conftest import ADMIN, USER_A, USER_B, USER_C, make_user
 
 
 async def _create_org(client, name="ADF Haiti"):
@@ -234,3 +234,55 @@ async def test_reject_name_change_without_pending_name(client, auth):
 
     resp = await client.post(f"/api/admin/organizations/{org['id']}/reject-name")
     assert resp.status_code == 400
+
+
+async def _add_manager(db, org_id, user):
+    db.add(GroupMembership(group_id=org_id, hanko_user_id=user.id, role="manager"))
+    await db.commit()
+
+
+async def _notifications_of(client, auth, user, type):
+    auth["user"] = user
+    resp = await client.get("/api/me/notifications")
+    assert resp.status_code == 200
+    return [item for item in resp.json() if item["type"] == type]
+
+
+async def test_approve_name_change_notifies_owner_and_managers(client, auth, db):
+    org = await _create_org(client)  # owner = USER_A
+    await _add_manager(db, org["id"], USER_C)
+    await _add_manager(db, org["id"], ADMIN)
+    await _stage_name_change(client, auth, org["id"])
+
+    resp = await client.post(f"/api/admin/organizations/{org['id']}/approve-name")
+    assert resp.status_code == 204
+
+    for recipient in (USER_A, USER_C):
+        items = await _notifications_of(client, auth, recipient, "org_name_approved")
+        assert len(items) == 1
+        assert items[0]["data"] == {
+            "group_id": org["id"],
+            "group_name": "ADF New",
+            "new_name": "ADF New",
+        }
+    assert await _notifications_of(client, auth, ADMIN, "org_name_approved") == []
+
+
+async def test_reject_name_change_notifies_owner_and_managers(client, auth, db):
+    org = await _create_org(client)
+    await _add_manager(db, org["id"], USER_C)
+    await _add_manager(db, org["id"], ADMIN)
+    await _stage_name_change(client, auth, org["id"])
+
+    resp = await client.post(f"/api/admin/organizations/{org['id']}/reject-name")
+    assert resp.status_code == 204
+
+    for recipient in (USER_A, USER_C):
+        items = await _notifications_of(client, auth, recipient, "org_name_rejected")
+        assert len(items) == 1
+        assert items[0]["data"] == {
+            "group_id": org["id"],
+            "group_name": "ADF Haiti",
+            "rejected_name": "ADF New",
+        }
+    assert await _notifications_of(client, auth, ADMIN, "org_name_rejected") == []

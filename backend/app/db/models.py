@@ -205,6 +205,11 @@ class Group(Base):
         String(10), nullable=False, default="en", server_default="en"
     )
     created_by: Mapped[str] = mapped_column(String(36), nullable=False)
+    # Set when an account manager verifies an approved organization.
+    verified_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    verified_by: Mapped[str | None] = mapped_column(String(36), nullable=True)
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
@@ -383,6 +388,25 @@ class AccountManager(Base):
     def __repr__(self) -> str:
         """Return short debug representation for logging."""
         return f"<AccountManager(user={self.hanko_user_id[:8]}...)>"
+
+
+class VerifiedUser(Base):
+    """A user verified by an Administrator or Account Manager.
+
+    Presence of the row means the user is verified; unverifying deletes it.
+    """
+
+    __tablename__ = "verified_users"
+
+    hanko_user_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    verified_by: Mapped[str] = mapped_column(String(36), nullable=False)
+    verified_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    def __repr__(self) -> str:
+        """Return short debug representation for logging."""
+        return f"<VerifiedUser(user={self.hanko_user_id[:8]}...)>"
 
 
 class Notification(Base):

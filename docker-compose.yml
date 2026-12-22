@@ -169,6 +169,8 @@ services:
       # LinkedIn lookup on the LearnWorlds linking screen. Unset => hidden.
       - LINKEDIN_CLIENT_ID=${LINKEDIN_CLIENT_ID:-}
       - LINKEDIN_CLIENT_SECRET=${LINKEDIN_CLIENT_SECRET:-}
+      # Origins allowed to call this API with credentials. No default in the app.
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost,http://127.0.0.1,http://localhost:5173,http://127.0.0.1:5173,http://localhost:3040,http://127.0.0.1:3040,http://localhost:5174,http://127.0.0.1:5174,https://portal.hotosm.test,https://login.hotosm.test,https://dronetm.hotosm.test,https://fair.hotosm.test,https://openaerialmap.hotosm.test,https://chatmap.hotosm.test,https://umap.hotosm.test,https://export-tool.hotosm.test,https://tm.hotosm.test}
       - ADMIN_EMAILS=hernangigena@gmail.com,justina@animus.com.ar,andreatchirillano@hotmail.com,emilio.mariscal@hotosm.org,dakota.benjamin@hotosm.org,sam.woodcock@hotosm.org,elenaficher.di@gmail.com
       # App URLs for admin proxy (public URLs, not internal Docker)
       - DRONETM_BACKEND_URL=https://dev.drone.hotosm.org

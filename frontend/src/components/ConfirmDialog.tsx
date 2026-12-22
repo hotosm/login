@@ -23,6 +23,7 @@ function ConfirmDialog({
   label,
   message,
   confirmText,
+  danger = false,
   busy = false,
   onConfirm,
   onCancel,
@@ -43,7 +44,7 @@ function ConfirmDialog({
         </Button>
         <Button
           appearance="outlined"
-          variant='danger'
+          variant={danger ? 'danger' : 'brand'}
           onClick={onConfirm}
           disabled={busy}
         >

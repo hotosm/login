@@ -23,6 +23,9 @@ export interface Translations {
   osmReconnectTitle: string;
   osmReconnectText: string;
   connectWithOsm: string;
+  notNowBackTo: string;
+  loggedInAs: string;
+  useAnotherAccount: string;
   accessAllTools: string;
 
   // ProfilePage
@@ -126,6 +129,7 @@ export interface Translations {
   navUsers?: string;
   navAdmin?: string;
   navOrgsToApprove?: string;
+  navVerifiedUsers?: string;
   navNotifications?: string;
 
   // Notifications
@@ -151,6 +155,10 @@ export interface Translations {
   notifOrgInviteDeclined?: string;
   notifInviteAcceptedSelf?: string;
   notifInviteDeclinedSelf?: string;
+  notifUserVerified?: string;
+  notifUserUnverified?: string;
+  notifOrgVerified?: string;
+  notifOrgUnverified?: string;
   // Stands in for {member} when the departed member has no resolvable name.
   aMember?: string;
 
@@ -296,7 +304,6 @@ export interface Translations {
   rejectNameBtn?: string;
 
   // Organizations to approve (account area)
-  orgsToApprove?: string;
   orgsToApproveNoAccess?: string;
   noPendingOrgs?: string;
   review?: string;
@@ -313,9 +320,57 @@ export interface Translations {
   orgNameRejected?: string;
   searchOrganizationsLabel?: string;
   searchOrganizationsPlaceholder?: string;
-  noSearchResults?: string;
   noManagedOrganizations?: string;
-  editBtn?: string;
+  // Organization verification (Orgs to approve)
+  verified?: string;
+  verifyOrgBtn?: string;
+  unverifyOrgBtn?: string;
+  verifyOrgConfirmTitle?: string;
+  verifyOrgConfirmMessage?: string;
+  unverifyOrgConfirmTitle?: string;
+  unverifyOrgConfirmMessage?: string;
+  orgVerifiedToast?: string;
+  orgUnverifiedToast?: string;
+  orgFilterAll?: string;
+  orgFilterNeedsReview?: string;
+  orgFilterApproved?: string;
+  orgFilterRejected?: string;
+  orgFilterVerified?: string;
+  // Admin lists (Manage organizations, Verified users)
+  orgStatusFilterLabel?: string;
+  verificationFilterLabel?: string;
+  verificationFilterAny?: string;
+  resultsCount?: string;
+  clearFilters?: string;
+  noFilterResults?: string;
+  moreActions?: string;
+  openOrganization?: string;
+  editOrgDetails?: string;
+  reviewOrganization?: string;
+  reviewOrgNotFound?: string;
+  reviewOrgNothingToReview?: string;
+
+  // Verified users (account area)
+  verifiedUsers?: string;
+  verifiedUsersNoAccess?: string;
+  verifyUserBtn?: string;
+  verifyUserTitle?: string;
+  verifyUserConfirmTitle?: string;
+  verifyUserConfirmMessage?: string;
+  verifyUserIntro?: string;
+  addVerifiedUserLabel?: string;
+  addVerifiedUserBtn?: string;
+  verifiedUserNotFound?: string;
+  verifiedUserAlreadyVerified?: string;
+  verifiedUserAdded?: string;
+  searchVerifiedUsersLabel?: string;
+  searchVerifiedUsersPlaceholder?: string;
+  verifiedByLabel?: string;
+  noVerifiedUsers?: string;
+  removeVerifiedUserBtn?: string;
+  removeVerifiedUserConfirmTitle?: string;
+  removeVerifiedUserConfirmMessage?: string;
+  verifiedUserRemoved?: string;
 
   // LearnWorlds account linking
   linkTitle: string;
@@ -391,6 +446,9 @@ export const translations: Record<string, Translations> = {
     osmReconnectText:
       'The authorization of your OpenStreetMap account is no longer valid. Connect it again to keep mapping.',
     connectWithOsm: 'Connect with OpenStreetMap',
+    notNowBackTo: 'Not now, go back to',
+    loggedInAs: 'Logged in as',
+    useAnotherAccount: 'Use another account',
     accessAllTools: 'Access all HOT tools and services',
     myProfile: 'My Profile',
     back: 'Back',
@@ -493,6 +551,7 @@ export const translations: Record<string, Translations> = {
     navUsers: 'Users',
     navAdmin: 'Admin',
     navOrgsToApprove: 'Manage organizations',
+    navVerifiedUsers: 'Manage marketplace',
     navNotifications: 'Notifications',
     notifications: 'Notifications',
     noNotifications: 'You have no notifications.',
@@ -512,6 +571,10 @@ export const translations: Record<string, Translations> = {
     notifOrgInviteDeclined: '{member} declined the invitation to join {name}.',
     notifInviteAcceptedSelf: 'You joined {name}.',
     notifInviteDeclinedSelf: 'You declined the invitation to {name}.',
+    notifUserVerified: 'You are now a vendor verified by HOT.',
+    notifUserUnverified: 'You are no longer a vendor verified by HOT.',
+    notifOrgVerified: '{name} is now a vendor verified by HOT.',
+    notifOrgUnverified: '{name} is no longer a vendor verified by HOT.',
     aMember: 'A member',
     organizations: 'Organizations',
     organizationsSubtitle: 'Official organizations you belong to',
@@ -649,7 +712,6 @@ export const translations: Record<string, Translations> = {
     rejectBtn: 'Reject',
     approveNameBtn: 'Approve name',
     rejectNameBtn: 'Reject name',
-    orgsToApprove: 'Management organizations',
     orgsToApproveNoAccess:
       "You don't have permission to review organization requests.",
     noPendingOrgs: 'No organizations awaiting approval.',
@@ -667,9 +729,54 @@ export const translations: Record<string, Translations> = {
     orgNameRejected: 'Name change rejected.',
     searchOrganizationsLabel: 'Search organizations',
     searchOrganizationsPlaceholder: 'Search organizations by name',
-    noSearchResults: 'No organizations match "{query}".',
     noManagedOrganizations: 'There are no organizations yet.',
-    editBtn: 'Edit',
+    verified: 'Verified vendor',
+    verifyOrgBtn: 'Verify vendor',
+    unverifyOrgBtn: 'Remove vendor verification',
+    verifyOrgConfirmTitle: 'Verify vendor?',
+    verifyOrgConfirmMessage: '{name} will show as a vendor verified by HOT, and its owners and managers will be notified.',
+    unverifyOrgConfirmTitle: 'Remove vendor verification?',
+    unverifyOrgConfirmMessage: '{name} will no longer show as a vendor verified by HOT, and its owners and managers will be notified.',
+    orgVerifiedToast: 'Vendor verified.',
+    orgUnverifiedToast: 'Vendor verification removed.',
+    orgFilterAll: 'All',
+    orgFilterNeedsReview: 'Needs review',
+    orgFilterApproved: 'Approved',
+    orgFilterRejected: 'Rejected',
+    orgFilterVerified: 'Verified vendor',
+    orgStatusFilterLabel: 'Status',
+    verificationFilterLabel: 'Vendor',
+    verificationFilterAny: 'Any',
+    resultsCount: '{count} results',
+    clearFilters: 'Clear filters',
+    noFilterResults: 'Nothing matches your search and filters.',
+    moreActions: 'More actions',
+    openOrganization: 'Open organization',
+    editOrgDetails: 'Edit details',
+    reviewOrganization: 'Review organization',
+    reviewOrgNotFound: "This organization doesn't exist or was renamed.",
+    reviewOrgNothingToReview:
+      'This organization has nothing waiting for review.',
+    verifiedUsers: 'Verified vendors',
+    verifiedUsersNoAccess: "You don't have permission to manage verified vendors.",
+    verifyUserBtn: 'Verify vendor',
+    verifyUserTitle: 'Verify a vendor',
+    verifyUserConfirmTitle: 'Verify vendor?',
+    verifyUserConfirmMessage: '{name} will show as a vendor verified by HOT, and they will be notified.',
+    verifyUserIntro: 'Enter the email of an existing HOT account.',
+    addVerifiedUserLabel: 'Email',
+    addVerifiedUserBtn: 'Verify',
+    verifiedUserNotFound: 'There is no HOT account with that email.',
+    verifiedUserAlreadyVerified: 'This user is already a verified vendor.',
+    verifiedUserAdded: 'Vendor verified.',
+    searchVerifiedUsersLabel: 'Search verified vendors',
+    searchVerifiedUsersPlaceholder: 'Search by name or email',
+    verifiedByLabel: 'Verified by',
+    noVerifiedUsers: 'There are no verified vendors yet.',
+    removeVerifiedUserBtn: 'Remove vendor verification',
+    removeVerifiedUserConfirmTitle: 'Remove vendor verification?',
+    removeVerifiedUserConfirmMessage: '{name} will no longer show as a vendor verified by HOT, and they will be notified.',
+    verifiedUserRemoved: 'Vendor verification removed.',
     linkTitle: 'Recover your courses',
     linkNoCoursesFor: 'We found no courses under this address:',
     linkNoCoursesGeneric: 'We found no courses under your account.',
@@ -741,6 +848,9 @@ export const translations: Record<string, Translations> = {
     osmReconnectText:
       'La autorización de tu cuenta de OpenStreetMap ya no es válida. Conéctala de nuevo para seguir mapeando.',
     connectWithOsm: 'Conectar con OpenStreetMap',
+    notNowBackTo: 'Ahora no, volver a',
+    loggedInAs: 'Sesión iniciada como',
+    useAnotherAccount: 'Usar otra cuenta',
     accessAllTools: 'Accede a todas las herramientas y servicios de HOT',
     myProfile: 'Mi Perfil',
     back: 'Volver',
@@ -845,6 +955,7 @@ export const translations: Record<string, Translations> = {
     navUsers: 'Usuarios',
     navAdmin: 'Admin',
     navOrgsToApprove: 'Gestionar organizaciones',
+    navVerifiedUsers: 'Gestionar marketplace',
     navNotifications: 'Notificaciones',
     notifications: 'Notificaciones',
     noNotifications: 'No tienes notificaciones.',
@@ -866,6 +977,10 @@ export const translations: Record<string, Translations> = {
       '{member} rechazó la invitación para unirse a {name}.',
     notifInviteAcceptedSelf: 'Te uniste a {name}.',
     notifInviteDeclinedSelf: 'Rechazaste la invitación a {name}.',
+    notifUserVerified: 'HOT te verificó como proveedor.',
+    notifUserUnverified: 'HOT quitó tu verificación de proveedor.',
+    notifOrgVerified: 'HOT verificó a {name} como proveedor.',
+    notifOrgUnverified: '{name} ya no es un proveedor verificado por HOT.',
     aMember: 'Un miembro',
     organizations: 'Organizaciones',
     organizationsSubtitle: 'Organizaciones oficiales a las que perteneces',
@@ -999,7 +1114,6 @@ export const translations: Record<string, Translations> = {
     adminOrganizationsTab: 'Organizaciones',
     makeAccountManager: 'Hacer gestor de cuentas',
     removeAccountManager: 'Quitar gestor de cuentas',
-    orgsToApprove: 'Organizaciones de gestión',
     orgsToApproveNoAccess:
       'No tienes permiso para revisar solicitudes de organizaciones.',
     noPendingOrgs: 'No hay organizaciones pendientes de aprobación.',
@@ -1017,9 +1131,55 @@ export const translations: Record<string, Translations> = {
     orgNameRejected: 'Cambio de nombre rechazado.',
     searchOrganizationsLabel: 'Buscar organizaciones',
     searchOrganizationsPlaceholder: 'Buscar organizaciones por nombre',
-    noSearchResults: 'Ninguna organización coincide con "{query}".',
     noManagedOrganizations: 'Todavía no hay organizaciones.',
-    editBtn: 'Editar',
+    verified: 'Proveedor verificado',
+    verifyOrgBtn: 'Verificar proveedor',
+    unverifyOrgBtn: 'Quitar verificación de proveedor',
+    verifyOrgConfirmTitle: '¿Verificar proveedor?',
+    verifyOrgConfirmMessage: '{name} se mostrará como proveedor verificado por HOT y se avisará a sus propietarios y administradores.',
+    unverifyOrgConfirmTitle: '¿Quitar la verificación de proveedor?',
+    unverifyOrgConfirmMessage: '{name} dejará de mostrarse como proveedor verificado por HOT y se avisará a sus propietarios y administradores.',
+    orgVerifiedToast: 'Proveedor verificado.',
+    orgUnverifiedToast: 'Verificación de proveedor quitada.',
+    orgFilterAll: 'Todas',
+    orgFilterNeedsReview: 'Para revisar',
+    orgFilterApproved: 'Aprobadas',
+    orgFilterRejected: 'Rechazadas',
+    orgFilterVerified: 'Proveedor verificado',
+    orgStatusFilterLabel: 'Estado',
+    verificationFilterLabel: 'Proveedor',
+    verificationFilterAny: 'Cualquiera',
+    resultsCount: '{count} resultados',
+    clearFilters: 'Limpiar filtros',
+    noFilterResults: 'Nada coincide con tu búsqueda y filtros.',
+    moreActions: 'Más acciones',
+    openOrganization: 'Abrir organización',
+    editOrgDetails: 'Editar detalles',
+    reviewOrganization: 'Revisar organización',
+    reviewOrgNotFound: 'Esta organización no existe o cambió de nombre.',
+    reviewOrgNothingToReview:
+      'Esta organización no tiene nada pendiente de revisión.',
+    verifiedUsers: 'Proveedores verificados',
+    verifiedUsersNoAccess: 'No tenés permiso para gestionar proveedores verificados.',
+    verifyUserBtn: 'Verificar proveedor',
+    verifyUserTitle: 'Verificar un proveedor',
+    verifyUserConfirmTitle: '¿Verificar proveedor?',
+    verifyUserConfirmMessage:
+      '{name} se mostrará como proveedor verificado por HOT y se le enviará una notificación.',
+    verifyUserIntro: 'Ingresá el email de una cuenta de HOT existente.',
+    addVerifiedUserLabel: 'Email',
+    addVerifiedUserBtn: 'Verificar',
+    verifiedUserNotFound: 'No existe una cuenta de HOT con ese email.',
+    verifiedUserAlreadyVerified: 'Este usuario ya es un proveedor verificado.',
+    verifiedUserAdded: 'Proveedor verificado.',
+    searchVerifiedUsersLabel: 'Buscar proveedores verificados',
+    searchVerifiedUsersPlaceholder: 'Buscar por nombre o email',
+    verifiedByLabel: 'Verificado por',
+    noVerifiedUsers: 'Todavía no hay proveedores verificados.',
+    removeVerifiedUserBtn: 'Quitar verificación de proveedor',
+    removeVerifiedUserConfirmTitle: '¿Quitar la verificación de proveedor?',
+    removeVerifiedUserConfirmMessage: '{name} dejará de mostrarse como proveedor verificado por HOT y se le enviará una notificación.',
+    verifiedUserRemoved: 'Verificación de proveedor quitada.',
     approveBtn: 'Aprobar',
     rejectBtn: 'Rechazar',
     approveNameBtn: 'Aprobar nombre',
@@ -1095,6 +1255,9 @@ export const translations: Record<string, Translations> = {
     osmReconnectText:
       "L'autorisation de votre compte OpenStreetMap n'est plus valide. Connectez-le à nouveau pour continuer à cartographier.",
     connectWithOsm: 'Se connecter avec OpenStreetMap',
+    notNowBackTo: 'Pas maintenant, revenir à',
+    loggedInAs: 'Connecté en tant que',
+    useAnotherAccount: 'Utiliser un autre compte',
     accessAllTools: 'Accédez à tous les outils et services HOT',
     myProfile: 'Mon Profil',
     back: 'Retour',
@@ -1199,6 +1362,7 @@ export const translations: Record<string, Translations> = {
     navUsers: 'Utilisateurs',
     navAdmin: 'Admin',
     navOrgsToApprove: 'Gérer les organisations',
+    navVerifiedUsers: 'Gérer le marketplace',
     navNotifications: 'Notifications',
     notifications: 'Notifications',
     noNotifications: "Vous n'avez aucune notification.",
@@ -1223,6 +1387,10 @@ export const translations: Record<string, Translations> = {
       "{member} a refusé l'invitation à rejoindre {name}.",
     notifInviteAcceptedSelf: 'Vous avez rejoint {name}.',
     notifInviteDeclinedSelf: "Vous avez refusé l'invitation à {name}.",
+    notifUserVerified: 'Vous êtes maintenant un fournisseur vérifié par HOT.',
+    notifUserUnverified: "Vous n'êtes plus un fournisseur vérifié par HOT.",
+    notifOrgVerified: '{name} est maintenant un fournisseur vérifié par HOT.',
+    notifOrgUnverified: "{name} n'est plus un fournisseur vérifié par HOT.",
     aMember: 'Un membre',
     organizations: 'Organisations',
     organizationsSubtitle: 'Organisations officielles dont vous faites partie',
@@ -1361,7 +1529,6 @@ export const translations: Record<string, Translations> = {
     rejectBtn: 'Rejeter',
     approveNameBtn: 'Approuver le nom',
     rejectNameBtn: 'Rejeter le nom',
-    orgsToApprove: 'Organisations de gestion',
     orgsToApproveNoAccess:
       "Vous n'avez pas la permission d'examiner les demandes d'organisation.",
     noPendingOrgs: "Aucune organisation en attente d'approbation.",
@@ -1379,9 +1546,54 @@ export const translations: Record<string, Translations> = {
     orgNameRejected: 'Changement de nom rejeté.',
     searchOrganizationsLabel: 'Rechercher des organisations',
     searchOrganizationsPlaceholder: 'Rechercher des organisations par nom',
-    noSearchResults: 'Aucune organisation ne correspond à « {query} ».',
     noManagedOrganizations: "Il n'y a encore aucune organisation.",
-    editBtn: 'Modifier',
+    verified: 'Fournisseur vérifié',
+    verifyOrgBtn: 'Vérifier le fournisseur',
+    unverifyOrgBtn: 'Retirer la vérification de fournisseur',
+    verifyOrgConfirmTitle: 'Vérifier le fournisseur ?',
+    verifyOrgConfirmMessage: '{name} apparaîtra comme fournisseur vérifié par HOT, et ses propriétaires et gestionnaires seront notifiés.',
+    unverifyOrgConfirmTitle: 'Retirer la vérification de fournisseur ?',
+    unverifyOrgConfirmMessage: "{name} n'apparaîtra plus comme fournisseur vérifié par HOT, et ses propriétaires et gestionnaires seront notifiés.",
+    orgVerifiedToast: 'Fournisseur vérifié.',
+    orgUnverifiedToast: 'Vérification de fournisseur retirée.',
+    orgFilterAll: 'Toutes',
+    orgFilterNeedsReview: 'À examiner',
+    orgFilterApproved: 'Approuvées',
+    orgFilterRejected: 'Rejetées',
+    orgFilterVerified: 'Fournisseur vérifié',
+    orgStatusFilterLabel: 'Statut',
+    verificationFilterLabel: 'Fournisseur',
+    verificationFilterAny: 'Toutes',
+    resultsCount: '{count} résultats',
+    clearFilters: 'Effacer les filtres',
+    noFilterResults: 'Rien ne correspond à votre recherche et à vos filtres.',
+    moreActions: "Plus d'actions",
+    openOrganization: "Ouvrir l'organisation",
+    editOrgDetails: 'Modifier les détails',
+    reviewOrganization: "Examiner l'organisation",
+    reviewOrgNotFound: "Cette organisation n'existe pas ou a été renommée.",
+    reviewOrgNothingToReview:
+      "Cette organisation n'a rien en attente d'examen.",
+    verifiedUsers: 'Fournisseurs vérifiés',
+    verifiedUsersNoAccess: "Vous n'avez pas l'autorisation de gérer les fournisseurs vérifiés.",
+    verifyUserBtn: 'Vérifier le fournisseur',
+    verifyUserTitle: 'Vérifier un fournisseur',
+    verifyUserConfirmTitle: 'Vérifier le fournisseur ?',
+    verifyUserConfirmMessage: '{name} apparaîtra comme fournisseur vérifié par HOT, et une notification lui sera envoyée.',
+    verifyUserIntro: "Saisissez l'e-mail d'un compte HOT existant.",
+    addVerifiedUserLabel: 'E-mail',
+    addVerifiedUserBtn: 'Vérifier',
+    verifiedUserNotFound: "Aucun compte HOT n'existe avec cet e-mail.",
+    verifiedUserAlreadyVerified: 'Cet utilisateur est déjà un fournisseur vérifié.',
+    verifiedUserAdded: 'Fournisseur vérifié.',
+    searchVerifiedUsersLabel: 'Rechercher des fournisseurs vérifiés',
+    searchVerifiedUsersPlaceholder: 'Rechercher par nom ou e-mail',
+    verifiedByLabel: 'Vérifié par',
+    noVerifiedUsers: "Il n'y a pas encore de fournisseurs vérifiés.",
+    removeVerifiedUserBtn: 'Retirer la vérification de fournisseur',
+    removeVerifiedUserConfirmTitle: 'Retirer la vérification de fournisseur ?',
+    removeVerifiedUserConfirmMessage: "{name} n'apparaîtra plus comme fournisseur vérifié par HOT, et une notification lui sera envoyée.",
+    verifiedUserRemoved: 'Vérification de fournisseur retirée.',
     linkTitle: 'Récupérez vos cours',
     linkNoCoursesFor: 'Aucun cours trouvé avec cette adresse :',
     linkNoCoursesGeneric: 'Aucun cours trouvé pour votre compte.',
@@ -1453,6 +1665,9 @@ export const translations: Record<string, Translations> = {
     osmReconnectText:
       'A autorização da sua conta do OpenStreetMap não é mais válida. Conecte-a novamente para continuar mapeando.',
     connectWithOsm: 'Conectar com o OpenStreetMap',
+    notNowBackTo: 'Agora não, voltar para',
+    loggedInAs: 'Sessão iniciada como',
+    useAnotherAccount: 'Usar outra conta',
     accessAllTools: 'Acesse todas as ferramentas e serviços HOT',
     myProfile: 'Meu Perfil',
     back: 'Voltar',
@@ -1555,6 +1770,7 @@ export const translations: Record<string, Translations> = {
     navUsers: 'Usuários',
     navAdmin: 'Admin',
     navOrgsToApprove: 'Gerenciar organizações',
+    navVerifiedUsers: 'Gerenciar marketplace',
     navNotifications: 'Notificações',
     notifications: 'Notificações',
     noNotifications: 'Você não tem notificações.',
@@ -1574,6 +1790,10 @@ export const translations: Record<string, Translations> = {
     notifOrgInviteDeclined: '{member} recusou o convite para entrar em {name}.',
     notifInviteAcceptedSelf: 'Você entrou em {name}.',
     notifInviteDeclinedSelf: 'Você recusou o convite para {name}.',
+    notifUserVerified: 'Você agora é um fornecedor verificado pela HOT.',
+    notifUserUnverified: 'Você não é mais um fornecedor verificado pela HOT.',
+    notifOrgVerified: '{name} agora é um fornecedor verificado pela HOT.',
+    notifOrgUnverified: '{name} não é mais um fornecedor verificado pela HOT.',
     aMember: 'Um membro',
     organizations: 'Organizações',
     organizationsSubtitle: 'Organizações oficiais às quais você pertence',
@@ -1710,7 +1930,6 @@ export const translations: Record<string, Translations> = {
     rejectBtn: 'Rejeitar',
     approveNameBtn: 'Aprovar nome',
     rejectNameBtn: 'Rejeitar nome',
-    orgsToApprove: 'Organizações de gestão',
     orgsToApproveNoAccess:
       'Você não tem permissão para revisar solicitações de organizações.',
     noPendingOrgs: 'Nenhuma organização aguardando aprovação.',
@@ -1728,9 +1947,54 @@ export const translations: Record<string, Translations> = {
     orgNameRejected: 'Alteração de nome rejeitada.',
     searchOrganizationsLabel: 'Buscar organizações',
     searchOrganizationsPlaceholder: 'Buscar organizações por nome',
-    noSearchResults: 'Nenhuma organização corresponde a "{query}".',
     noManagedOrganizations: 'Ainda não há organizações.',
-    editBtn: 'Editar',
+    verified: 'Fornecedor verificado',
+    verifyOrgBtn: 'Verificar fornecedor',
+    unverifyOrgBtn: 'Remover verificação de fornecedor',
+    verifyOrgConfirmTitle: 'Verificar fornecedor?',
+    verifyOrgConfirmMessage: '{name} aparecerá como fornecedor verificado pela HOT, e seus proprietários e gerentes serão notificados.',
+    unverifyOrgConfirmTitle: 'Remover verificação de fornecedor?',
+    unverifyOrgConfirmMessage: '{name} deixará de aparecer como fornecedor verificado pela HOT, e seus proprietários e gerentes serão notificados.',
+    orgVerifiedToast: 'Fornecedor verificado.',
+    orgUnverifiedToast: 'Verificação de fornecedor removida.',
+    orgFilterAll: 'Todas',
+    orgFilterNeedsReview: 'Para revisar',
+    orgFilterApproved: 'Aprovadas',
+    orgFilterRejected: 'Rejeitadas',
+    orgFilterVerified: 'Fornecedor verificado',
+    orgStatusFilterLabel: 'Status',
+    verificationFilterLabel: 'Fornecedor',
+    verificationFilterAny: 'Qualquer',
+    resultsCount: '{count} resultados',
+    clearFilters: 'Limpar filtros',
+    noFilterResults: 'Nada corresponde à sua busca e filtros.',
+    moreActions: 'Mais ações',
+    openOrganization: 'Abrir organização',
+    editOrgDetails: 'Editar detalhes',
+    reviewOrganization: 'Revisar organização',
+    reviewOrgNotFound: 'Esta organização não existe ou foi renomeada.',
+    reviewOrgNothingToReview:
+      'Esta organização não tem nada aguardando revisão.',
+    verifiedUsers: 'Fornecedores verificados',
+    verifiedUsersNoAccess: 'Você não tem permissão para gerenciar fornecedores verificados.',
+    verifyUserBtn: 'Verificar fornecedor',
+    verifyUserTitle: 'Verificar um fornecedor',
+    verifyUserConfirmTitle: 'Verificar fornecedor?',
+    verifyUserConfirmMessage: '{name} aparecerá como fornecedor verificado pela HOT e receberá uma notificação.',
+    verifyUserIntro: 'Informe o e-mail de uma conta HOT existente.',
+    addVerifiedUserLabel: 'E-mail',
+    addVerifiedUserBtn: 'Verificar',
+    verifiedUserNotFound: 'Não existe uma conta HOT com esse e-mail.',
+    verifiedUserAlreadyVerified: 'Este usuário já é um fornecedor verificado.',
+    verifiedUserAdded: 'Fornecedor verificado.',
+    searchVerifiedUsersLabel: 'Buscar fornecedores verificados',
+    searchVerifiedUsersPlaceholder: 'Buscar por nome ou e-mail',
+    verifiedByLabel: 'Verificado por',
+    noVerifiedUsers: 'Ainda não há fornecedores verificados.',
+    removeVerifiedUserBtn: 'Remover verificação de fornecedor',
+    removeVerifiedUserConfirmTitle: 'Remover verificação de fornecedor?',
+    removeVerifiedUserConfirmMessage: '{name} deixará de aparecer como fornecedor verificado pela HOT e receberá uma notificação.',
+    verifiedUserRemoved: 'Verificação de fornecedor removida.',
     linkTitle: 'Recupere seus cursos',
     linkNoCoursesFor: 'Não encontramos cursos com este e-mail:',
     linkNoCoursesGeneric: 'Não encontramos cursos associados à sua conta.',

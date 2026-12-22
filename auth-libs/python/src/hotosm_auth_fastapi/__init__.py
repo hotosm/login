@@ -21,10 +21,11 @@ from hotosm_auth_fastapi.dependencies import (
     CurrentUserOptional,
     OSMConnectionDep,
     OSMConnectionRequired,
+    authenticate_token,
     clear_osm_cookie,
-    create_user_mapping,
     get_config,
     get_cookie_crypto,
+    get_cookie_token,
     get_current_user,
     get_current_user_optional,
     get_jwt_validator,
@@ -33,6 +34,14 @@ from hotosm_auth_fastapi.dependencies import (
     init_auth,
     require_osm_connection,
     set_osm_cookie,
+)
+
+# User mappings (psycopg or databases)
+from hotosm_auth_fastapi.mappings import (
+    create_user_mapping,
+    delete_user_mapping,
+    get_app_user_id,
+    get_hanko_user_id,
 )
 
 # OSM routes
@@ -57,12 +66,17 @@ __all__ = [
     "get_cookie_crypto",
     "get_current_user",
     "get_current_user_optional",
+    "get_cookie_token",
+    "authenticate_token",
     "get_osm_connection",
     "require_osm_connection",
     "set_osm_cookie",
     "clear_osm_cookie",
     "get_mapped_user_id",
     "create_user_mapping",
+    "delete_user_mapping",
+    "get_app_user_id",
+    "get_hanko_user_id",
     # Type aliases
     "CurrentUser",
     "CurrentUserOptional",

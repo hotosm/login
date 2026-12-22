@@ -3,7 +3,7 @@
 import os
 from typing import Optional
 
-from pydantic import BaseModel, Field, HttpUrl
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 
 from hotosm_auth.logger import get_logger
 
@@ -78,6 +78,8 @@ def _resolve_jwt_issuer() -> str:
 
 class AuthConfig(BaseModel):
     """Runtime configuration for hotosm-auth."""
+
+    model_config = ConfigDict(frozen=True)
 
     # Hanko configuration
     hanko_api_url: HttpUrl = Field(
@@ -265,8 +267,3 @@ class AuthConfig(BaseModel):
             osm_api_url=osm_api_url,
             admin_emails=admin_emails,
         )
-
-    class Config:
-        """Pydantic configuration."""
-
-        frozen = True  # Make config immutable after creation

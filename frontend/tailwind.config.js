@@ -106,6 +106,7 @@ export default {
         "hot-gray-200": "var(--hot-color-gray-200)",
         "hot-gray-100": "var(--hot-color-gray-100)",
         "hot-gray-50": "var(--hot-color-gray-50)",
+        "hot-gray-25": "color-mix(in srgb, var(--hot-color-gray-50) 50%, white)", // derived, login-only
 
         // Neutrals (blue scale)
         "hot-neutral-1000": "var(--hot-color-neutral-1000)", // #000
@@ -194,9 +195,20 @@ export default {
             transform: "translateY(0)",
           },
         },
+        "slide-down": {
+          "0%": {
+            opacity: "0",
+            transform: "translateY(-6px)",
+          },
+          "100%": {
+            opacity: "1",
+            transform: "translateY(0)",
+          },
+        },
       },
       animation: {
         "fade-in-up": "fade-in-up 0.6s ease-out forwards",
+        "slide-down": "slide-down 180ms ease-out",
       },
     },
   },

@@ -118,6 +118,11 @@ export class HankoAuth extends LitElement {
     | "danger" = "primary";
   @property({ type: String, reflect: true }) display: "default" | "bar" =
     "default";
+  // External user mode: the menu shows a user logged in with the app's own
+  // session (not Hanko), and log out is left to the app
+  @property({ type: String, attribute: "user-name" }) userName = "";
+  @property({ type: String, attribute: "user-avatar" }) userAvatar = "";
+  @property({ type: String, attribute: "osm-username" }) osmUsername = "";
 
   // Internal state
   @state() private user: UserState | null = null;
@@ -157,20 +162,52 @@ export class HankoAuth extends LitElement {
     }
   };
 
-  /** Dropdown menu content for bar display mode (no email, only action links) */
-  private renderBarDropdownContent() {
+  // Closes the menu when the user follows a link the app put in the slot
+  private handleSlotClick(event: Event) {
+    const link = event
+      .composedPath()
+      .find((node) => node instanceof HTMLAnchorElement && node.href);
+    if (link) this.closeDropdown();
+  }
+
+  // From the OSM status check, or from osm-username for an external user
+  private get osmMenuState() {
+    if (this.userName) {
+      const connected = !!this.osmUsername;
+      return { show: connected, connected, username: this.osmUsername };
+    }
+    return {
+      show: this.osmRequired,
+      connected: this.osmConnected,
+      username: this.osmData?.osm_username,
+    };
+  }
+
+  // The bar trigger already shows the label, so only the default display passes it
+  private renderDropdownContent(label: string | null) {
+    const osm = this.osmMenuState;
     return html`
       <div class="dropdown-content ${this.isOpen ? "open" : ""}">
-        <button data-action="profile" @click=${this.handleDropdownSelect}>
-          <img src="${accountIcon}" class="icon" alt="Account icon" />
-          ${this.t("myHotAccount")}
-        </button>
-        ${this.osmRequired
-          ? this.osmConnected
+        ${label
+          ? html`<div class="profile-info">
+              <div class="profile-email">${label}</div>
+            </div>`
+          : ""}
+        ${this.userName
+          ? ""
+          : html`<button
+              data-action="profile"
+              @click=${this.handleDropdownSelect}
+            >
+              <img src="${accountIcon}" class="icon" alt="Account icon" />
+              ${this.t("myHotAccount")}
+            </button>`}
+        ${osm.show
+          ? osm.connected
             ? html`
                 <button class="osm-connected" disabled>
                   <img src="${checkIcon}" alt="Check icon" class="icon" />
-                  ${this.t("connectedToOsm")} (@${this.osmData?.osm_username})
+                  ${this.t("connectedToOsm")} (@${osm.username})
                 </button>
               `
             : html`
@@ -183,10 +220,87 @@ export class HankoAuth extends LitElement {
                 </button>
               `
           : ""}
+        <slot name="menu-items" @click=${this.handleSlotClick}></slot>
         <button data-action="logout" @click=${this.handleDropdownSelect}>
           <img src="${logoutIcon}" alt="Log out icon" class="icon" />
           ${this.t("logOut")}
         </button>
+      </div>
+    `;
+  }
+
+  private renderAvatar(picture: string, initial: string) {
+    return html`<span class="header-avatar">
+      ${picture
+        ? html`<img
+            class="avatar-img"
+            src="${picture}"
+            alt="${initial}"
+            @error=${(e: Event) => {
+              (e.target as HTMLImageElement).style.display = "none";
+            }}
+          />`
+        : initial}
+    </span>`;
+  }
+
+  /** Logged in menu (header), for a Hanko user or an external one. */
+  private renderMenu(label: string, picture: string, initial: string) {
+    if (this.display === "bar") {
+      return html`
+        <div class="dropdown">
+          <button
+            @click=${this.toggleDropdown}
+            aria-label="${this.t("openAccountMenu")}"
+            aria-expanded=${this.isOpen}
+            aria-haspopup="true"
+            class="bar-trigger"
+          >
+            <div class="bar-info">
+              ${this.renderAvatar(picture, initial)}
+              <span class="bar-email">${label}</span>
+            </div>
+            <img
+              src="${this.isOpen ? chevronUpIcon : chevronDownIcon}"
+              class="bar-chevron"
+              alt=""
+            />
+          </button>
+          ${this.renderDropdownContent(null)}
+        </div>
+      `;
+    }
+
+    const osm = this.osmMenuState;
+    return html`
+      <div class="dropdown">
+        <button
+          @click=${this.toggleDropdown}
+          aria-label="${this.t("openAccountMenu")}"
+          aria-expanded=${this.isOpen}
+          aria-haspopup="true"
+          class="dropdown-trigger"
+        >
+          ${this.renderAvatar(picture, initial)}
+          ${osm.connected
+            ? html`
+                <span
+                  class="osm-status-badge connected"
+                  title="${this.t("connectedToOsmAs")} @${osm.username}"
+                  >✓</span
+                >
+              `
+            : osm.show
+              ? html`
+                  <span
+                    class="osm-status-badge required"
+                    title="${this.t("osmConnectionRequired")}"
+                    >!</span
+                  >
+                `
+              : ""}
+        </button>
+        ${this.renderDropdownContent(label)}
       </div>
     `;
   }
@@ -271,8 +385,8 @@ export class HankoAuth extends LitElement {
 
     // Inject Hot styles early, before any Hanko elements render
     this.injectHotStyles();
-    // Register this instance
-    sharedAuth.instances.add(this);
+    // An external user doesn't use the Hanko session
+    if (!this.userName) sharedAuth.instances.add(this);
 
     // Listen for page visibility changes to re-check session
     // This handles the case where user logs in on /login and comes back
@@ -288,6 +402,18 @@ export class HankoAuth extends LitElement {
     this.log("hanko-auth firstUpdated called");
     this.log("  hankoUrl:", this.hankoUrl);
     this.log("  basePath:", this.basePath);
+    if (this.userName) {
+      sharedAuth.instances.delete(this);
+      return;
+    }
+    this.startAuth();
+  }
+
+  private _authStarted = false;
+
+  private startAuth() {
+    this._authStarted = true;
+    sharedAuth.instances.add(this);
 
     // If already initialized or being initialized by another instance, sync state and skip init
     if (sharedAuth.initialized || sharedAuth.primary) {
@@ -948,6 +1074,15 @@ export class HankoAuth extends LitElement {
 
   updated(changedProperties: Map<string, any>) {
     super.updated(changedProperties);
+    // user-name removed: the app now uses the Hanko session
+    if (
+      changedProperties.has("userName") &&
+      !this.userName &&
+      this.isConnected &&
+      !this._authStarted
+    ) {
+      this.startAuth();
+    }
     if (
       (changedProperties.has("user") && this.user === null && this.showProfile) ||
       changedProperties.has("lang")
@@ -1468,7 +1603,18 @@ window.location.href = redirectUrl;
       const baseUrl = this.hankoUrl;
       window.location.href = `${baseUrl}/app?return_to=${encodeURIComponent(returnTo)}&osm_required=true`;
     } else if (action === "logout") {
-      this.handleLogout();
+      if (this.userName) {
+        // Not a Hanko session: the app logs the user out
+        this.dispatchEvent(
+          new CustomEvent("logout", {
+            detail: { external: true },
+            bubbles: true,
+            composed: true,
+          }),
+        );
+      } else {
+        this.handleLogout();
+      }
     }
 
     // Close dropdown after selection
@@ -1485,6 +1631,14 @@ window.location.href = redirectUrl;
       "lang:",
       this.lang,
     );
+
+    if (this.userName) {
+      return this.renderMenu(
+        this.userName,
+        this.userAvatar,
+        this.userName[0].toUpperCase(),
+      );
+    }
 
     if (this.loading) {
       return html`<span class="loading-placeholder"
@@ -1601,123 +1755,12 @@ window.location.href = redirectUrl;
             </div>
           </div>
         `;
-      } else if (this.display === "bar") {
-        // Logged in, show-profile=false, display=bar: render full-width bar trigger
-        return html`
-          <div class="dropdown">
-            <button
-              @click=${this.toggleDropdown}
-              aria-label="${this.t("openAccountMenu")}"
-              aria-expanded=${this.isOpen}
-              aria-haspopup="true"
-              class="bar-trigger"
-            >
-              <div class="bar-info">
-                <span class="header-avatar">
-                  ${this.profilePictureUrl
-                    ? html`<img
-                        class="avatar-img"
-                        src="${this.profilePictureUrl}"
-                        alt="${initial}"
-                        @error=${(e: Event) => {
-                          (e.target as HTMLImageElement).style.display = "none";
-                        }}
-                      />`
-                    : initial}
-                </span>
-                <span class="bar-email"
-                  >${this.user.email || this.user.id}</span
-                >
-              </div>
-              <img
-                src="${this.isOpen ? chevronUpIcon : chevronDownIcon}"
-                class="bar-chevron"
-                alt=""
-              />
-            </button>
-            ${this.renderBarDropdownContent()}
-          </div>
-        `;
-      } else {
-        // Logged in, show-profile=false, display=default: render compact dropdown
-        return html`
-          <div class="dropdown">
-            <button
-              @click=${this.toggleDropdown}
-              aria-label="${this.t("openAccountMenu")}"
-              aria-expanded=${this.isOpen}
-              aria-haspopup="true"
-              class="dropdown-trigger"
-            >
-              <span class="header-avatar">
-                ${this.profilePictureUrl
-                  ? html`<img
-                      class="avatar-img"
-                      src="${this.profilePictureUrl}"
-                      alt="${initial}"
-                      @error=${(e: Event) => {
-                        (e.target as HTMLImageElement).style.display = "none";
-                      }}
-                    />`
-                  : initial}
-              </span>
-
-              ${this.osmConnected
-                ? html`
-                    <span
-                      class="osm-status-badge connected"
-                      title="${this.t("connectedToOsmAs")} @${this.osmData
-                        ?.osm_username}"
-                      >✓</span
-                    >
-                  `
-                : this.osmRequired
-                  ? html`
-                      <span
-                        class="osm-status-badge required"
-                        title="${this.t("osmConnectionRequired")}"
-                        >!</span
-                      >
-                    `
-                  : ""}
-            </button>
-            <div class="dropdown-content ${this.isOpen ? "open" : ""}">
-              <div class="profile-info">
-                <div class="profile-email">
-                  ${this.user.email || this.user.id}
-                </div>
-              </div>
-              <button data-action="profile" @click=${this.handleDropdownSelect}>
-                <img src="${accountIcon}" class="icon" alt="Account icon" />
-                ${this.t("myHotAccount")}
-              </button>
-              ${this.osmRequired
-                ? this.osmConnected
-                  ? html`
-                      <button class="osm-connected" disabled>
-                        <img src="${checkIcon}" alt="Check icon" class="icon" />
-                        ${this.t("connectedToOsm")}
-                        (@${this.osmData?.osm_username})
-                      </button>
-                    `
-                  : html`
-                      <button
-                        data-action="connect-osm"
-                        @click=${this.handleDropdownSelect}
-                      >
-                        <img src="${mapIcon}" alt="Check icon" class="icon" />
-                        ${this.t("connectToOsm")}
-                      </button>
-                    `
-                : ""}
-              <button data-action="logout" @click=${this.handleDropdownSelect}>
-                <img src="${logoutIcon}" alt="Log out icon" class="icon" />
-                ${this.t("logOut")}
-              </button>
-            </div>
-          </div>
-        `;
       }
+      return this.renderMenu(
+        this.user.email || this.user.id,
+        this.profilePictureUrl,
+        initial,
+      );
     } else {
       // Not logged in.
       if (this.showProfile) {
