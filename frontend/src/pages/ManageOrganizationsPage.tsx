@@ -34,7 +34,7 @@ const STATUS_FILTERS: readonly OrgStatusFilter[] = [
   'approved',
   'rejected',
 ];
-const VERIFIED_FILTERS: readonly OrgVerifiedFilter[] = ['any', 'true', 'false'];
+const VERIFIED_FILTERS: readonly OrgVerifiedFilter[] = ['any', 'true'];
 
 const PARAM_DEFAULTS = {
   q: '',
@@ -262,7 +262,6 @@ function ManageOrganizationsPage() {
           >
             <Option value="any">{t('verificationFilterAny')}</Option>
             <Option value="true">{t('orgFilterVerified')}</Option>
-            <Option value="false">{t('orgFilterNotVerified')}</Option>
           </Select>
         </ListToolbar>
 

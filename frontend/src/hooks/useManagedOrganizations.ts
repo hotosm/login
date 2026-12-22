@@ -5,7 +5,7 @@ import { backendUrl, readError } from '../utils/api';
 export const ORGS_PAGE_SIZE = 20;
 
 export type OrgStatusFilter = 'all' | 'needs_review' | 'approved' | 'rejected';
-export type OrgVerifiedFilter = 'any' | 'true' | 'false';
+export type OrgVerifiedFilter = 'any' | 'true';
 
 export type OrgStatusCounts = Record<OrgStatusFilter, number>;
 
